@@ -1,0 +1,392 @@
+[
+{
+"nome": "Palácio Nacional da Pena",
+"cidade": "Sintra",
+"categoria": "monumento",
+"morada": "Estrada da Pena, 2710-609 Sintra",
+"latitude": 38.78759,
+"longitude": -9.39059,
+"preco_medio": 20,
+"descricao": "A visita combina interiores históricos ricamente decorados com vistas amplas sobre a serra e o litoral. O ambiente é vibrante e movimentado, sobretudo nos pátios e terraços exteriores. É indicado para famílias, casais e viajantes que apreciam arquitetura romântica e paisagens dramáticas. Pode percorrer os salões reais, explorar as muralhas e desfrutar dos miradouros panorâmicos."
+},
+{
+"nome": "Castelo dos Mouros",
+"cidade": "Sintra",
+"categoria": "monumento",
+"morada": "Estrada do Castelo dos Mouros, 2710-405 Sintra",
+"latitude": 38.79246,
+"longitude": -9.39026,
+"preco_medio": 12,
+"descricao": "Caminhar pelas muralhas medievais oferece uma experiência ativa ao ar livre com panoramas sobre o vale e o oceano. O ambiente mistura ar de aventura com a serenidade do arvoredo envolvente. É ideal para famílias com crianças mais crescidas, casais e amantes de história e fotografia. Pode subir às torres, percorrer os caminhos de ronda e observar os vestígios arqueológicos."
+},
+{
+"nome": "Palácio de Monserrate",
+"cidade": "Sintra",
+"categoria": "monumento",
+"morada": "Rua Barbosa du Bocage 5, 2710-405 Sintra",
+"latitude": 38.80258,
+"longitude": -9.42071,
+"preco_medio": 12,
+"descricao": "Este palácio exótico e os seus jardins exóticos proporcionam um passeio elegante e inspirador longe da azáfama do centro. O ambiente é calmo, romântico e contemplativo, com recantos sombreados e fontes. Adapta-se muito bem a casais, famílias e visitantes em busca de tranquilidade e detalhe artístico. Pode admirar a arquitetura orientalizante, passear pelos jardins botânicos e relaxar junto aos lagos."
+},
+{
+"nome": "Convento dos Capuchos",
+"cidade": "Sintra",
+"categoria": "monumento",
+"morada": "Estrada do Convento dos Capuchos, 2710-405 Sintra",
+"latitude": 38.78488,
+"longitude": -9.43757,
+"preco_medio": 11,
+"descricao": "Um refúgio austero mergulhado na mata densa da serra onde a simplicidade da pedra e da cortiça marca o percurso. O ambiente é profundamente calmo, introspectivo e ligado à natureza. É indicado para casais, caminhantes e viajantes interessados em espiritualidade e arquitetura minimalista. Pode visitar as celas escavadas na rocha, percorrer as trilhas envolventes e absorver o silêncio do bosque."
+},
+{
+"nome": "Chalet e Jardim da Condessa d'Edla",
+"cidade": "Sintra",
+"categoria": "monumento",
+"morada": "Estrada da Pena, 2710-609 Sintra",
+"latitude": 38.78663,
+"longitude": -9.39765,
+"preco_medio": 11.5,
+"descricao": "Uma casa de inspiração alpina rodeada por espécies botânicas raras que cria uma experiência intimista e encantadora. O ambiente é calmo e romântico, ideal para desacelerar no meio do parque. É recomendado para casais, famílias e entusiastas de botânica e história oitocentista. Pode conhecer o interior do chalé, passear entre rododendros e camélias e apreciar as vistas sobre a serra."
+},
+{
+"nome": "Palácio de Seteais",
+"cidade": "Sintra",
+"categoria": "monumento",
+"morada": "Rua Barbosa du Bocage 8, 2710-517 Sintra",
+"latitude": 38.79884,
+"longitude": -9.40138,
+"preco_medio": 0,
+"descricao": "Um palácio neoclássico imponente com pátios elegantes e um arco célebre enquadrando a paisagem serrana. O ambiente é sofisticado, calmo e romântico, com um ar aristocrático. É indicado para casais e visitantes que gostam de arquitetura clássica e passeios tranquilos. Pode atravessar o arco histórico, contemplar os jardins e apreciar a vista para o Palácio da Pena."
+},
+{
+"nome": "Museu de História Natural de Sintra",
+"cidade": "Sintra",
+"categoria": "museu",
+"morada": "Rua Bartolomeu Dias 15, 2710-453 Sintra",
+"latitude": 38.79753,
+"longitude": -9.38534,
+"preco_medio": 4,
+"descricao": "As coleções de geologia, paleontologia e mineralogia oferecem uma descoberta educativa e curiosa sobre a Terra. O ambiente é sossegado e acolhedor, permitindo visitas ao próprio ritmo. É especialmente indicado para famílias com crianças, estudantes e curiosos por ciências naturais. Pode observar fósseis, minerais e exposições temáticas que explicam a formação geológica da região."
+},
+{
+"nome": "MU.SA - Museu das Artes de Sintra",
+"cidade": "Sintra",
+"categoria": "museu",
+"morada": "Avenida Heliodoro Salgado 201, 2710-575 Sintra",
+"latitude": 38.80028,
+"longitude": -9.38125,
+"preco_medio": 3,
+"descricao": "Este espaço cultural apresenta exposições temporárias de arte contemporânea e moderna num ambiente luminoso e acessível. O ambiente é calmo e cultural, convidando à observação pausada. É indicado para casais, grupos de amigos e apreciadores de artes visuais. Pode visitar as galerias, participar em atividades culturais e conhecer o trabalho de artistas nacionais e internacionais."
+},
+{
+"nome": "Museu Anjos Teixeira",
+"cidade": "Sintra",
+"categoria": "museu",
+"morada": "Rua Consiglieri Pedroso 13, 2710-550 Sintra",
+"latitude": 38.79916,
+"longitude": -9.38632,
+"preco_medio": 3,
+"descricao": "Dedicado à escultura portuguesa, o museu permite um contacto próximo com modelos em gesso, bronzes e estudos artísticos. O ambiente é tranquilo e intimista, longe das multidões. É ideal para casais, estudantes de arte e visitantes que procuram uma experiência cultural serena. Pode explorar as salas expositivas, comparar estudos preparatórios e conhecer a evolução da escultura."
+},
+{
+"nome": "NewsMuseum",
+"cidade": "Sintra",
+"categoria": "museu",
+"morada": "Edifício CIP, Sintra Business Innovation, 2710-297 Sintra",
+"latitude": 38.78192,
+"longitude": -9.36529,
+"preco_medio": 8,
+"descricao": "Uma experiência interativa dedicada ao jornalismo, à comunicação social e à forma como as notícias moldam a sociedade. O ambiente é dinâmico e estimulante, com ecrãs e instalações multimédia. É indicado para famílias com jovens, grupos e curiosos por media e atualidade. Pode experimentar simulações de estúdio, explorar arquivos históricos e testar a perceção da informação."
+},
+{
+"nome": "Parque da Liberdade",
+"cidade": "Sintra",
+"categoria": "parque",
+"morada": "Alameda dos Combatentes da Grande Guerra, 2710-563 Sintra",
+"latitude": 38.79893,
+"longitude": -9.38436,
+"preco_medio": 0,
+"descricao": "Um bosque urbano frondoso com trilhos sinuosos, córregos e árvores centenárias mesmo junto ao centro. O ambiente é fresco, calmo e natural, ideal para uma pausa à sombra. É perfeito para famílias, casais e caminhantes que procuram ar puro e sossego. Pode caminhar pelos passadiços, ouvir a água a correr e descansar nos bancos espalhados pelo parque."
+},
+{
+"nome": "Parque e Palácio Nacional de Sintra (Jardins)",
+"cidade": "Sintra",
+"categoria": "parque",
+"morada": "Praça da República, 2710-616 Sintra",
+"latitude": 38.79772,
+"longitude": -9.39074,
+"preco_medio": 0,
+"descricao": "A praça e os espaços ajardinados em redor do núcleo histórico reúnem o movimento típico da vila com recantos para parar. O ambiente é animado e pitoresco, com o passar das charretes e visitantes. É indicado para famílias, casais e viajantes de primeira viagem que querem sentir o pulso da vila. Pode passear a pé, tirar fotografias e observar a arquitetura envolvente."
+},
+{
+"nome": "Tapada de Mafra / Mata de Sintra - Trilhos da Serra",
+"cidade": "Sintra",
+"categoria": "parque",
+"morada": "Estrada da Pena, 2710-609 Sintra",
+"latitude": 38.78915,
+"longitude": -9.39482,
+"preco_medio": 0,
+"descricao": "Os caminhos florestais da serra oferecem percursos pedestres envoltos em neblina, fetos e vegetação exuberante. O ambiente é natural, revigorante e tranquilo, com trechos de maior esforço físico. É ideal para casais ativos, grupos de caminhada e amantes da natureza. Pode fazer caminhadas, observar a flora da serra e aproveitar miradouros escondidos entre as árvores."
+},
+{
+"nome": "Praia Grande",
+"cidade": "Sintra",
+"categoria": "praia",
+"morada": "Avenida Alfredo Coelho, 2705-332 Colares",
+"latitude": 38.81242,
+"longitude": -9.47428,
+"preco_medio": 0,
+"descricao": "Um extenso areal atlântico emoldurado por arribas e ondas fortes, muito procurado para dias de praia e desportos aquáticos. O ambiente é animado, aberto e revigorante, especialmente no verão e em dias de surf. É ótimo para famílias, grupos de amigos e surfistas de vários níveis. Pode estender a toalha, caminhar junto à rebentação, fazer surf ou jantar nas esplanadas à beira-mar."
+},
+{
+"nome": "Praia das Maçãs",
+"cidade": "Sintra",
+"categoria": "praia",
+"morada": "Avenida do Atlântico, 2705-315 Colares",
+"latitude": 38.82664,
+"longitude": -9.46968,
+"preco_medio": 0,
+"descricao": "Uma praia acolhedora junto à foz da ribeira, com ambiente balnear clássico e acesso fácil a cafés e restaurantes. O ambiente é familiar, animado e descontraído durante a época balnear. É muito indicado para famílias com crianças, casais e visitantes que gostam de convívio junto ao mar. Pode banhar-se, passear pelo paredão e provar petiscos ou marisco nas proximidades."
+},
+{
+"nome": "Praia da Ursa",
+"cidade": "Sintra",
+"categoria": "praia",
+"morada": "Estrada do Cabo da Roca, 2705-001 Colares",
+"latitude": 38.79184,
+"longitude": -9.48592,
+"preco_medio": 0,
+"descricao": "Uma enseada selvagem e isolada acessível por trilho íngreme, famosa pelas formações rochosas imponentes e mar bravo. O ambiente é agreste, aventureiro e silencioso, sem infraestruturas de apoio. É indicado para casais aventureiros, caminhantes experientes e fotógrafos de paisagem. Pode descer pelo trilho, fotografar os rochedos e contemplar o Atlântico em estado bruto."
+},
+{
+"nome": "Praia de São Julião",
+"cidade": "Sintra",
+"categoria": "praia",
+"morada": "Estrada da Praia de São Julião, 2640-611 Mafra/Sintra",
+"latitude": 38.90245,
+"longitude": -9.42381,
+"preco_medio": 0,
+"descricao": "Um areal amplo e ventoso no limite norte do concelho, com paisagem costeira aberta e atmosfera menos urbana. O ambiente é descontraído, natural e arejado, ideal para quem prefere espaços amplos. É recomendado para famílias, casais e praticantes de desportos de praia e caminhadas. Pode caminhar pela areia, apanhar sol e desfrutar da brisa marítima longe de aglomerados densos."
+},
+{
+"nome": "Casa Piriquita",
+"cidade": "Sintra",
+"categoria": "café",
+"morada": "Rua das Padarias 1, 2710-608 Sintra",
+"latitude": 38.79804,
+"longitude": -9.39035,
+"preco_medio": 6,
+"descricao": "Uma pastelaria histórica incontornável para provar os célebres travesseiros e queijadas numa sala tradicional. O ambiente é animado, acolhedor e nostálgico, muitas vezes com fila à porta. É ideal para famílias, casais e grupos que querem uma pausa doce após explorar a vila. Pode saborear doces regionais acabados de fazer acompanhados de café, chá ou sumo."
+},
+{
+"nome": "Piriquita II",
+"cidade": "Sintra",
+"categoria": "café",
+"morada": "Praça Doutor Francisco Sá Carneiro 18, 2710-567 Sintra",
+"latitude": 38.79862,
+"longitude": -9.38945,
+"preco_medio": 6,
+"descricao": "A segunda casa da marca oferece a mesma doçaria tradicional num espaço prático e próximo do centro histórico. O ambiente é descontraído e movimentado, ótimo para um lanche rápido ou pausa a meio do dia. É indicado para famílias, casais e grupos em passeio a pé por Sintra. Pode provar travesseiros, queijadas e outras especialidades da casa num ambiente informal."
+},
+{
+"nome": "Fábrica das Verdadeiras Queijadas da Sapa",
+"cidade": "Sintra",
+"categoria": "café",
+"morada": "Rua de São Pedro 11, 2710-619 Sintra",
+"latitude": 38.79458,
+"longitude": -9.38972,
+"preco_medio": 5,
+"descricao": "Uma casa tradicional de longa história onde a doçaria local se saboreia num espaço simples e genuíno. O ambiente é calmo e familiar, com aroma convidativo a canela e massa assada. É ótimo para casais, famílias e amantes de doçaria conventual e regional. Pode degustar queijadas clássicas, tomar um café e levar caixas de doces para partilhar."
+},
+{
+"nome": "Gregório & Filhos",
+"cidade": "Sintra",
+"categoria": "café",
+"morada": "Rua das Padarias 3, 2710-608 Sintra",
+"latitude": 38.79812,
+"longitude": -9.39051,
+"preco_medio": 5,
+"descricao": "Um café de bairro com tradição na doçaria sintrense que convida a uma paragem saborosa no coração da vila. O ambiente é acolhedor e tradicional, com ritmo agradável para recuperar energias. É indicado para casais, famílias e visitantes que apreciam pastelaria clássica portuguesa. Pode pedir queijadas, travesseiros e bebidas quentes enquanto descansa do passeio."
+},
+{
+"nome": "Incomum by Paulo Alves",
+"cidade": "Sintra",
+"categoria": "restaurante",
+"morada": "Rua Dr. Alfredo Costa 12, 2710-523 Sintra",
+"latitude": 38.79985,
+"longitude": -9.38562,
+"preco_medio": 45,
+"descricao": "Cozinha de autor criativa que valoriza produtos nacionais com apresentações cuidadas e sabores marcantes. O ambiente é elegante, acolhedor e intimista, ideal para uma refeição demorada. É muito indicado para casais e apreciadores de gastronomia contemporânea. Pode desfrutar de menus ou pratos à carta harmonizados com vinhos portugueses."
+},
+{
+"nome": "Tacho Real",
+"cidade": "Sintra",
+"categoria": "restaurante",
+"morada": "Rua Visconde de Monserrate 39, 2710-629 Sintra",
+"latitude": 38.79682,
+"longitude": -9.39015,
+"preco_medio": 22,
+"descricao": "Um restaurante de cozinha portuguesa tradicional com pratos reconfortantes e doses generosas no centro histórico. O ambiente é familiar, animado e descontraído, com serviço próximo. É ótimo para famílias, grupos de amigos e casais com apetite após caminhar pela serra. Pode provar receitas típicas do receituário nacional acompanhadas de vinho da casa e sobremesas tradicionais."
+},
+{
+"nome": "Adega São Pedro",
+"cidade": "Sintra",
+"categoria": "restaurante",
+"morada": "Largo Doutor David Alves 12, 2710-619 Sintra",
+"latitude": 38.79418,
+"longitude": -9.38942,
+"preco_medio": 25,
+"descricao": "Uma casa rústica na zona de São Pedro centrada na comida caseira portuguesa e nos sabores tradicionais. O ambiente é acolhedor, informal e genuíno, com espírito de taberna tradicional. É indicado para grupos, famílias e casais que procuram comida sem artifícios. Pode partilhar pratos típicos, petiscos e vinhos regionais num espaço descontraído."
+},
+{
+"nome": "A Praça",
+"cidade": "Sintra",
+"categoria": "restaurante",
+"morada": "Praça da República 12, 2710-616 Sintra",
+"latitude": 38.79754,
+"longitude": -9.39108,
+"preco_medio": 28,
+"descricao": "Situado mesmo na praça principal, oferece uma experiência gastronómica versátil com vista para a agitação da vila. O ambiente é animado e acolhedor, ideal para observar o movimento exterior. É adequado para casais, famílias e grupos em busca de uma refeição central. Pode escolher pratos de inspiração portuguesa, tapas ou sobremesas enquanto relaxa."
+},
+{
+"nome": "Cantinho de São Pedro",
+"cidade": "Sintra",
+"categoria": "restaurante",
+"morada": "Largo Doutor David Alves 10, 2710-619 Sintra",
+"latitude": 38.79425,
+"longitude": -9.38956,
+"preco_medio": 20,
+"descricao": "Um espaço simpático e despretensioso que aposta em refeições saborosas e reconfortantes no bairro de São Pedro. O ambiente é calmo, familiar e acolhedor, longe da pressão turística mais intensa. É recomendado para casais, famílias e viajantes que valorizam trato próximo. Pode saborear pratos do dia, grelhados ou opções tradicionais num ambiente tranquilo."
+},
+{
+"nome": "Igreja de Santa Maria",
+"cidade": "Sintra",
+"categoria": "igreja",
+"morada": "Largo de Santa Maria, 2710-614 Sintra",
+"latitude": 38.79634,
+"longitude": -9.38912,
+"preco_medio": 0,
+"descricao": "Uma das igrejas mais antigas da vila, com história ligada aos primeiros tempos da nacionalidade e detalhes artísticos discretos. O ambiente é sereno, recolhido e histórico, convidando ao silêncio. É indicada para casais, famílias e visitantes interessados em património religioso e história local. Pode observar a nave do templo, os altares e a envolvência tranquila do largo."
+},
+{
+"nome": "Igreja de São Martinho",
+"cidade": "Sintra",
+"categoria": "igreja",
+"morada": "Largo de São Martinho, 2710-563 Sintra",
+"latitude": 38.79855,
+"longitude": -9.38678,
+"preco_medio": 0,
+"descricao": "Um templo histórico junto ao centro que reflete séculos de devoção e arquitetura religiosa adaptada ao longo do tempo. O ambiente é calmo, solene e acolhedor, ideal para uma breve paragem. É adequada para casais, famílias e viajantes que apreciam igrejas tradicionais. Pode entrar para conhecer o interior, apreciar os elementos decorativos e descansar num espaço sossegado."
+},
+{
+"nome": "Santuário da Peninha",
+"cidade": "Sintra",
+"categoria": "igreja",
+"morada": "Estrada da Peninha, 2710-405 Sintra",
+"latitude": 38.77042,
+"longitude": -9.45918,
+"preco_medio": 0,
+"descricao": "Uma capela e conjunto romântico no topo da serra com vistas avassaladoras sobre o oceano e o litoral. O ambiente é dramático, ventoso e espiritual, com sensação de horizonte infinito. É indicado para casais, caminhantes e fotógrafos em busca de paisagens marcantes. Pode visitar a ermida, explorar os arredores rochosos e assistir ao pôr do sol sobre o mar."
+},
+{
+"nome": "Miradouro de Santa Eufémia",
+"cidade": "Sintra",
+"categoria": "miradouro",
+"morada": "Estrada de Santa Eufémia, 2710-405 Sintra",
+"latitude": 38.79318,
+"longitude": -9.38245,
+"preco_medio": 0,
+"descricao": "Um ponto elevado na encosta da serra que descortina vistas amplas sobre a vila, os palácios e o vale circundante. O ambiente é calmo, natural e panorâmico, ótimo para respirar ar puro. É indicado para casais, famílias e amantes de fotografia ou caminhadas leves. Pode contemplar a paisagem a partir do topo, tirar fotografias e desfrutar do sossego da serra."
+},
+{
+"nome": "Miradouro do Cabo da Roca",
+"cidade": "Sintra",
+"categoria": "miradouro",
+"morada": "Estrada do Cabo da Roca, 2705-001 Colares",
+"latitude": 38.78035,
+"longitude": -9.49892,
+"preco_medio": 0,
+"descricao": "O ponto mais ocidental da Europa continental oferece arribas escarpadas sobre o Atlântico e vento constante. O ambiente é grandioso, aberto e revigorante, muitas vezes com luz atlântica intensa. É ideal para casais, famílias, grupos e viajantes que querem marcar o fim da terra. Pode caminhar junto às falésias demarcadas, observar o farol e fotografar o horizonte marítimo."
+},
+{
+"nome": "Miradouro de Vigia (Azenhas do Mar)",
+"cidade": "Sintra",
+"categoria": "miradouro",
+"morada": "Rua da Praia, 2705-062 Colares",
+"latitude": 38.84092,
+"longitude": -9.46485,
+"preco_medio": 0,
+"descricao": "Uma varanda natural sobre o oceano que enquadra as casas brancas agarradas à arriba e a piscina oceânica. O ambiente é pitoresco, romântico e refrescante, com o som constante das ondas. É indicado para casais, famílias e visitantes que procuram cenários costeiros fotogénicos. Pode admirar a vista panorâmica, tirar fotografias ao entardecer e descer depois para a vila."
+},
+{
+"nome": "Feira de São Pedro de Sintra",
+"cidade": "Sintra",
+"categoria": "mercado",
+"morada": "Largo Doutor David Alves, 2710-619 Sintra",
+"latitude": 38.79442,
+"longitude": -9.38968,
+"preco_medio": 0,
+"descricao": "Uma feira tradicional com forte ligação à vida local, onde se misturam bancas, comércio e convívio comunitário. O ambiente é animado, popular e autêntico, com energia de bairro. É indicada para famílias, grupos e visitantes curiosos por tradições locais fora dos roteiros habituais. Pode passear entre as bancas, descobrir produtos regionais e sentir o ambiente comunitário."
+},
+{
+"nome": "Mercado Municipal de Sintra (Estefânia)",
+"cidade": "Sintra",
+"categoria": "mercado",
+"morada": "Avenida Heliodoro Salgado, 2710-575 Sintra",
+"latitude": 38.80045,
+"longitude": -9.38215,
+"preco_medio": 0,
+"descricao": "Um espaço de abastecimento local com produtos frescos da região, frutas, hortícolas e comércio de proximidade. O ambiente é prático, genuíno e diário, refletindo o quotidiano de quem vive em Sintra. É adequado para viajantes que gostam de mercados locais e ingredientes frescos. Pode explorar as bancas, conversar com vendedores e escolher produtos sazonais da zona."
+},
+{
+"nome": "Elétrico de Sintra (Passeio Panorâmico)",
+"cidade": "Sintra",
+"categoria": "atividade",
+"morada": "Avenida Heliodoro Salgado, 2710-575 Sintra",
+"latitude": 38.80078,
+"longitude": -9.38324,
+"preco_medio": 5,
+"descricao": "Uma viagem num elétrico histórico ao longo da linha entre a vila e a Praia das Maçãs, atravessando paisagens verdes e rurais. O ambiente é nostálgico, descontraído e divertido, com ritmo pausado. É excelente para famílias com crianças, casais e amantes de transportes vintage. Pode embarcar, observar a mudança da serra para o litoral e desfrutar de um passeio diferente."
+},
+{
+"nome": "Passeio de Tuk-Tuk pela Serra e Vila",
+"cidade": "Sintra",
+"categoria": "atividade",
+"morada": "Largo Rainha Dona Amélia, 2710-616 Sintra",
+"latitude": 38.79825,
+"longitude": -9.39145,
+"preco_medio": 25,
+"descricao": "Uma forma ágil e descontraída de ligar vários pontos de interesse de Sintra sem longas subidas a pé. O ambiente é animado, dinâmico e prático, com explicações rápidas durante o percurso. É indicado para grupos, famílias com mobilidade reduzida a pé e viajantes com pouco tempo. Pode percorrer ruas estreitas e estradas da serra com paragens fotográficas."
+},
+{
+"nome": "Trilho Pedestre da Serra de Sintra",
+"cidade": "Sintra",
+"categoria": "atividade",
+"morada": "Estrada da Pena, 2710-609 Sintra",
+"latitude": 38.78812,
+"longitude": -9.39285,
+"preco_medio": 0,
+"descricao": "Caminhar pelos trilhos sinalizados da serra permite descobrir recantos florestais, fontes e vistas longe das estradas principais. O ambiente é ativo, natural e revigorante, com desníveis variados. É ideal para casais ativos, grupos e caminhantes que gostam de natureza ao ar livre. Pode fazer percursos circulares, observar a biodiversidade e aproveitar o ar fresco da mata."
+},
+{
+"nome": "Aulas de Surf na Praia Grande",
+"cidade": "Sintra",
+"categoria": "atividade",
+"morada": "Avenida Alfredo Coelho, 2705-332 Colares",
+"latitude": 38.81185,
+"longitude": -9.47462,
+"preco_medio": 35,
+"descricao": "Aulas práticas na areia e nas ondas atlânticas orientadas por instrutores locais para aprender ou aperfeiçoar a técnica. O ambiente é energético, jovem e descontraído, com espírito de praia e mar. É indicado para grupos de amigos, jovens, casais e famílias com crianças mais velhas. Pode aprender as bases de segurança, apanhar as primeiras ondas e passar uma manhã ativa junto ao mar."
+},
+{
+"nome": "Azenhas do Mar (Miradouro e Piscina Oceânica)",
+"cidade": "Sintra",
+"categoria": "atividade",
+"morada": "Rua da Praia, 2705-062 Colares",
+"latitude": 38.84128,
+"longitude": -9.46514,
+"preco_medio": 0,
+"descricao": "Um cenário costeiro singular onde as casas brancas se debruçam sobre o mar e a água salgada preenche a piscina junto às rochas. O ambiente é pitoresco, refrescante e cénico, muito procurado para passeios e banhos na época certa. É indicado para casais, famílias e fotógrafos em busca de um lugar icónico da costa. Pode passear pelas ruas inclinadas, observar o mar a bater nas rochas e relaxar junto à água."
+}
+]

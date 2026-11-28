@@ -1,0 +1,502 @@
+[
+{
+"nome": "Largo da Oliveira",
+"cidade": "Guimarães",
+"categoria": "monumento",
+"morada": "Largo da Oliveira, 4810-431 Guimarães",
+"latitude": 41.44265,
+"longitude": -8.29348,
+"preco_medio": 0,
+"descricao": "Praça histórica emblemática no coração do centro medieval, marcada pelo Padrão do Salado e pela arquitetura gótica e manuelina. O ambiente costuma ser animado durante o dia e acolhedor ao entardecer, ideal para passeios a pé e fotografias. É indicado para casais, famílias e visitantes curiosos pela história local. Pode observar os edifícios históricos, relaxar nas esplanadas ao redor e absorver a atmosfera patrimonial da cidade."
+},
+{
+"nome": "Praça de São Tiago",
+"cidade": "Guimarães",
+"categoria": "monumento",
+"morada": "Praça de São Tiago, 4810-431 Guimarães",
+"latitude": 41.44305,
+"longitude": -8.29392,
+"preco_medio": 0,
+"descricao": "Praça pedonal rodeada por fachadas tradicionais com arcadas que criam um cenário cénico e pitoresco. Durante o dia apresenta um ambiente descontraído e à noite torna-se mais animado com as esplanadas ao ar livre. Adapta-se bem a casais, grupos de amigos e famílias em passeio urbano. Permite circular livremente pelo espaço histórico, admirar a arquitetura típica e aproveitar a vida de rua."
+},
+{
+"nome": "Igreja de Nossa Senhora da Oliveira",
+"cidade": "Guimarães",
+"categoria": "igreja",
+"morada": "Largo da Oliveira, 4810-431 Guimarães",
+"latitude": 41.44252,
+"longitude": -8.29305,
+"preco_medio": 0,
+"descricao": "Templo histórico de grande relevância patrimonial, com elementos românicos, góticos e manuelinos junto ao antigo mosteiro. O ambiente interior é calmo, recolhido e propício à contemplação. É adequado para casais, famílias e amantes de arte sacra e arquitetura religiosa. Pode visitar o espaço de culto, apreciar os detalhes arquitetónicos e explorar o claustro e o património envolvente."
+},
+{
+"nome": "Igreja de São Francisco",
+"cidade": "Guimarães",
+"categoria": "igreja",
+"morada": "Largo de São Francisco, 4810-291 Guimarães",
+"latitude": 41.44148,
+"longitude": -8.29625,
+"preco_medio": 0,
+"descricao": "Igreja histórica inserida num largo arborizado que combina traça gótica com intervenções barrocas e talha dourada. O ambiente é sereno e convidativo a uma paragem tranquila durante o roteiro urbano. Serve bem para casais, famílias e viajantes interessados em história e arte religiosa. Pode conhecer o interior do templo, observar os altares e descansar no largo adjacente."
+},
+{
+"nome": "Igreja de São Gualter",
+"cidade": "Guimarães",
+"categoria": "igreja",
+"morada": "Largo Cónego José Maria Gomes, 4810-427 Guimarães",
+"latitude": 41.44432,
+"longitude": -8.29085,
+"preco_medio": 0,
+"descricao": "Templo barroco de torres gémeas que domina visualmente a zona do Toural e simboliza a devoção local. O espaço oferece um ambiente solene e sossegado no interior, contrastando com a movimentação da praça próxima. É indicado para famílias, casais e visitantes que apreciam património religioso. Pode visitar a igreja, admirar a fachada simétrica e percorrer as ruas envolventes."
+},
+{
+"nome": "Igreja de Santos Passos",
+"cidade": "Guimarães",
+"categoria": "igreja",
+"morada": "Largo de Santos Passos, 4810-434 Guimarães",
+"latitude": 41.44515,
+"longitude": -8.29218,
+"preco_medio": 0,
+"descricao": "Igreja de traça barroca situada numa zona recolhida, conhecida pela sua fachada elegante e ambiente tradicional. Mantém um clima calmo e introspetivo, ideal para quem procura momentos de pausa longe das artérias mais ruidosas. Funciona bem para casais, famílias e entusiastas do barroco minhoto. Pode explorar o interior do templo e caminhar pelas imediações históricas."
+},
+{
+"nome": "Igreja de São Miguel do Castelo",
+"cidade": "Guimarães",
+"categoria": "igreja",
+"morada": "Rua Conde Dom Henrique, 4810-412 Guimarães",
+"latitude": 41.44782,
+"longitude": -8.28995,
+"preco_medio": 0,
+"descricao": "Pequena igreja românica de granito situada na colina histórica, associada à tradição fundacional e ao batismo de D. Afonso Henriques. O ambiente é simples, sereno e carregado de simbolismo histórico ao ar livre e no interior. É indicada para famílias com crianças, casais e aficionados por história medieval. Pode observar a arquitetura românica sóbria e integrar a visita num passeio pela zona alta."
+},
+{
+"nome": "Museu da Sociedade Martins Sarmento",
+"cidade": "Guimarães",
+"categoria": "museu",
+"morada": "Rua de Paio Galvão 12, 4810-505 Guimarães",
+"latitude": 41.44375,
+"longitude": -8.29512,
+"preco_medio": 3,
+"descricao": "Instituição cultural de referência dedicada à arqueologia, epigrafia e cultura castreja, incluindo peças da Citânia de Briteiros. O ambiente é calmo, didático e estimulante para quem gosta de investigação histórica. É adequado para famílias com filhos mais velhos, casais e visitantes interessados em arqueologia. Pode percorrer as salas expositivas, observar estátuas de guerreiros lusitanos e consultar o acervo histórico."
+},
+{
+"nome": "Museu de Arte Moderna Vila Flor",
+"cidade": "Guimarães",
+"categoria": "museu",
+"morada": "Avenida Dom Afonso Henriques 701, 4810-431 Guimarães",
+"latitude": 41.44185,
+"longitude": -8.29168,
+"preco_medio": 4,
+"descricao": "Espaço expositivo de arte contemporânea instalado junto ao jardim do Palácio Vila Flor, com exposições temporárias e coleções de arte moderna. O ambiente é contemporâneo, tranquilo e inspirador, com ligação fluida a áreas ajardinadas. É ideal para casais, grupos culturais e famílias que apreciam artes visuais. Pode visitar as galerias, participar em atividades culturais programadas e passear pelos jardins contíguos."
+},
+{
+"nome": "Museu da Agricultura de Guimarães",
+"cidade": "Guimarães",
+"categoria": "museu",
+"morada": "Rua da Quinta, 4810-394 Guimarães",
+"latitude": 41.44865,
+"longitude": -8.28745,
+"preco_medio": 2,
+"descricao": "Núcleo museológico que retrata as práticas agrícolas tradicionais, alfaias e modos de vida rurais do Vale do Ave. Apresenta um ambiente sossegado, autêntico e educativo num enquadramento ligado à memória rural. É excelente para famílias com crianças, casais e curiosos pelas tradições locais. Pode explorar os espaços expositivos, conhecer instrumentos antigos e compreender a relação da região com a terra."
+},
+{
+"nome": "Museu da Cultura Castreja",
+"cidade": "Guimarães",
+"categoria": "museu",
+"morada": "Rua da Citânia, 4815-420 São Salvador de Briteiros",
+"latitude": 41.52545,
+"longitude": -8.31685,
+"preco_medio": 3,
+"descricao": "Museu de apoio ao sítio arqueológico da Citânia de Briteiros, focado na vida quotidiana, habitação e arte das comunidades castrejas. O ambiente é tranquilo e imersivo, rodeado por paisagem rural e vestígios pré-romanos. É indicado para famílias, casais e grupos interessados em pré-história e arqueologia. Pode ver achados arqueológicos originais e articular a visita com o percurso pelas ruínas."
+},
+{
+"nome": "Citânia de Briteiros",
+"cidade": "Guimarães",
+"categoria": "monumento",
+"morada": "Rua da Citânia, 4815-420 São Salvador de Briteiros",
+"latitude": 41.52615,
+"longitude": -8.31542,
+"preco_medio": 4,
+"descricao": "Extenso povoado fortificado da Idade do Ferro no alto de um monte, com muralhas, casas circulares e calçadas preservadas. O ambiente ao ar livre é amplo, arejado e calmo, com vistas panorâmicas sobre o vale. É recomendado para famílias com crianças, casais e amantes de arqueologia e caminhadas leves. Pode caminhar entre as estruturas em pedra, explorar a Pedra Formosa e desfrutar da paisagem."
+},
+{
+"nome": "Parque da Cidade Desportiva",
+"cidade": "Guimarães",
+"categoria": "parque",
+"morada": "Rua Dom João IV, 4810-272 Guimarães",
+"latitude": 41.44692,
+"longitude": -8.29945,
+"preco_medio": 0,
+"descricao": "Amplo espaço verde urbano vocacionado para o lazer ao ar livre, caminhadas, corrida e convívio junto às infraestruturas desportivas. O ambiente é dinâmico e familiar, especialmente durante as tardes e fins de semana. É perfeito para famílias com crianças, grupos de amigos e praticantes de exercício físico. Pode percorrer os trilhos pedonais, relaxar nas zonas relvadas e assistir ou participar em atividades desportivas."
+},
+{
+"nome": "Jardins do Palácio Vila Flor",
+"cidade": "Guimarães",
+"categoria": "parque",
+"morada": "Avenida Dom Afonso Henriques 701, 4810-431 Guimarães",
+"latitude": 41.44115,
+"longitude": -8.29125,
+"preco_medio": 0,
+"descricao": "Jardins históricos em socalcos com árvores frondosas, fontes, esculturas e vistas sobre a encosta e o centro da cidade. O ambiente é romântico, calmo e sombreado, convidando a pausas relaxantes. É ideal para casais, famílias e visitantes que procuram um refúgio verde no centro urbano. Pode passear pelos caminhos arborizados, sentar-se nos miradouros do jardim e apreciar o conjunto arquitetónico."
+},
+{
+"nome": "Parque do Horto",
+"cidade": "Guimarães",
+"categoria": "parque",
+"morada": "Largo do Horto, 4810-427 Guimarães",
+"latitude": 41.44392,
+"longitude": -8.29178,
+"preco_medio": 0,
+"descricao": "Espaço ajardinado recolhido no tecido urbano, com vegetação cuidada e zonas de estar tranquilas junto ao centro histórico. O ambiente é calmo e familiar, ideal para descansar entre visitas culturais. É indicado para casais, famílias e viajantes que pretendem um respiro ao ar livre. Pode ler num banco de jardim, caminhar sem pressas e observar a envolvente urbana."
+},
+{
+"nome": "Parque Urbano da Ribeira de Couros",
+"cidade": "Guimarães",
+"categoria": "parque",
+"morada": "Rua da Ribeira de Couros, 4810-422 Guimarães",
+"latitude": 41.43845,
+"longitude": -8.29682,
+"preco_medio": 0,
+"descricao": "Corredor verde junto à linha de água que liga zonas históricas a áreas contemporâneas de lazer e cultura. O ambiente é natural, fresco e tranquilo, com percursos suaves junto à ribeira. É adequado para famílias com crianças, casais e caminhantes que gostam de espaços verdes lineares. Pode caminhar ou pedalar pelos passadiços e trilhos, observar a vegetação ribeirinha e relaxar."
+},
+{
+"nome": "Miradouro do Monte da Penha",
+"cidade": "Guimarães",
+"categoria": "miradouro",
+"morada": "Estrada da Penha, 4810-059 Guimarães",
+"latitude": 41.43285,
+"longitude": -8.26845,
+"preco_medio": 0,
+"descricao": "Ponto elevado sobre a serra com vistas amplas sobre Guimarães, o vale circundante e as formações graníticas da montanha. O ambiente é revigorante e panorâmico, podendo ser calmo nos dias úteis ou mais concorrido aos fins de semana. É ideal para casais, famílias e entusiastas de fotografia de paisagem. Pode contemplar o horizonte, tirar fotografias e aproveitar o ar puro da altitude."
+},
+{
+"nome": "Miradouro da Senhora do Carmo da Penha",
+"cidade": "Guimarães",
+"categoria": "miradouro",
+"morada": "Largo da Penha, 4810-059 Guimarães",
+"latitude": 41.43192,
+"longitude": -8.26712,
+"preco_medio": 0,
+"descricao": "Miradouro junto ao santuário da serra que oferece enquadramentos cénicos entre grandes rochedos e a paisagem verdejante do Minho. O ambiente é sereno e contemplativo, com forte ligação ao património religioso da montanha. É indicado para casais, famílias e visitantes em passeio de fim de dia. Pode apreciar as vistas panorâmicas, percorrer os caminhos entre penedos e desfrutar da tranquilidade do local."
+},
+{
+"nome": "Miradouro do Largo da Condessa do Juncal",
+"cidade": "Guimarães",
+"categoria": "miradouro",
+"morada": "Largo da Condessa do Juncal, 4810-427 Guimarães",
+"latitude": 41.44358,
+"longitude": -8.29105,
+"preco_medio": 0,
+"descricao": "Espaço urbano aberto com vista sobre telhados históricos, ruas antigas e a encosta da cidade. O ambiente é descontraído e acolhedor, ótimo para uma pausa curta durante um percurso a pé. É adequado para casais, grupos de amigos e viajantes em exploração urbana. Pode observar a malha urbana histórica, descansar ao ar livre e seguir a pé para as praças vizinhas."
+},
+{
+"nome": "Miradouro de Santa Luzia",
+"cidade": "Guimarães",
+"categoria": "miradouro",
+"morada": "Rua de Santa Luzia, 4810-415 Guimarães",
+"latitude": 41.44675,
+"longitude": -8.28892,
+"preco_medio": 0,
+"descricao": "Ponto de observação elevado na zona alta que proporciona uma perspetiva aberta sobre o casario vimaranense e os montes próximos. O ambiente é calmo e panorâmico, longe do bulício comercial do centro baixo. É indicado para casais e visitantes que gostam de vistas desafogadas. Pode contemplar a cidade a partir de um ângulo distinto e aproveitar a luz natural ao final da tarde."
+},
+{
+"nome": "Mercado Municipal de Guimarães",
+"cidade": "Guimarães",
+"categoria": "mercado",
+"morada": "Largo João Franco, 4810-424 Guimarães",
+"latitude": 41.44095,
+"longitude": -8.29485,
+"preco_medio": 0,
+"descricao": "Mercado tradicional onde se reúnem bancas de produtos hortícolas frescos, frutas, peixe e especialidades regionais do Minho. O ambiente é autêntico, vibrante e animado, sobretudo nas manhãs mais movimentadas. É excelente para famílias, casais e amantes de gastronomia local. Pode comprar produtos frescos da época, conversar com os produtores e sentir o ritmo quotidiano da cidade."
+},
+{
+"nome": "Mercado de Produtores Locais da Praça do Toural",
+"cidade": "Guimarães",
+"categoria": "mercado",
+"morada": "Largo do Toural, 4810-427 Guimarães",
+"latitude": 41.44468,
+"longitude": -8.29275,
+"preco_medio": 0,
+"descricao": "Feira periódica ao ar livre numa das praças centrais, dedicada a produtos agrícolas, fumeiro, pão e artesanato da região. O ambiente é acolhedor, comunitário e animado, com contacto direto com quem produz. É indicado para famílias com crianças, casais e grupos que valorizam produtos locais. Pode provar e adquirir iguarias regionais, descobrir saberes tradicionais e passear pela praça."
+},
+{
+"nome": "Restaurante Histórico",
+"cidade": "Guimarães",
+"categoria": "restaurante",
+"morada": "Praça de São Tiago 17, 4810-431 Guimarães",
+"latitude": 41.44312,
+"longitude": -8.29385,
+"preco_medio": 28,
+"descricao": "Restaurante localizado numa praça emblemática do centro histórico, focado na cozinha tradicional portuguesa e minhota. O ambiente é acolhedor e animado, com esplanada voltada para a animação da praça. É indicado para casais, famílias e grupos que procuram uma refeição completa no coração da cidade. Pode saborear pratos típicos regionais, acompanhar com vinhos verdes e desfrutar da localização central."
+},
+{
+"nome": "Restaurante Cor de Tangerina",
+"cidade": "Guimarães",
+"categoria": "restaurante",
+"morada": "Largo do Toural 112, 4810-427 Guimarães",
+"latitude": 41.44445,
+"longitude": -8.29315,
+"preco_medio": 22,
+"descricao": "Espaço gastronómico descontraído junto ao Toural com proposta culinária criativa e opções equilibradas e vegetarianas. O ambiente é moderno, convidativo e tranquilo, ideal para refeições sem pressas. É adequado para casais, grupos de amigos e famílias com gostos variados. Pode experimentar pratos de autor com ingredientes frescos, sobremesas caseiras e bebidas variadas."
+},
+{
+"nome": "Restaurante A Cozinha",
+"cidade": "Guimarães",
+"categoria": "restaurante",
+"morada": "Rua da Rainha Dona Maria II 14, 4810-425 Guimarães",
+"latitude": 41.44215,
+"longitude": -8.29248,
+"preco_medio": 75,
+"descricao": "Restaurante de cozinha contemporânea de autor que reinterpreta ingredientes e memórias gastronómicas do território vimaranense. O ambiente é intimista, elegante e calmo, pensado para uma experiência à mesa cuidada. É especialmente indicado para casais e apreciadores de alta gastronomia. Pode viver um percurso de degustação sazonal e explorar harmonizações vínicas atentas."
+},
+{
+"nome": "Restaurante Solar do Arco",
+"cidade": "Guimarães",
+"categoria": "restaurante",
+"morada": "Rua da Rainha Dona Maria II 24, 4810-425 Guimarães",
+"latitude": 41.44228,
+"longitude": -8.29232,
+"preco_medio": 25,
+"descricao": "Casa de refeições tradicional no centro histórico que privilegia receitas portuguesas reconfortantes e doses generosas. O ambiente é familiar, caloroso e descontraído, adequado a almoços ou jantares convívio. É recomendado para famílias, grupos e casais que apreciam comida caseira bem confecionada. Pode pedir especialidades de carne ou peixe, acompanhamentos clássicos e doces tradicionais."
+},
+{
+"nome": "Restaurante Sra. Linda",
+"cidade": "Guimarães",
+"categoria": "restaurante",
+"morada": "Largo de São Francisco 18, 4810-291 Guimarães",
+"latitude": 41.44162,
+"longitude": -8.29605,
+"preco_medio": 24,
+"descricao": "Restaurante situado junto ao Largo de São Francisco com ementa inspirada na gastronomia portuguesa tradicional e petiscos bem servidos. O ambiente é acolhedor e animado, com clima informal e próximo. É indicado para grupos de amigos, famílias e casais em passeio pela cidade. Pode partilhar pratos da casa, provar especialidades regionais e relaxar numa zona arborizada."
+},
+{
+"nome": "Restaurante Mãe d'Água",
+"cidade": "Guimarães",
+"categoria": "restaurante",
+"morada": "Rua da Rainha Dona Maria II 42, 4810-425 Guimarães",
+"latitude": 41.44245,
+"longitude": -8.29212,
+"preco_medio": 26,
+"descricao": "Restaurante com identidade local que valoriza produtos regionais e pratos tradicionais com apresentação cuidada. O ambiente é sereno e convidativo, propício a conversas prolongadas à volta da mesa. É ideal para casais, famílias e pequenos grupos que buscam autenticidade culinária. Pode degustar pratos típicos do norte de Portugal, vinhos regionais e sobremesas da casa."
+},
+{
+"nome": "Café Milenar",
+"cidade": "Guimarães",
+"categoria": "café",
+"morada": "Largo do Toural 68, 4810-427 Guimarães",
+"latitude": 41.44482,
+"longitude": -8.29255,
+"preco_medio": 4,
+"descricao": "Café tradicional junto ao Toural onde se mantém o hábito de tomar café, ler o jornal ou fazer uma pausa a meio do dia. O ambiente é clássico e descontraído, com movimento constante ao longo da jornada. É indicado para casais, famílias e viajantes que pretendem descansar no centro. Pode pedir um café expresso, pastelaria local e observar o movimento da praça."
+},
+{
+"nome": "Café Atlântico",
+"cidade": "Guimarães",
+"categoria": "café",
+"morada": "Largo do Toural 85, 4810-427 Guimarães",
+"latitude": 41.44462,
+"longitude": -8.29292,
+"preco_medio": 5,
+"descricao": "Estabelecimento de café com tradição urbana na zona do Toural, ideal para pequenos-almoços, lanches ou conversas informais. O ambiente é acolhedor e animado, com espírito de encontro quotidiano. É adequado para casais, grupos e famílias em pausa durante o passeio. Pode saborear bebidas quentes ou frias, salgados e doces tradicionais."
+},
+{
+"nome": "Pastelaria Clarinha",
+"cidade": "Guimarães",
+"categoria": "café",
+"morada": "Rua de Santo António 34, 4810-430 Guimarães",
+"latitude": 41.44342,
+"longitude": -8.29322,
+"preco_medio": 5,
+"descricao": "Casa de pastelaria e café reconhecida pelas especialidades doces locais, incluindo os célebres tortos de Guimarães. O ambiente é doce, acolhedor e familiar, perfeito para um lanche reconfortante. É indicado para famílias com crianças, casais e apreciadores de conventualidade e pastelaria. Pode provar tortos de Guimarães, café acabado de tirar e outras delícias de confeitaria."
+},
+{
+"nome": "Café Ramada",
+"cidade": "Guimarães",
+"categoria": "café",
+"morada": "Rua Paio Galvão 84, 4810-505 Guimarães",
+"latitude": 41.44395,
+"longitude": -8.29465,
+"preco_medio": 4,
+"descricao": "Café de bairro com ambiente simples e hospitaleiro, adequado para começar o dia ou fazer uma paragem tranquila fora do núcleo mais turístico. O clima é calmo e próximo, favorecendo conversas leves. É ideal para casais e viajantes que gostam de locais mais locais e menos apressados. Pode tomar um café, comer uma torrada ou um bolo simples e seguir o itinerário."
+},
+{
+"nome": "Bar Sete Colinas",
+"cidade": "Guimarães",
+"categoria": "bar",
+"morada": "Rua de Santa Maria 55, 4810-435 Guimarães",
+"latitude": 41.44418,
+"longitude": -8.29195,
+"preco_medio": 8,
+"descricao": "Bar inserido numa das ruas históricas mais características, com ambiente acolhedor e descontraído ao final da tarde e à noite. O clima é animado e sociável, propício ao convívio entre amigos ou a um copo a dois. É indicado para casais e grupos de amigos que procuram animação noturna moderada. Pode pedir cervejas, vinhos ou cocktails simples e conviver na zona histórica."
+},
+{
+"nome": "Oub'lá Bar",
+"cidade": "Guimarães",
+"categoria": "bar",
+"morada": "Rua de Santo António 72, 4810-430 Guimarães",
+"latitude": 41.44368,
+"longitude": -8.29288,
+"preco_medio": 9,
+"descricao": "Bar noturno com personalidade alternativa no centro histórico, conhecido pela música selecionada e pela atmosfera descontraída. O ambiente é animado e criativo, atraindo público notívago e cultural. É recomendado para grupos de amigos e casais que gostam de espaços com identidade musical. Pode desfrutar de bebidas variadas, ouvir música e socializar num ambiente informal."
+},
+{
+"nome": "Caffe Lounge Guimarães",
+"cidade": "Guimarães",
+"categoria": "bar",
+"morada": "Largo do Toural 98, 4810-427 Guimarães",
+"latitude": 41.44452,
+"longitude": -8.29302,
+"preco_medio": 10,
+"descricao": "Espaço de lounge junto ao Toural vocacionado para bebidas ao fim da tarde e à noite, com iluminação cuidada e ambiente moderno. O clima transita de descontraído para mais animado ao longo da noite. É adequado para casais e grupos de amigos em saída noturna. Pode pedir gin, cocktails ou outras bebidas e relaxar em boa companhia."
+},
+{
+"nome": "Bar Sentido",
+"cidade": "Guimarães",
+"categoria": "bar",
+"morada": "Rua da Rainha Dona Maria II 58, 4810-425 Guimarães",
+"latitude": 41.44262,
+"longitude": -8.29192,
+"preco_medio": 8,
+"descricao": "Bar acolhedor no centro da cidade que oferece um espaço informal para convívio noturno e descontração após um dia de passeios. O ambiente é animado e próximo, favorecendo o encontro entre amigos. É indicado para grupos de amigos e casais que apreciam noites descontraídas. Pode escolher entre diversas bebidas, conversar e aproveitar a vida noturna local."
+},
+{
+"nome": "Teleférico de Guimarães",
+"cidade": "Guimarães",
+"categoria": "atividade",
+"morada": "Avenida Conde Margaride, 4810-430 Guimarães",
+"latitude": 41.43985,
+"longitude": -8.28865,
+"preco_medio": 6,
+"descricao": "Ligação aérea por cabine que liga a base da cidade ao topo do monte da Penha, oferecendo uma subida panorâmica suave sobre o arvoredo. O ambiente é empolgante e cénico, com sensação de aventura tranquila para todas as idades. É excelente para famílias com crianças, casais e grupos que procuram uma experiência diferente. Pode viajar nas cabines suspensas, observar a paisagem de cima e chegar diretamente à zona da serra."
+},
+{
+"nome": "Percurso Pedestre do Monte da Penha",
+"cidade": "Guimarães",
+"categoria": "atividade",
+"morada": "Estrada da Penha, 4810-059 Guimarães",
+"latitude": 41.43245,
+"longitude": -8.26785,
+"preco_medio": 0,
+"descricao": "Trilho pedestre na serra que serpenteia entre formações rochosas, grutas e bosques densos com vistas sobre a região. O ambiente é natural, calmo e revigorante, ideal para contacto direto com a natureza. É indicado para famílias ativas, casais e grupos de caminhantes. Pode caminhar pelos percursos sinalizados, explorar passagens entre penedos e respirar o ar da montanha."
+},
+{
+"nome": "Centro Cultural Vila Flor",
+"cidade": "Guimarães",
+"categoria": "atividade",
+"morada": "Avenida Dom Afonso Henriques 701, 4810-431 Guimarães",
+"latitude": 41.44145,
+"longitude": -8.29155,
+"preco_medio": 12,
+"descricao": "Equipamento cultural de referência com programação regular de teatro, música, dança e cinema num espaço moderno integrado no conjunto de Vila Flor. O ambiente é cultural, envolvente e dinâmico durante os espetáculos. É ideal para casais, grupos culturais e famílias com jovens que procuram artes performativas. Pode assistir a concertos ou peças de teatro e disfrutar dos espaços de acolhimento."
+},
+{
+"nome": "Rota Histórica das Ruas Medievais",
+"cidade": "Guimarães",
+"categoria": "atividade",
+"morada": "Rua de Santa Maria, 4810-435 Guimarães",
+"latitude": 41.44385,
+"longitude": -8.29215,
+"preco_medio": 0,
+"descricao": "Passeio a pé autoguiado ou em grupo pelas ruas estreitas empedradas do centro histórico, ligando casas brasonadas, largos e recantos medievais. O ambiente é evocativo e pitoresco, com ritmo calmo e de descoberta. É adequado para famílias, casais e grupos interessados em património e fotografia. Pode percorrer a rua a pé, observar brasões e janelas antigas e descobrir detalhes arquitetónicos."
+},
+{
+"nome": "Palácio de Vila Flor",
+"cidade": "Guimarães",
+"categoria": "monumento",
+"morada": "Avenida Dom Afonso Henriques 701, 4810-431 Guimarães",
+"latitude": 41.44162,
+"longitude": -8.29142,
+"preco_medio": 0,
+"descricao": "Edifício senhorial setecentista de arquitetura civil nobre que enquadra um dos conjuntos patrimoniais mais elegantes da cidade. O ambiente exterior é sereno e requintado, em harmonia com os jardins adjacentes. É indicado para casais, famílias e amantes de arquitetura histórica. Pode admirar a fachada e os jardins envolventes e integrar a visita no complexo cultural de Vila Flor."
+},
+{
+"nome": "Padrão do Salado",
+"cidade": "Guimarães",
+"categoria": "monumento",
+"morada": "Largo da Oliveira, 4810-431 Guimarães",
+"latitude": 41.44268,
+"longitude": -8.29335,
+"preco_medio": 0,
+"descricao": "Monumento gótico em pedra erguido no Largo da Oliveira, comemorativo da batalha do Salado e elemento icónico da praça medieval. O ambiente é histórico e animado pela presença de visitantes ao redor da praça. É adequado para famílias com crianças, casais e curiosos pela história medieval portuguesa. Pode observar as esculturas e inscrições do monumento e enquadrá-lo nas fotografias do centro histórico."
+},
+{
+"nome": "Casa dos Carneiros",
+"cidade": "Guimarães",
+"categoria": "monumento",
+"morada": "Rua de Santa Maria 67, 4810-435 Guimarães",
+"latitude": 41.44435,
+"longitude": -8.29182,
+"preco_medio": 0,
+"descricao": "Casa histórica emblemática na Rua de Santa Maria, com traça tradicional e ligação à memória urbana e arquitetónica da cidade. O ambiente na rua é calmo e charmoso, convidando a um percurso a pé atento. É indicado para casais e visitantes apaixonados por arquitetura antiga. Pode observar a fachada histórica e prosseguir a caminhada pela artéria medieval."
+},
+{
+"nome": "Casa da Memória de Guimarães",
+"cidade": "Guimarães",
+"categoria": "museu",
+"morada": "Rua da Rainha Dona Maria II 75, 4810-425 Guimarães",
+"latitude": 41.44288,
+"longitude": -8.29165,
+"preco_medio": 3,
+"descricao": "Espaço expositivo dedicado à identidade, memória coletiva e evolução social e cultural de Guimarães ao longo do tempo. O ambiente é contemporâneo, calmo e interativo, convidando à reflexão sobre a cidade. É excelente para famílias, casais e visitantes que querem compreender a alma local. Pode explorar instalações e conteúdos multimédia sobre a história recente e as tradições vimaranenses."
+},
+{
+"nome": "Convento de Santa Clara",
+"cidade": "Guimarães",
+"categoria": "monumento",
+"morada": "Largo de Santa Clara, 4810-432 Guimarães",
+"latitude": 41.44295,
+"longitude": -8.29448,
+"preco_medio": 0,
+"descricao": "Conjunto conventual histórico com fachada imponente e forte presença no percurso entre o centro histórico e a zona sul. O ambiente envolvente é calmo e solene, com atmosfera de recolhimento patrimonial. É adequado para casais, famílias e entusiastas da história monástica e arquitetónica. Pode observar o conjunto edificado, caminhar pelo largo e conhecer a sua importância histórica."
+},
+{
+"nome": "Igreja da Misericórdia de Guimarães",
+"cidade": "Guimarães",
+"categoria": "igreja",
+"morada": "Largo da Misericórdia, 4810-429 Guimarães",
+"latitude": 41.44325,
+"longitude": -8.29358,
+"preco_medio": 0,
+"descricao": "Templo histórico ligado à assistência e à tradição filantrópica da cidade, com traça clássica e elementos artísticos relevantes. O ambiente é sereno e discreto no interior, num enquadramento histórico central. É indicado para casais, famílias e visitantes interessados em património religioso e social. Pode visitar o espaço interior e percorrer as ruelas próximas no centro histórico."
+},
+{
+"nome": "Parque da Penha",
+"cidade": "Guimarães",
+"categoria": "parque",
+"morada": "Estrada da Penha, 4810-059 Guimarães",
+"latitude": 41.43165,
+"longitude": -8.26895,
+"preco_medio": 0,
+"descricao": "Área florestal e de lazer na montanha da Penha com clareiras, zonas de merendas, árvores altas e caminhos sombreados. O ambiente é natural, fresco e familiar, propício a dias inteiros ao ar livre. É perfeito para famílias com crianças, grupos de amigos e casais que gostam de piqueniques e natureza. Pode fazer um piquenique, caminhar pelos trilhos da mata e relaxar longe do ritmo urbano."
+},
+{
+"nome": "Miradouro do Monte Latito",
+"cidade": "Guimarães",
+"categoria": "miradouro",
+"morada": "Rua do Monte Latito, 4810-059 Guimarães",
+"latitude": 41.43485,
+"longitude": -8.27125,
+"preco_medio": 0,
+"descricao": "Ponto alto na encosta da serra que oferece vistas desafogadas sobre o vale e a envolvente natural de Guimarães. O ambiente é tranquilo e pouco massificado, ideal para quem procura sossego e paisagem. É indicado para casais e caminhantes em busca de panoramas naturais. Pode contemplar o horizonte, tirar fotografias e desfrutar do silêncio da encosta."
+},
+{
+"nome": "Restaurante Buganvilia",
+"cidade": "Guimarães",
+"categoria": "restaurante",
+"morada": "Largo da Oliveira 28, 4810-431 Guimarães",
+"latitude": 41.44248,
+"longitude": -8.29362,
+"preco_medio": 24,
+"descricao": "Restaurante situado junto ao Largo da Oliveira com cozinha portuguesa variada e pratos pensados para agradar a diferentes paladares. O ambiente é acolhedor e animado, com boa ligação à vida da praça histórica. É adequado para casais, famílias e grupos em passeio pelo centro. Pode escolher pratos de carne, peixe ou opções leves, acompanhados por bebidas da casa."
+},
+{
+"nome": "Pastelaria Santa Cruz",
+"cidade": "Guimarães",
+"categoria": "café",
+"morada": "Largo do Toural 42, 4810-427 Guimarães",
+"latitude": 41.44495,
+"longitude": -8.29238,
+"preco_medio": 4,
+"descricao": "Café e pastelaria junto ao Toural com oferta de doces tradicionais, bolos variados e bebidas para acompanhar qualquer hora do dia. O ambiente é descontraído e familiar, próprio para pausas rápidas ou lanches calmos. É indicado para famílias com crianças, casais e viajantes em exploração urbana. Pode provar especialidades da pastelaria, tomar um café e recuperar energias."
+}
+]

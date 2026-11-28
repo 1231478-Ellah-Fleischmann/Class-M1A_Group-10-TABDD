@@ -1,0 +1,492 @@
+[
+{
+"nome": "Sé Catedral de Faro",
+"cidade": "Faro",
+"categoria": "igreja",
+"morada": "Largo da Sé 15, 8000-138 Faro",
+"latitude": 37.01385,
+"longitude": -7.93512,
+"preco_medio": 5,
+"descricao": "A visita a esta catedral histórica oferece uma experiência cultural e contemplativa num ambiente calmo e solene no coração da Vila Adentro. É indicada para casais, famílias e viajantes interessados em património religioso e arquitetura. Pode explorar a nave, o museu catedralício e subir à torre sineira para vistas sobre a cidade e a ria."
+},
+{
+"nome": "Arco da Vila",
+"cidade": "Faro",
+"categoria": "monumento",
+"morada": "Praça Dom Afonso III, 8000-167 Faro",
+"latitude": 37.01478,
+"longitude": -7.93496,
+"preco_medio": 0,
+"descricao": "A passagem por este arco monumental proporciona uma entrada marcante na zona histórica num ambiente animado e acolhedor. Adapta-se bem a famílias, casais e grupos de passeio a pé pelo centro. Pode observar os detalhes neoclássicos e o ninho de cegonhas no topo, tirar fotografias e seguir para as ruas amuralhadas."
+},
+{
+"nome": "Palácio de Estoi",
+"cidade": "Faro",
+"categoria": "monumento",
+"morada": "Rua de São José 21, 8005-465 Faro",
+"latitude": 37.09425,
+"longitude": -7.89541,
+"preco_medio": 5,
+"descricao": "Este palácio rococó com jardins em socalcos proporciona uma experiência elegante e romântica num ambiente sereno e colorido. É ideal para casais, famílias e amantes de arquitetura e paisagismo histórico. Pode passear entre estátuas, fontes e azulejos nos jardins e admirar os salões decorados."
+},
+{
+"nome": "Ruínas Romanas de Milreu",
+"cidade": "Faro",
+"categoria": "monumento",
+"morada": "Estrada de Milreu, 8005-434 Faro",
+"latitude": 37.09184,
+"longitude": -7.89762,
+"preco_medio": 3,
+"descricao": "A visita a esta antiga vila romana oferece um contacto direto com a história antiga num ambiente calmo, aberto e campestre. Serve bem a famílias, casais e curiosos por arqueologia. Pode caminhar pelos vestígios das termas, observar mosaicos marinhos e explorar o pequeno núcleo interpretativo."
+},
+{
+"nome": "Muralhas de Faro e Porta Árabe",
+"cidade": "Faro",
+"categoria": "monumento",
+"morada": "Rua do Repouso, 8000-318 Faro",
+"latitude": 37.01412,
+"longitude": -7.93625,
+"preco_medio": 0,
+"descricao": "Caminhar junto às antigas muralhas oferece uma experiência histórica e tranquila num ambiente reservado e pitoresco. É indicada para casais, caminhantes e viajantes que gostam de descobrir recantos com memória medieval. Pode percorrer o traçado defensivo, apreciar a pedra antiga e seguir até às zonas ribeirinhas próximas."
+},
+{
+"nome": "Praia da Ilha Deserta (Barreta)",
+"cidade": "Faro",
+"categoria": "praia",
+"morada": "Ilha da Barreta, 8000-000 Faro",
+"latitude": 36.96842,
+"longitude": -7.88215,
+"preco_medio": 0,
+"descricao": "Esta praia isolada proporciona uma experiência natural e de evasão num ambiente calmo, selvagem e muito tranquilo. É perfeita para casais, aventureiros e famílias com crianças maiores que procuram sossego junto ao mar. Pode banhar-se em águas limpas, caminhar ao longo do areal extenso e percorrer os passadiços sobre as dunas."
+},
+{
+"nome": "Praia da Culatra",
+"cidade": "Faro",
+"categoria": "praia",
+"morada": "Ilha da Culatra, 8000-000 Faro",
+"latitude": 36.99218,
+"longitude": -7.84392,
+"preco_medio": 0,
+"descricao": "A praia insular alia mar aberto e ambiente comunitário simples num cenário descontraído, luminoso e acolhedor. Adapta-se bem a famílias, casais e grupos que gostam de dias de praia com atmosfera autêntica. Pode ir a banhos, estender a toalha na areia dourada e passear até ao núcleo piscatório próximo."
+},
+{
+"nome": "Praia dos Faróis",
+"cidade": "Faro",
+"categoria": "praia",
+"morada": "Ilha da Culatra, 8000-000 Faro",
+"latitude": 36.99645,
+"longitude": -7.83918,
+"preco_medio": 0,
+"descricao": "Situada na extremidade da ilha, oferece uma experiência balnear serena e panorâmica num ambiente calmo e arejado. É recomendada para casais e famílias que apreciam praias mais sossegadas e vistas abertas. Pode nadar, caminhar junto à água e observar o farol que dá nome ao local."
+},
+{
+"nome": "Praia do Hangares",
+"cidade": "Faro",
+"categoria": "praia",
+"morada": "Ilha da Culatra, 8000-000 Faro",
+"latitude": 36.98874,
+"longitude": -7.84763,
+"preco_medio": 0,
+"descricao": "Este areal oferece uma experiência de praia descontraída e espaçosa num ambiente tranquilo e de contacto direto com o Atlântico. É indicada para famílias, casais e grupos que procuram espaço na areia longe das zonas mais cheias. Pode apanhar sol, dar mergulhos e caminhar ao longo da linha de costa."
+},
+{
+"nome": "Praia da Ilha da Armona (Vertente Faro)",
+"cidade": "Faro",
+"categoria": "praia",
+"morada": "Ilha da Armona, 8000-000 Faro",
+"latitude": 37.00512,
+"longitude": -7.81245,
+"preco_medio": 0,
+"descricao": "O acesso a esta zona costeira proporciona um dia de praia relaxante num ambiente calmo, natural e revigorante. Adapta-se a casais e famílias que gostam de areias amplas e atmosfera insular. Pode nadar, caminhar pela duna e aproveitar momentos de descanso ao ar livre."
+},
+{
+"nome": "Jardim Manuel Bívar",
+"cidade": "Faro",
+"categoria": "parque",
+"morada": "Jardim Manuel Bívar, 8000-346 Faro",
+"latitude": 37.01568,
+"longitude": -7.93412,
+"preco_medio": 0,
+"descricao": "Este jardim urbano junto à doca apresenta um ambiente animado, arborizado e convidativo no centro da cidade. É ótimo para famílias com crianças, casais e grupos que passeiam à beira-ria. Pode passear sob as árvores, sentar-se nos bancos, ver o movimento do porto e assistir a eventos culturais ao ar livre."
+},
+{
+"nome": "Largo de São Francisco e Jardim",
+"cidade": "Faro",
+"categoria": "parque",
+"morada": "Largo de São Francisco, 8000-142 Faro",
+"latitude": 37.01245,
+"longitude": -7.93289,
+"preco_medio": 0,
+"descricao": "O espaço ajardinado junto ao recinto histórico oferece um ambiente amplo, luminoso e familiar com vista para a ria. É indicado para famílias, grupos e visitantes que procuram espaço aberto para respirar ar puro. Pode caminhar pelos percursos pedonais, descansar à sombra e observar os arredores ribeirinhos."
+},
+{
+"nome": "Mata do Liceu de Faro",
+"cidade": "Faro",
+"categoria": "parque",
+"morada": "Rua de Santo António do Alto, 8000-430 Faro",
+"latitude": 37.02084,
+"longitude": -7.93175,
+"preco_medio": 0,
+"descricao": "Esta mata urbana proporciona uma pausa verde e sossegada num ambiente calmo, sombreado e acolhedor. Adapta-se bem a famílias, leitores e caminhantes que buscam tranquilidade no dia a dia da cidade. Pode fazer caminhadas leves, ler num banco e desfrutar do arvoredo."
+},
+{
+"nome": "Miradouro da Torre da Sé de Faro",
+"cidade": "Faro",
+"categoria": "miradouro",
+"morada": "Largo da Sé 15, 8000-138 Faro",
+"latitude": 37.01392,
+"longitude": -7.93518,
+"preco_medio": 5,
+"descricao": "A subida a este ponto alto proporciona uma experiência panorâmica e serena num ambiente calmo e inspirador. É ideal para casais, fotógrafos e viajantes que querem contemplar Faro de cima. Pode admirar os telhados históricos, os canais da Ria Formosa e o horizonte algarvio."
+},
+{
+"nome": "Miradouro do Jardim Manuel Bívar",
+"cidade": "Faro",
+"categoria": "miradouro",
+"morada": "Jardim Manuel Bívar, 8000-346 Faro",
+"latitude": 37.01542,
+"longitude": -7.93368,
+"preco_medio": 0,
+"descricao": "A frente ribeirinha do jardim funciona como miradouro acessível num ambiente animado, soalheiro e descontraído. É indicado para famílias, casais e visitantes que gostam de observar o plano de água e as embarcações. Pode caminhar junto à margem, tirar fotografias ao pôr do sol e apreciar a brisa da ria."
+},
+{
+"nome": "Miradouro da Doca de Faro",
+"cidade": "Faro",
+"categoria": "miradouro",
+"morada": "Doca de Faro, 8000-346 Faro",
+"latitude": 37.01485,
+"longitude": -7.93245,
+"preco_medio": 0,
+"descricao": "Este ponto junto às embarcações oferece uma perspetiva aberta e relaxante num ambiente marítimo calmo e convidativo. Adapta-se a casais e caminhantes que apreciam paisagens aquáticas ao fim da tarde. Pode observar os barcos atracados, os sapais ao longe e o reflexo da luz na água."
+},
+{
+"nome": "Museu Marítimo Almirante Ramalho Ortigão",
+"cidade": "Faro",
+"categoria": "museu",
+"morada": "Rua da Comunidade Lusíada 12, 8000-250 Faro",
+"latitude": 37.01496,
+"longitude": -7.93448,
+"preco_medio": 3,
+"descricao": "Este espaço museológico oferece uma visita educativa e intimista num ambiente calmo e ligado às tradições do mar. É excelente para famílias com crianças, casais e curiosos por navegação e pesca regional. Pode observar modelos de embarcações, instrumentos náuticos e peças históricas ligadas à costa algarvia."
+},
+{
+"nome": "Galeria Municipal Trem",
+"cidade": "Faro",
+"categoria": "museu",
+"morada": "Rua de São Luís 6, 8000-436 Faro",
+"latitude": 37.01782,
+"longitude": -7.93485,
+"preco_medio": 0,
+"descricao": "A galeria apresenta exposições de arte contemporânea num ambiente calmo, luminoso e culturalmente dinâmico. É indicada para casais, jovens e visitantes interessados em criação artística atual. Pode percorrer as salas expositivas, observar obras variadas e acompanhar a programação cultural da cidade."
+},
+{
+"nome": "Museu Regional do Algarve / Centro Cultural",
+"cidade": "Faro",
+"categoria": "museu",
+"morada": "Rua do Pé da Cruz 25, 8000-405 Faro",
+"latitude": 37.01654,
+"longitude": -7.93562,
+"preco_medio": 2,
+"descricao": "O espaço proporciona uma aproximação cultural e pausada num ambiente sereno e acolhedor na malha urbana. Adapta-se a casais, famílias e viajantes que gostam de conhecer expressões locais e história regional. Pode visitar exposições temáticas, conhecer tradições algarvias e desfrutar de um percurso tranquilo."
+},
+{
+"nome": "Igreja de São Pedro",
+"cidade": "Faro",
+"categoria": "igreja",
+"morada": "Largo de São Pedro 14, 8000-143 Faro",
+"latitude": 37.01692,
+"longitude": -7.93684,
+"preco_medio": 0,
+"descricao": "Esta igreja paroquial oferece uma visita recolhida e tradicional num ambiente calmo e de proximidade com a vida local. É indicada para casais, famílias e visitantes que apreciam arte sacra e espaços históricos sem pressas. Pode apreciar a talha dourada, os altares laterais e a tranquilidade do interior."
+},
+{
+"nome": "Igreja da Misericórdia de Faro",
+"cidade": "Faro",
+"categoria": "igreja",
+"morada": "Rua da Misericórdia, 8000-394 Faro",
+"latitude": 37.01438,
+"longitude": -7.93574,
+"preco_medio": 0,
+"descricao": "O templo renascentista proporciona um momento de visita serena num ambiente elegante e recolhido no centro histórico. Adapta-se bem a casais e viajantes interessados em arquitetura religiosa e história assistencial. Pode observar a fachada clássica, a atmosfera silenciosa e o enquadramento urbano."
+},
+{
+"nome": "Ermida de Nossa Senhora da Guadalupe",
+"cidade": "Faro",
+"categoria": "igreja",
+"morada": "Estrada de Guadalupe, 8005-419 Faro",
+"latitude": 37.05892,
+"longitude": -7.96845,
+"preco_medio": 0,
+"descricao": "Rodeada por oliveiras e pomares, esta ermida oferece uma experiência espiritual e campestre num ambiente muito calmo e romântico. É ideal para casais e caminhantes que procuram um local histórico fora do centro urbano. Pode admirar a arquitetura singela, passear pelos arredores rurais e desfrutar do silêncio."
+},
+{
+"nome": "Restaurante Vila Adentro",
+"cidade": "Faro",
+"categoria": "restaurante",
+"morada": "Rua do Castelo 14, 8000-245 Faro",
+"latitude": 37.01362,
+"longitude": -7.93548,
+"preco_medio": 28,
+"descricao": "Situado na zona histórica, oferece uma experiência gastronómica cuidada num ambiente acolhedor, calmo e charmoso. É indicado para casais e famílias que apreciam cozinha mediterrânica e algarvia num cenário histórico. Pode saborear pratos de peixe, marisco ou carne e acompanhar com vinhos selecionados."
+},
+{
+"nome": "Restaurante Ria Formosa",
+"cidade": "Faro",
+"categoria": "restaurante",
+"morada": "Rua da Comunidade Lusíada 18, 8000-250 Faro",
+"latitude": 37.01512,
+"longitude": -7.93418,
+"preco_medio": 26,
+"descricao": "Com vista para os canais, proporciona uma refeição saborosa num ambiente descontraído, luminoso e familiar. Adapta-se bem a famílias, casais e grupos que procuram sabores ligados à ria e ao mar. Pode provar pratos regionais de peixe fresco, arroz de marisco e sobremesas da casa."
+},
+{
+"nome": "Restaurante Tertúlia Algarvia",
+"cidade": "Faro",
+"categoria": "restaurante",
+"morada": "Praça Afonso III 13, 8000-167 Faro",
+"latitude": 37.01488,
+"longitude": -7.93472,
+"preco_medio": 24,
+"descricao": "Este espaço combina tradição regional e proximidade num ambiente acolhedor, animado e autêntico junto ao arco histórico. É ideal para casais, grupos e viajantes curiosos com a gastronomia tradicional do Algarve. Pode degustar tapas e pratos típicos regionais num clima hospitaleiro."
+},
+{
+"nome": "Restaurante O Castelo",
+"cidade": "Faro",
+"categoria": "restaurante",
+"morada": "Rua do Castelo 2, 8000-245 Faro",
+"latitude": 37.01389,
+"longitude": -7.93532,
+"preco_medio": 25,
+"descricao": "O restaurante apresenta um ambiente tradicional e convidativo no interior das muralhas, propício a refeições tranquilas. Serve bem a casais e famílias que gostam de cozinha caseira com identidade local. Os visitantes podem saborear pratos algarvios clássicos e conversar sem pressas."
+},
+{
+"nome": "Restaurante Cantinho Algarvio",
+"cidade": "Faro",
+"categoria": "restaurante",
+"morada": "Rua de Santo António 34, 8000-283 Faro",
+"latitude": 37.01745,
+"longitude": -7.93412,
+"preco_medio": 18,
+"descricao": "Com ambiente simples, familiar e acolhedor, oferece uma experiência gastronómica direta e reconfortante na baixa da cidade. É recomendado para famílias, grupos e viajantes que procuram comida regional acessível. Pode escolher pratos do dia, grelhados ou receitas tradicionais num espaço descontraído."
+},
+{
+"nome": "Restaurante Adega Dom Fernando",
+"cidade": "Faro",
+"categoria": "restaurante",
+"morada": "Rua do Alportel 68, 8000-200 Faro",
+"latitude": 37.01825,
+"longitude": -7.93345,
+"preco_medio": 22,
+"descricao": "A atmosfera tradicional e calorosa faz deste espaço uma escolha convidativa para refeições de convívio e sabor regional. Adapta-se bem a grupos, famílias e casais que valorizam cozinha portuguesa clássica. Pode saborear pratos de carne e peixe bem confecionados e desfrutar de um serviço próximo."
+},
+{
+"nome": "Restaurante Alameda",
+"cidade": "Faro",
+"categoria": "restaurante",
+"morada": "Avenida da República 139, 8000-079 Faro",
+"latitude": 37.01618,
+"longitude": -7.93285,
+"preco_medio": 21,
+"descricao": "Situado numa zona central e acessível, oferece um ambiente prático, agradável e acolhedor para almoços e jantares. É indicado para famílias, viajantes e pequenos grupos que pretendem uma refeição variada. Pode provar pratos regionais e mediterrânicos num espaço confortável."
+},
+{
+"nome": "Restaurante Estaminé (Ilha Deserta)",
+"cidade": "Faro",
+"categoria": "restaurante",
+"morada": "Ilha da Barreta, 8000-000 Faro",
+"latitude": 36.96895,
+"longitude": -7.88284,
+"preco_medio": 32,
+"descricao": "Com vista panorâmica sobre a ria e o mar, proporciona uma experiência gastronómica memorável num ambiente calmo, romântico e natural. É ideal para casais e famílias que combinam passeio insular com boa mesa. Pode saborear peixe fresco e pratos de mar enquanto contempla a paisagem envolvente."
+},
+{
+"nome": "Café Aliança",
+"cidade": "Faro",
+"categoria": "café",
+"morada": "Rua de Santo António 15, 8000-283 Faro",
+"latitude": 37.01685,
+"longitude": -7.93456,
+"preco_medio": 4,
+"descricao": "Este café histórico oferece um ambiente clássico, animado e acolhedor numa das ruas pedonais mais conhecidas de Faro. É indicado para casais, famílias e visitantes que fazem uma pausa durante o passeio urbano. Pode tomar café, provar doces regionais e observar o movimento da rua."
+},
+{
+"nome": "Pastelaria Colónia",
+"cidade": "Faro",
+"categoria": "café",
+"morada": "Rua de Santo António 62, 8000-283 Faro",
+"latitude": 37.01812,
+"longitude": -7.93389,
+"preco_medio": 5,
+"descricao": "A pastelaria apresenta um ambiente tradicional, doce e convidativo, ideal para lanches e pequenos-almoços descontraídos. Adapta-se bem a famílias com crianças, casais e amantes de doçaria algarvia. Pode degustar morgados, dom rodrigos e pastelaria variada acompanhados de café ou chá."
+},
+{
+"nome": "Café Ria",
+"cidade": "Faro",
+"categoria": "café",
+"morada": "Doca de Faro, 8000-346 Faro",
+"latitude": 37.01502,
+"longitude": -7.93315,
+"preco_medio": 5,
+"descricao": "Com esplanada virada para a água, oferece um ambiente descontraído, luminoso e agradável junto à marina. É ideal para casais, grupos e viajantes que procuram descansar com vista para a ria. Pode beber um café ou refresco, petiscar algo leve e aproveitar a brisa."
+},
+{
+"nome": "Confeitaria Gardy",
+"cidade": "Faro",
+"categoria": "café",
+"morada": "Rua de Santo António 8, 8000-283 Faro",
+"latitude": 37.01658,
+"longitude": -7.93472,
+"preco_medio": 5,
+"descricao": "Este espaço tradicional proporciona uma pausa doce num ambiente acolhedor e familiar no centro pedonal. Serve bem a famílias e casais que querem conhecer especialidades de pastelaria regional. Pode experimentar bolos conventuais, croissants e bebidas quentes num ritmo calmo."
+},
+{
+"nome": "Mercado de Produtos Locais da Baixa",
+"cidade": "Faro",
+"categoria": "mercado",
+"morada": "Rua de São Luís, 8000-436 Faro",
+"latitude": 37.01805,
+"longitude": -7.93492,
+"preco_medio": 9,
+"descricao": "O mercado oferece uma experiência autêntica e animada num ambiente colorido e próximo das tradições locais. É indicado para famílias, casais e viajantes interessados em produtos agrícolas e artesanais da região. Pode explorar bancas com citrinos, hortícolas, compotas e produtos tradicionais algarvios."
+},
+{
+"nome": "Feira de Artesanato e Velharias de Faro",
+"cidade": "Faro",
+"categoria": "mercado",
+"morada": "Jardim Manuel Bívar, 8000-346 Faro",
+"latitude": 37.01554,
+"longitude": -7.93392,
+"preco_medio": 10,
+"descricao": "Este espaço ao ar livre proporciona um passeio descontraído e curioso num ambiente animado e sociável junto à ria. Adapta-se bem a casais, famílias e colecionadores que gostam de descobrir peças variadas. Pode passear entre bancas de artesanato, antiguidades e objetos singulares."
+},
+{
+"nome": "Bar CheSsenta",
+"cidade": "Faro",
+"categoria": "bar",
+"morada": "Rua do Priorado 14, 8000-416 Faro",
+"latitude": 37.01642,
+"longitude": -7.93518,
+"preco_medio": 9,
+"descricao": "Situado na zona histórica, oferece um ambiente noturno animado, descontraído e acolhedor para convívio. É indicado para grupos de amigos e casais que procuram noites animadas no centro da cidade. Pode pedir cervejas artesanais, cocktails ou outras bebidas e conviver num espaço informal."
+},
+{
+"nome": "Columbus Cocktail & Wine Bar",
+"cidade": "Faro",
+"categoria": "bar",
+"morada": "Rua do Priorado 22, 8000-416 Faro",
+"latitude": 37.01651,
+"longitude": -7.93505,
+"preco_medio": 11,
+"descricao": "Este bar combina ambiente moderno e convidativo com foco em bebidas preparadas e momentos de descontração. Adapta-se a casais e pequenos grupos que apreciam um copo ao fim da tarde ou à noite. Pode provar cocktails, vinhos ou gins e desfrutar de um ambiente acolhedor."
+},
+{
+"nome": "LAB Terço Bar",
+"cidade": "Faro",
+"categoria": "bar",
+"morada": "Rua do Terço 17, 8000-439 Faro",
+"latitude": 37.01715,
+"longitude": -7.93589,
+"preco_medio": 8,
+"descricao": "Com ambiente alternativo, próximo e descontraído, proporciona uma experiência noturna criativa e informal. É boa opção para jovens, grupos e casais que gostam de espaços com identidade própria. Pode tomar uma bebida, conversar com amigos e aproveitar a atmosfera descomprometida."
+},
+{
+"nome": "Observação de Aves e Natureza nos Sapais de Faro",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Cais da Porta Nova, 8000-250 Faro",
+"latitude": 37.01345,
+"longitude": -7.93718,
+"preco_medio": 25,
+"descricao": "Esta atividade ao ar livre oferece uma experiência educativa e tranquila num ambiente natural e silencioso junto aos canais. É ideal para famílias com crianças maiores, casais e amantes de vida selvagem. Pode observar aves aquáticas com binóculos, ouvir explicações sobre o ecossistema e fotografar a paisagem."
+},
+{
+"nome": "Passeio de Caiaque pelos Canais da Ria Formosa",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Doca de Faro, 8000-346 Faro",
+"latitude": 37.01475,
+"longitude": -7.93268,
+"preco_medio": 28,
+"descricao": "Remar pelos canais proporciona uma atividade ativa e revigorante num ambiente sereno, aquático e próximo da natureza. Adapta-se bem a casais, grupos de amigos e famílias com crianças habituadas à água. Pode explorar zonas de sapal, remar ao ritmo da maré e desfrutar do contacto direto com a ria."
+},
+{
+"nome": "Percurso Pedestre Guiado pela Vila Adentro",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Arco da Vila, 8000-167 Faro",
+"latitude": 37.01478,
+"longitude": -7.93496,
+"preco_medio": 15,
+"descricao": "O passeio a pé oferece uma descoberta cultural e dinâmica num ambiente histórico, calmo e envolvente. É indicado para famílias, casais e viajantes que querem conhecer a história de Faro com contexto. Pode percorrer praças, muralhas e ruelas enquanto ouve relatos sobre o património local."
+},
+{
+"nome": "Aula de Culinária Algarvia Tradicional",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Rua de São Luís 48, 8000-436 Faro",
+"latitude": 37.01862,
+"longitude": -7.93468,
+"preco_medio": 45,
+"descricao": "Esta oficina prática proporciona uma experiência gastronómica e participativa num ambiente acolhedor, animado e descontraído. É ideal para grupos, casais e famílias que gostam de cozinhar e descobrir ingredientes regionais. Pode aprender receitas tradicionais, preparar pratos típicos e provar o resultado final."
+},
+{
+"nome": "Passeio de Barco ao Pôr do Sol na Ria Formosa",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Cais das Portas do Mar, 8000-346 Faro",
+"latitude": 37.01524,
+"longitude": -7.93342,
+"preco_medio": 30,
+"descricao": "Navegar ao entardecer oferece uma experiência relaxante e romântica num ambiente calmo, dourado e panorâmico. Adapta-se especialmente a casais e grupos que procuram um final de tarde memorável na água. Pode contemplar o pôr do sol sobre os canais, relaxar a bordo e captar fotografias da ria."
+},
+{
+"nome": "Passeio de Bicicleta pelo Litoral e Sapais de Faro",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Jardim Manuel Bívar, 8000-346 Faro",
+"latitude": 37.01561,
+"longitude": -7.93385,
+"preco_medio": 18,
+"descricao": "Pedalar junto à zona ribeirinha proporciona uma atividade ativa e ao ar livre num ambiente luminoso, aberto e agradável. É indicada para famílias, casais e ciclistas recreativos que gostam de percursos planos. Pode percorrer zonas costeiras e espaços verdes, fazer pausas para observar a paisagem e exercitar-se ao ar livre."
+},
+{
+"nome": "Workshop de Doçaria Regional Algarvia",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Rua de Santo António 90, 8000-283 Faro",
+"latitude": 37.01868,
+"longitude": -7.93358,
+"preco_medio": 35,
+"descricao": "Esta atividade criativa oferece um contacto prático com os doces de amêndoa e figo num ambiente acolhedor e descontraído. Serve bem a famílias com crianças, casais e apreciadores de gastronomia doce. Pode moldar especialidades tradicionais, conhecer ingredientes locais e levar doces preparados durante a sessão."
+},
+{
+"nome": "Sessão de Stand-Up Paddle na Ria Formosa",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Praia de Faro - Canal da Ria, 8005-519 Faro",
+"latitude": 37.00485,
+"longitude": -7.99124,
+"preco_medio": 22,
+"descricao": "Praticar stand-up paddle nas águas calmas da ria oferece uma atividade aquática divertida e equilibrada num ambiente soalheiro e relaxante. É recomendada para jovens, casais e famílias com crianças maiores que gostam de desportos náuticos suaves. Pode remar em águas abrigadas, testar o equilíbrio na prancha e aproveitar o sol e a brisa."
+},
+{
+"nome": "Passeio Marítimo até às Ilhas Barreira de Faro",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Cais Comercial de Faro, 8000-250 Faro",
+"latitude": 37.01382,
+"longitude": -7.93685,
+"preco_medio": 20,
+"descricao": "A travessia de barco proporciona uma ligação direta entre a cidade e as ilhas num ambiente marítimo animado, fresco e panorâmico. É indicada para famílias, grupos e viajantes que querem explorar o litoral insular. Pode viajar pelos canais da ria, observar a paisagem costeira e desembarcar para passear ou ir a banhos."
+},
+{
+"nome": "Percurso de Observação de Estrelas no Campo de Faro",
+"cidade": "Faro",
+"categoria": "atividade",
+"morada": "Estrada de Estoi Km 4, 8005-465 Faro",
+"latitude": 37.07418,
+"longitude": -7.91264,
+"preco_medio": 25,
+"descricao": "Esta experiência noturna ao ar livre proporciona um momento contemplativo e curioso num ambiente calmo, escuro e envolvente. É ideal para casais, famílias com crianças maiores e entusiastas de astronomia. Pode observar constelações e corpos celestes com orientação e desfrutar da tranquilidade da noite algarvia."
+}
+]

@@ -1,0 +1,492 @@
+[
+{
+"nome": "Livraria Lello",
+"cidade": "Porto",
+"categoria": "monumento",
+"morada": "Rua das Carmelitas 144, 4050-161 Porto",
+"latitude": 41.14691,
+"longitude": -8.61487,
+"preco_medio": 8,
+"descricao": "Visitar esta livraria histórica proporciona uma imersão arquitetónica num espaço neogótico com escadaria escultural e vitrais coloridos. O ambiente costuma ser animado e concorrido, atraindo curiosos de todo o mundo. É indicado para casais, grupos e amantes de literatura e arquitetura. Os visitantes podem explorar as estantes, admirar os detalhes artísticos e escolher livros."
+},
+{
+"nome": "Torre dos Clérigos",
+"cidade": "Porto",
+"categoria": "monumento",
+"morada": "Rua de São Filipe de Nery, 4050-546 Porto",
+"latitude": 41.14581,
+"longitude": -8.61433,
+"preco_medio": 10,
+"descricao": "Subir ao topo desta torre barroca oferece uma perspetiva panorâmica sobre os telhados e o casario do centro histórico. O ambiente combina a solenidade histórica da igreja anexa com a energia de quem sobe os degraus em busca da vista. É indicado para casais, grupos e famílias com crianças mais crescidas. Pode visitar-se a torre, a igreja e o espaço museológico associado."
+},
+{
+"nome": "Ponte Luís I",
+"cidade": "Porto",
+"categoria": "monumento",
+"morada": "Avenida Gustavo Eiffel, 4000-274 Porto",
+"latitude": 41.13946,
+"longitude": -8.60949,
+"preco_medio": 0,
+"descricao": "Atravessar esta icónica ponte metálica de dois tabuleiros sobre o rio Douro entrega vistas memoráveis sobre a Ribeira e Vila Nova de Gaia. No tabuleiro superior, o ambiente é mais panorâmico e movimentado, enquanto no inferior o ritmo aproxima-se da vida ribeirinha. É indicado para casais, famílias e grupos em passeio a pé. É possível caminhar pelos passadiços pedonais e observar o movimento fluvial e do metro."
+},
+{
+"nome": "Casa da Música",
+"cidade": "Porto",
+"categoria": "monumento",
+"morada": "Avenida da Boavista 604-610, 4149-071 Porto",
+"latitude": 41.15889,
+"longitude": -8.63074,
+"preco_medio": 15,
+"descricao": "Este edifício contemporâneo de linhas geométricas arrojadas oferece uma experiência cultural centrada na música e na arquitetura moderna. O ambiente é sofisticado e cultural, ganhando dinamismo nas noites de espetáculo e nos espaços comuns. É indicado para casais, grupos e famílias interessadas em artes performativas. Os visitantes podem fazer visitas guiadas ao edifício, assistir a concertos ou usufruir da esplanada."
+},
+{
+"nome": "Estação de São Bento",
+"cidade": "Porto",
+"categoria": "monumento",
+"morada": "Praça Almeida Garrett, 4000-069 Porto",
+"latitude": 41.14552,
+"longitude": -8.61099,
+"preco_medio": 0,
+"descricao": "Entrar no átrio desta estação ferroviária significa contemplar milhares de azulejos que retratam episódios da história e da vida rural portuguesa. O ambiente é movimentado e vibrante, marcado pelo fluxo constante de passageiros e visitantes. É indicado para famílias, casais e grupos que procuram contacto rápido com o património artístico. Pode observar-se o painel de azulejos, tirar fotografias e embarcar em viagens de comboio."
+},
+{
+"nome": "Fundação de Serralves - Museu de Arte Contemporânea",
+"cidade": "Porto",
+"categoria": "museu",
+"morada": "Rua Dom João de Castro 210, 4150-417 Porto",
+"latitude": 41.15885,
+"longitude": -8.65963,
+"preco_medio": 22,
+"descricao": "Explorar este museu projeta o visitante para a arte contemporânea num edifício desenhado por Álvaro Siza Vieira envolto numa ampla quinta. O ambiente é sereno e inspirador, favorecendo a contemplação pausada das obras e dos jardins. É indicado para casais, famílias e grupos com gosto por arte e natureza. É possível percorrer as exposições temporárias, passear pelo parque e visitar a Casa de Serralves."
+},
+{
+"nome": "World of Discoveries",
+"cidade": "Porto",
+"categoria": "museu",
+"morada": "Rua de Miragaia 106, 4050-387 Porto",
+"latitude": 41.14345,
+"longitude": -8.62099,
+"preco_medio": 17,
+"descricao": "Este museu interativo recria os Descobrimentos Portugueses através de cenários imersivos, exposições temáticas e um passeio de barco temático. O ambiente é lúdico e envolvente, pensado para despertar a curiosidade de diferentes gerações. É especialmente indicado para famílias com crianças e grupos em busca de uma visita dinâmica. Os visitantes podem percorrer as salas interativas e fazer o percurso fluvial narrado."
+},
+{
+"nome": "Museu Romântico",
+"cidade": "Porto",
+"categoria": "museu",
+"morada": "Rua de Entre-Quintas 220, 4050-240 Porto",
+"latitude": 41.14645,
+"longitude": -8.62853,
+"preco_medio": 5,
+"descricao": "A visita a esta antiga residência oitocentista permite conhecer o quotidiano burguês e romântico do Porto com vista para o rio Douro. O ambiente é calmo, intimista e nostálgico, convidando a um ritmo pausado. É indicado para casais e visitantes que apreciam história social e casas de época. Pode visitar-se o interior mobiliado, os jardins envolventes e desfrutar da vista sobre o Douro."
+},
+{
+"nome": "Museu do Vinho do Porto",
+"cidade": "Porto",
+"categoria": "museu",
+"morada": "Rua de Monchique 45-52, 4050-394 Porto",
+"latitude": 41.14586,
+"longitude": -8.62678,
+"preco_medio": 6,
+"descricao": "Instalado num antigo armazém junto ao rio, este museu dá a conhecer a história, a viticultura e a tradição do vinho do Porto. O ambiente é tranquilo e educativo, ideal para compreender a identidade vinícola da região. É indicado para casais e grupos interessados na cultura do vinho e na história local. Os visitantes podem explorar os núcleos expositivos e participar em provas orientadas."
+},
+{
+"nome": "Museu Militar do Porto",
+"cidade": "Porto",
+"categoria": "museu",
+"morada": "Rua de Dom Hugo 208, 4000-195 Porto",
+"latitude": 41.14492,
+"longitude": -8.60612,
+"preco_medio": 3,
+"descricao": "Este espaço reúne coleções de armamento, uniformes, artilharia e documentos que ilustram a história militar portuguesa. O ambiente é sóbrio e silencioso, propício a uma observação detalhada das peças. É indicado para grupos, famílias com jovens e entusiastas de história militar. Pode percorrer-se o pátio com peças de artilharia e as galerias temáticas."
+},
+{
+"nome": "Igreja de São Francisco",
+"cidade": "Porto",
+"categoria": "igreja",
+"morada": "Rua do Infante Dom Henrique, 4050-297 Porto",
+"latitude": 41.14074,
+"longitude": -8.61569,
+"preco_medio": 9,
+"descricao": "A fachada gótica contrasta com um interior barroco coberto por exuberante talha dourada que impressiona pela riqueza de pormenor. O ambiente é solene, reverente e dramaticamente ornamentado, criando uma experiência visual marcante. É indicado para casais, grupos e visitantes que valorizam arte sacra e arquitetura. É possível visitar a igreja, o museu e as catacumbas."
+},
+{
+"nome": "Igreja do Carmo",
+"cidade": "Porto",
+"categoria": "igreja",
+"morada": "Rua do Carmo, 4050-164 Porto",
+"latitude": 41.14835,
+"longitude": -8.61689,
+"preco_medio": 5,
+"descricao": "Destaca-se pelo grande painel de azulejos na fachada lateral e pela ligação histórica à vizinha Igreja dos Carmelitas. O ambiente é recolhido e luminoso no interior, contrastando com a movimentação da praça envolvente. É indicado para casais e visitantes interessados em arte barroca e azulejaria. Pode visitar-se o templo, as dependências históricas e espaços de exposição associados."
+},
+{
+"nome": "Igreja de Santo Ildefonso",
+"cidade": "Porto",
+"categoria": "igreja",
+"morada": "Praça da Batalha, 4000-101 Porto",
+"latitude": 41.14628,
+"longitude": -8.60695,
+"preco_medio": 0,
+"descricao": "Ergue-se sobre a Praça da Batalha com uma fachada revestida por cerca de onze mil azulejos de autoria de Jorge Colaço. O ambiente exterior é urbano e animado, enquanto o interior convida ao recolhimento e à serenidade. É indicado para casais, famílias e passeantes que exploram a zona da Batalha. Os visitantes podem admirar a fachada, entrar no templo e assistir a celebrações litúrgicas."
+},
+{
+"nome": "Igreja da Trindade",
+"cidade": "Porto",
+"categoria": "igreja",
+"morada": "Praça da Trindade, 4000-539 Porto",
+"latitude": 41.15206,
+"longitude": -8.60988,
+"preco_medio": 0,
+"descricao": "Este templo neoclássico impõe-se na Praça da Trindade com linhas sóbrias e um interior espaçoso e luminoso. O ambiente é calmo e acolhedor, oferecendo uma pausa tranquila no centro da cidade. É indicado para famílias, casais e visitantes que procuram arquitetura religiosa clássica. É possível visitar o espaço interior e acompanhar as celebrações."
+},
+{
+"nome": "Capela das Almas",
+"cidade": "Porto",
+"categoria": "igreja",
+"morada": "Rua de Santa Catarina 428, 4000-443 Porto",
+"latitude": 41.15058,
+"longitude": -8.60329,
+"preco_medio": 0,
+"descricao": "Famosa pelo revestimento de azulejos azuis e brancos que narra cenas da vida de São Francisco de Assis e Santa Catarina. O ambiente exterior é vibrante e comercial devido à localização na rua pedonal, enquanto o interior é sereno. É indicado para casais, famílias e grupos em passeio pelo centro comercial. Pode observar-se a fachada artística e visitar o interior da capela."
+},
+{
+"nome": "Jardins do Palácio de Cristal",
+"cidade": "Porto",
+"categoria": "parque",
+"morada": "Rua de Dom Manuel II, 4050-346 Porto",
+"latitude": 41.14815,
+"longitude": -8.62587,
+"preco_medio": 0,
+"descricao": "Estes jardins românticos reúnem caminhos arborizados, canteiros temáticos, fontes e miradouros voltados para o rio Douro. O ambiente é descontraído e bucólico, com aves em liberdade e recantos sombreados. É excelente para famílias com crianças, casais e grupos que procuram lazer ao ar livre. Os visitantes podem passear entre árvores centenárias, ler num banco e contemplar o rio."
+},
+{
+"nome": "Parque de São Roque",
+"cidade": "Porto",
+"categoria": "parque",
+"morada": "Rua de São Roque da Lameira 2096, 4350-303 Porto",
+"latitude": 41.15636,
+"longitude": -8.58415,
+"preco_medio": 0,
+"descricao": "Este parque urbano mais recatado combina bosques densos, lagos, uma capela histórica e zonas relvadas tranquilas. O ambiente é calmo e pouco massificado, ideal para quem prefere sossego longe das rotas mais turísticas. É indicado para famílias, casais e caminhantes que apreciam espaços verdes discretos. Pode caminhar-se pelos trilhos, descansar à sombra e explorar a quinta histórica."
+},
+{
+"nome": "Jardim de São Lázaro",
+"cidade": "Porto",
+"categoria": "parque",
+"morada": "Rua de São Lázaro, 4000-509 Porto",
+"latitude": 41.14492,
+"longitude": -8.60433,
+"preco_medio": 0,
+"descricao": "Considerado um dos jardins públicos mais antigos da cidade, oferece um coreto, bancos à sombra e um ambiente de bairro acolhedor. O clima é tranquilo e familiar, marcado pelo ritmo quotidiano de moradores e leitores. É indicado para famílias com crianças, casais e quem procura uma pausa relaxante perto do centro. Os visitantes podem passear pelos caminhos, sentar-se junto ao coreto e aproveitar o ar livre."
+},
+{
+"nome": "Miradouro da Vitória",
+"cidade": "Porto",
+"categoria": "miradouro",
+"morada": "Rua de São Bento da Vitória 11, 4050-291 Porto",
+"latitude": 41.14363,
+"longitude": -8.61647,
+"preco_medio": 0,
+"descricao": "Este miradouro revela uma vista aberta sobre as fachadas históricas, a Sé, o rio Douro e as caves de vinho do Porto. O ambiente é contemplativo e fotogénico, ideal para apreciar a luz do final da tarde. É indicado para casais, grupos e fotógrafos em passeio pelo centro histórico. Pode observar-se a paisagem urbana e fluvial e tirar fotografias panorâmicas."
+},
+{
+"nome": "Miradouro das Virtudes",
+"cidade": "Porto",
+"categoria": "miradouro",
+"morada": "Passeio das Virtudes, 4050-630 Porto",
+"latitude": 41.14502,
+"longitude": -8.61945,
+"preco_medio": 0,
+"descricao": "Disposto em socalcos sobre a encosta, este espaço oferece vistas amplas sobre o Douro e um ambiente jovem e descontraído. O clima costuma ser animado, sobretudo ao entardecer, com um ar boémio e informal. É indicado para casais, grupos de amigos e visitantes que gostam de convívio ao ar livre. Os visitantes podem sentar-se nos socalcos, conversar e ver o pôr do sol sobre o rio."
+},
+{
+"nome": "Miradouro da Fontainha",
+"cidade": "Porto",
+"categoria": "miradouro",
+"morada": "Rua da Fontainha, 4300-200 Porto",
+"latitude": 41.14198,
+"longitude": -8.59994,
+"preco_medio": 0,
+"descricao": "Situado numa zona mais elevada a nascente do centro, proporciona uma perspetiva desafogada sobre o vale do Douro e as pontes. O ambiente é sossegado e pouco apressado, oferecendo um ponto de observação mais sereno. É indicado para casais e caminhantes que exploram a vertente oriental da cidade. Pode contemplar-se a paisagem fluvial e aproveitar a tranquilidade do local."
+},
+{
+"nome": "Miradouro do Passeio Alegre",
+"cidade": "Porto",
+"categoria": "miradouro",
+"morada": "Esplanada do Castelo, 4150-355 Porto",
+"latitude": 41.14764,
+"longitude": -8.67085,
+"preco_medio": 0,
+"descricao": "Na foz do rio Douro junto ao Atlântico, este ponto oferece vista panorâmica sobre o encontro das águas doces com o mar e o farol. O ambiente é arejado, marítimo e relaxante, com brisa constante e espaço amplo. É indicado para famílias, casais e grupos em passeio junto à costa da Foz. Os visitantes podem caminhar pelo jardim, observar o farolim e respirar o ar marítimo."
+},
+{
+"nome": "Praia do Homem do Leme",
+"cidade": "Porto",
+"categoria": "praia",
+"morada": "Avenida do Brasil, 4150-152 Porto",
+"latitude": 41.16368,
+"longitude": -8.68541,
+"preco_medio": 0,
+"descricao": "Esta praia urbana na Foz do Douro combina areal amplo, ondas do Atlântico e um paredão marítimo bem estruturado. O ambiente é ativo e familiar, com banhistas e praticantes de atividade física ao ar livre. É indicado para famílias com crianças, casais e grupos que procuram praia na cidade. Pode ir a banhos no mar, apanhar sol no areal e caminhar pelo passeio atlântico."
+},
+{
+"nome": "Praia dos Ingleses",
+"cidade": "Porto",
+"categoria": "praia",
+"morada": "Esplanada do Castelo, 4150-196 Porto",
+"latitude": 41.15385,
+"longitude": -8.67628,
+"preco_medio": 0,
+"descricao": "Recolhida entre formações rochosas na Foz do Douro, oferece um areal mais pequeno e abrigado com vista para o mar. O ambiente é descontraído e próximo de esplanadas, combinando lazer balnear com vida urbana. É indicado para casais, famílias e grupos que apreciam praias citadinas com apoio próximo. Os visitantes podem relaxar na areia, mergulhar e seguir para os cafés da zona."
+},
+{
+"nome": "Praia da Luz",
+"cidade": "Porto",
+"categoria": "praia",
+"morada": "Esplanada do Castelo, 4150-244 Porto",
+"latitude": 41.15732,
+"longitude": -8.67985,
+"preco_medio": 0,
+"descricao": "Situada na Foz do Douro, esta praia apresenta um areal convidativo junto ao paredão marítimo e a zonas de restauração. O ambiente é animado e agradável, com ritmo de passeio junto ao oceano. É indicado para famílias, casais e grupos em dias de sol ou caminhadas à beira-mar. É possível estender a toalha no areal, dar um mergulho e passear pela esplanada."
+},
+{
+"nome": "Praia do Molhe",
+"cidade": "Porto",
+"categoria": "praia",
+"morada": "Esplanada do Castelo, 4150-245 Porto",
+"latitude": 41.15024,
+"longitude": -8.67312,
+"preco_medio": 0,
+"descricao": "Localizada junto à foz do Douro, junta elementos rochosos, areal e proximidade imediata com o jardim e o farolim. O ambiente é dinâmico e descontraído, muito procurado para caminhadas e convívio junto ao mar. É indicado para famílias, casais e grupos que gostam de combinar praia e passeio marítimo. Os visitantes podem caminhar pelo paredão, observar o mar e relaxar na zona envolvente."
+},
+{
+"nome": "Mercado do Bom Sucesso",
+"cidade": "Porto",
+"categoria": "mercado",
+"morada": "Praça do Bom Sucesso 74-90, 4150-145 Porto",
+"latitude": 41.15442,
+"longitude": -8.62875,
+"preco_medio": 14,
+"descricao": "Este mercado coberto alia bancas de produtos frescos a uma oferta variada de petiscos e refeições rápidas num espaço amplo. O ambiente é animado e informal, ideal para refeições partilhadas ou pausas a meio do dia. É indicado para grupos, famílias e casais com gostos gastronómicos diversos. Pode provar-se comida local e internacional, comprar produtos alimentares e conviver nas mesas."
+},
+{
+"nome": "Mercado Temporário de Santa Catarina",
+"cidade": "Porto",
+"categoria": "mercado",
+"morada": "Rua de Santa Catarina 144, 4000-442 Porto",
+"latitude": 41.14862,
+"longitude": -8.60618,
+"preco_medio": 8,
+"descricao": "Este espaço comercial reúne bancas de frutas, legumes, flores e produtos regionais no coração da zona comercial da cidade. O ambiente é popular, direto e movimentado, refletindo o comércio tradicional de proximidade. É indicado para famílias, casais e visitantes interessados em produtos locais frescos. Os visitantes podem fazer compras de mercearia, provar especialidades e circular pela zona envolvente."
+},
+{
+"nome": "Mercado Porto Belo",
+"cidade": "Porto",
+"categoria": "mercado",
+"morada": "Rua de José Falcão 182, 4050-316 Porto",
+"latitude": 41.14895,
+"longitude": -8.61524,
+"preco_medio": 10,
+"descricao": "Este mercado de inspiração criativa junta marcas independentes, peças artesanais, vestuário em segunda mão e propostas gastronómicas leves. O ambiente é descontraído, criativo e de fim de semana, com música e convívio. É indicado para casais, grupos de amigos e famílias que apreciam compras alternativas. Pode explorar-se as bancas de autor, descobrir achados locais e petiscar."
+},
+{
+"nome": "Café Majestic",
+"cidade": "Porto",
+"categoria": "café",
+"morada": "Rua de Santa Catarina 112, 4000-442 Porto",
+"latitude": 41.14796,
+"longitude": -8.60683,
+"preco_medio": 16,
+"descricao": "Este café histórico de inspiração Arte Nova oferece uma experiência clássica em sala decorada com espelhos, madeira trabalhada e lustres. O ambiente é elegante e tradicional, com serviço de mesa pausado e atmosfera emblemática. É indicado para casais, famílias e visitantes que desejam conhecer um café centenário. Os visitantes podem tomar café, saborear rabanadas ou pastelaria e apreciar a decoração."
+},
+{
+"nome": "Café Guarany",
+"cidade": "Porto",
+"categoria": "café",
+"morada": "Avenida dos Aliados 85-89, 4000-067 Porto",
+"latitude": 41.14887,
+"longitude": -8.61142,
+"preco_medio": 12,
+"descricao": "Situado na Avenida dos Aliados, este café histórico combina tradição portuense com painéis decorativos alusivos à cultura brasileira. O ambiente é clássico e acolhedor, adequado tanto para uma pausa rápida como para uma refeição ligeira. É indicado para casais, grupos e famílias no centro da cidade. Pode tomar-se café ou chá, provar salgados e doces e observar o movimento da avenida."
+},
+{
+"nome": "Café Progresso",
+"cidade": "Porto",
+"categoria": "café",
+"morada": "Rua de Santo António 86, 4000-482 Porto",
+"latitude": 41.14712,
+"longitude": -8.60945,
+"preco_medio": 9,
+"descricao": "Este café tradicional oferece um espaço simples e autêntico muito ligado ao quotidiano local e ao convívio despretensioso. O ambiente é calmo e genuíno, sem grandes artifícios, ideal para descansar a meio de um passeio. É indicado para casais e visitantes que procuram um café clássico da cidade. Os visitantes podem pedir um café, acompanhar com pastelaria ou petisco e relaxar."
+},
+{
+"nome": "Confeitaria do Bolhão",
+"cidade": "Porto",
+"categoria": "café",
+"morada": "Rua Formosa 339, 4000-252 Porto",
+"latitude": 41.14924,
+"longitude": -8.60395,
+"preco_medio": 8,
+"descricao": "Esta casa tradicional centra-se na pastelaria conventual e regional, oferecendo uma pausa doce junto ao mercado do Bolhão. O ambiente é acolhedor e tradicional, com balcões e mesas de espírito clássico. É indicado para famílias com crianças, casais e grupos com gosto por doces tradicionais. Pode provar-se bolos tradicionais, salgados e bebidas quentes no local ou levar para viagem."
+},
+{
+"nome": "Restaurante Abadia do Porto",
+"cidade": "Porto",
+"categoria": "restaurante",
+"morada": "Rua do Ateneu Comercial do Porto 22, 4000-380 Porto",
+"latitude": 41.14842,
+"longitude": -8.60856,
+"preco_medio": 28,
+"descricao": "Este restaurante tradicional serve pratos clássicos da cozinha portuguesa e portuense com foco em carnes, peixe e receitas de tacho. O ambiente é acolhedor e familiar, com serviço atencioso e ritmo de refeição completa. É indicado para famílias, casais e grupos que procuram cozinha regional substancial. Os visitantes podem saborear pratos típicos, escolher vinhos da carta e desfrutar de um almoço ou jantar."
+},
+{
+"nome": "Restaurante Portucale",
+"cidade": "Porto",
+"categoria": "restaurante",
+"morada": "Rua da Alegria 598, 4000-076 Porto",
+"latitude": 41.15385,
+"longitude": -8.59874,
+"preco_medio": 55,
+"descricao": "Instalado num ponto elevado da cidade, proporciona uma refeição gastronómica acompanhada por vista panorâmica sobre o Porto. O ambiente é sofisticado, calmo e elegante, especialmente adequado para ocasiões especiais. É indicado para casais e grupos que valorizam cozinha de autor e vista urbana. Pode degustar-se menus elaborados, harmonizações de vinho e contemplar a cidade a partir da sala."
+},
+{
+"nome": "Restaurante DOP",
+"cidade": "Porto",
+"categoria": "restaurante",
+"morada": "Largo São Domingos 18, 4050-545 Porto",
+"latitude": 41.14568,
+"longitude": -8.61512,
+"preco_medio": 65,
+"descricao": "Este restaurante propõe uma interpretação contemporânea da cozinha portuguesa com ingredientes sazonais e apresentação cuidada. O ambiente é moderno e requintado, equilibrando elegância com proximidade no serviço. É indicado para casais e apreciadores de gastronomia criativa em jantares ou almoços especiais. Os visitantes podem provar pratos de assinatura, explorar a seleção de vinhos e viver uma experiência gastronómica completa."
+},
+{
+"nome": "Restaurante Casa Vasco",
+"cidade": "Porto",
+"categoria": "restaurante",
+"morada": "Rua de Augusto Rosa 125, 4000-099 Porto",
+"latitude": 41.14624,
+"longitude": -8.60812,
+"preco_medio": 22,
+"descricao": "Especializado em cozinha tradicional com forte presença de petiscos e pratos típicos, oferece uma refeição saborosa e descomplicada. O ambiente é animado e descontraído, favorecendo a partilha à mesa. É indicado para grupos de amigos, casais e famílias que gostam de convívio gastronómico. Pode partilhar-se petiscos, pedir pratos quentes e acompanhar com bebidas locais."
+},
+{
+"nome": "Restaurante Cantinho do Avillez - Porto",
+"cidade": "Porto",
+"categoria": "restaurante",
+"morada": "Rua Mouzinho da Silveira 166, 4050-416 Porto",
+"latitude": 41.14518,
+"longitude": -8.61478,
+"preco_medio": 35,
+"descricao": "Este espaço combina receitas portuguesas com toques contemporâneos num formato de cozinha de autor descontraída. O ambiente é moderno, acolhedor e dinâmico, adequado a refeições animadas no centro. É indicado para casais, grupos e famílias com jovens que apreciam cozinha criativa. Os visitantes podem partilhar entradas e pratos principais e escolher sobremesas e vinhos."
+},
+{
+"nome": "Restaurante Taberna dos Mercadores",
+"cidade": "Porto",
+"categoria": "restaurante",
+"morada": "Rua dos Mercadores 36, 4050-377 Porto",
+"latitude": 41.14165,
+"longitude": -8.61428,
+"preco_medio": 26,
+"descricao": "Situada numa rua estreita junto à zona ribeirinha, esta taberna serve pratos tradicionais e petiscos confeccionados com cuidado. O ambiente é íntimo, rústico e acolhedor, com espaço reduzido que cria proximidade. É indicado para casais e pequenos grupos em busca de uma refeição tradicional e recolhida. Pode provar-se pratos do dia, petiscos regionais e vinhos portugueses."
+},
+{
+"nome": "Base Porto",
+"cidade": "Porto",
+"categoria": "bar",
+"morada": "Passeio dos Clérigos, 4050-203 Porto",
+"latitude": 41.14612,
+"longitude": -8.61465,
+"preco_medio": 10,
+"descricao": "Este bar ao ar livre junto aos jardins dos Clérigos oferece um espaço descontraído com relvado, árvores e zonas de estar. O ambiente é jovem, animado e ao ar livre, ideal para finais de tarde e noites amenas. É indicado para grupos de amigos e casais que procuram convívio informal. Os visitantes podem tomar um copo, petiscar e socializar num espaço aberto."
+},
+{
+"nome": "Gulpilhars / Royal Cocktail Club",
+"cidade": "Porto",
+"categoria": "bar",
+"morada": "Rua da Fábrica 105, 4050-247 Porto",
+"latitude": 41.14892,
+"longitude": -8.61784,
+"preco_medio": 12,
+"descricao": "Este espaço noturno foca-se na coquetelaria e no convívio em ambiente interior acolhedor no centro da cidade. O ambiente é noturno e animado, com música e ritmo próprio para sair à noite. É indicado para grupos de amigos e casais em programas noturnos. Pode pedir-se cocktails de autor ou clássicos, ouvir música e conviver ao balcão ou nas mesas."
+},
+{
+"nome": "Pinguim Café",
+"cidade": "Porto",
+"categoria": "bar",
+"morada": "Rua de Belomonte 63, 4050-095 Porto",
+"latitude": 41.14265,
+"longitude": -8.61498,
+"preco_medio": 8,
+"descricao": "Este bar histórico junto às escadas do Codeçal mantém uma identidade alternativa e boémia bem marcada na cidade. O ambiente é descontraído, alternativo e acolhedor, com decoração eclética e atmosfera informal. É indicado para grupos de amigos e casais que apreciam bares com carácter. Os visitantes podem tomar uma bebida, conversar e desfrutar do ambiente noturno tradicional."
+},
+{
+"nome": "Aduela",
+"cidade": "Porto",
+"categoria": "bar",
+"morada": "Rua das Oliveiras 36, 4050-448 Porto",
+"latitude": 41.14768,
+"longitude": -8.61542,
+"preco_medio": 9,
+"descricao": "Localizado na zona das galerias e da vida noturna do centro, este bar combina petiscos leves com bebidas num espaço descontraído. O ambiente é animado e social, reunindo locais e visitantes em noites de convívio. É indicado para grupos e casais que procuram um ponto de encontro informal. Pode beber-se cerveja, vinho ou gin, petiscar e conviver."
+},
+{
+"nome": "Cruzeiro de Seis Pontes no Porto",
+"cidade": "Porto",
+"categoria": "atividade",
+"morada": "Cais da Ribeira, 4050-511 Porto",
+"latitude": 41.14085,
+"longitude": -8.61342,
+"preco_medio": 18,
+"descricao": "Este passeio fluvial a bordo de um barco tradicional percorre o rio Douro sob as seis pontes que ligam as margens. O ambiente é panorâmico e relaxante, com brisa fluvial e vistas constantes sobre a cidade. É indicado para famílias com crianças, casais e grupos que querem conhecer o rio sem esforço. Os visitantes podem circular no convés, ouvir comentários sobre o trajeto e fotografar as margens."
+},
+{
+"nome": "Passeio de Elétrico Histórico - Linha 1",
+"cidade": "Porto",
+"categoria": "atividade",
+"morada": "Rua do Infante Dom Henrique, 4050-297 Porto",
+"latitude": 41.14092,
+"longitude": -8.61524,
+"preco_medio": 6,
+"descricao": "Viajar neste elétrico clássico acompanha a margem do Douro até à foz num percurso nostálgico com carroçaria de madeira. O ambiente é pitoresco e descontraído, evocando transportes tradicionais da cidade. É indicado para famílias, casais e grupos em busca de um deslocamento diferente. Pode apreciar-se o trajeto ribeirinho, ouvir o som característico do elétrico e seguir até à Foz."
+},
+{
+"nome": "Aula de Culinária Portuguesa Tradicional no Porto",
+"cidade": "Porto",
+"categoria": "atividade",
+"morada": "Rua de Santo Ildefonso 152, 4000-469 Porto",
+"latitude": 41.14896,
+"longitude": -8.60418,
+"preco_medio": 65,
+"descricao": "Esta atividade prática ensina a confecionar pratos clássicos portugueses com orientação culinária e degustação final do que foi preparado. O ambiente é participativo, acolhedor e descontraído, favorecendo a troca de experiências à volta da mesa. É indicado para casais, grupos e famílias com adolescentes interessados em gastronomia. Os visitantes podem cozinhar receitas locais, aprender técnicas básicas e provar os pratos no final."
+},
+{
+"nome": "Rota de Street Art e Arte Urbana no Porto",
+"cidade": "Porto",
+"categoria": "atividade",
+"morada": "Rua Miguel Bombarda 285, 4050-381 Porto",
+"latitude": 41.15142,
+"longitude": -8.62215,
+"preco_medio": 20,
+"descricao": "Este percurso a pé explora murais, intervenções artísticas e galerias que dão expressão contemporânea às ruas da cidade. O ambiente é criativo, urbano e dinâmico, permitindo descobrir recantos menos óbvios. É indicado para casais, grupos e visitantes com interesse em arte urbana e fotografia. Pode caminhar-se entre murais, conhecer os artistas e histórias por detrás das obras e explorar galerias."
+},
+{
+"nome": "Passeio de Bicicleta à Beira-Rio e Atlântico",
+"cidade": "Porto",
+"categoria": "atividade",
+"morada": "Avenida Gustavo Eiffel 110, 4000-274 Porto",
+"latitude": 41.14112,
+"longitude": -8.61195,
+"preco_medio": 22,
+"descricao": "Pedalar ao longo das ciclovias ribeirinhas e da frente atlântica oferece um percurso ativo com vista para o rio e o oceano. O ambiente é dinâmico e ao ar livre, marcado pelo movimento de ciclistas e caminhantes. É indicado para casais, grupos ativos e famílias com crianças habituadas a andar de bicicleta. Os visitantes podem alugar bicicleta, seguir os percursos costeiros e fazer pausas junto à água."
+},
+{
+"nome": "Visita Guiada aos Azulejos Históricos do Porto",
+"cidade": "Porto",
+"categoria": "atividade",
+"morada": "Praça da Liberdade 1, 4000-322 Porto",
+"latitude": 41.14728,
+"longitude": -8.61115,
+"preco_medio": 18,
+"descricao": "Este percurso guiado foca-se na história, técnicas de fabrico e simbolismo dos azulejos que revestem fachadas e espaços públicos do Porto. O ambiente é cultural e informativo, com ritmo de caminhada urbana acompanhada. É indicado para casais, grupos e visitantes curiosos sobre artes decorativas e arquitetura. Pode observar-se fachadas emblemáticas, aprender a distinguir épocas e estilos e esclarecer dúvidas com o guia."
+}
+]
