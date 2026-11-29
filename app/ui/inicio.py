@@ -11,6 +11,14 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 
 from app.services.embeddings import get_model  # noqa: E402
+from app.services.perfil_service import (  # noqa: E402
+    alternar_favorito,
+    criar_conta,
+    entrar,
+    obter_favoritos,
+    pois_favoritos,
+    recomendacoes_para,
+)
 from app.services.pois_service import (  # noqa: E402
     interpretar_pesquisa,
     listar_filtros,
@@ -21,16 +29,18 @@ from app.services.pois_service import (  # noqa: E402
 
 st.set_page_config(page_title="Turismo inteligente", page_icon="🧭", layout="wide")
 
-# Memória entre cliques: POI aberto (None = página de pesquisa), últimos resultados
-# e filtros que foram detetados no texto
-st.session_state.setdefault("poi_id", None)
-st.session_state.setdefault("resultados", [])
-st.session_state.setdefault("detetados", "")
+PAGINA_EXPLORAR = "🔎 Explorar"
+PAGINA_PARA_TI = "✨ Para ti"
+
+# Memória entre cliques
+st.session_state.setdefault("utilizador", None)  # dicionário do utilizador com sessão
+st.session_state.setdefault("poi_id", None)      # POI aberto (None = nenhum)
+st.session_state.setdefault("resultados", [])    # últimos resultados da pesquisa
+st.session_state.setdefault("detetados", "")     # filtros detetados no texto
 st.session_state.setdefault("limite", 5)
 
-# Manter o que estava no formulário quando se abre um POI e se volta atrás
-# (sem isto, o Streamlit apaga os valores dos campos que não estão desenhados).
-for chave in ("texto", "cidade", "categoria", "limite"):
+# Manter os valores dos campos quando não estão desenhados (ex.: ao abrir um POI)
+for chave in ("texto", "cidade", "categoria", "limite", "cidade_para_ti"):
     if chave in st.session_state:
         st.session_state[chave] = st.session_state[chave]
 
@@ -38,8 +48,7 @@ for chave in ("texto", "cidade", "categoria", "limite"):
 @st.cache_resource(show_spinner="A preparar a aplicação (modelo e ligações)...")
 def preparar_app() -> bool:
     """Corre uma vez quando o Streamlit arranca: carrega o modelo e faz uma pesquisa
-    de aquecimento, para abrir as ligações ao Qdrant e ao MySQL. Assim, a 1.ª
-    pesquisa do utilizador já é rápida."""
+    de aquecimento, para abrir as ligações ao Qdrant e ao MySQL."""
     get_model()
     pesquisar_pois("aquecimento", limit=1)
     return True
@@ -51,6 +60,8 @@ def opcoes_filtros() -> tuple[list[str], list[str]]:
     return listar_filtros()
 
 
+# ---------- ações dos botões ----------
+
 def abrir_poi(poi_id: int) -> None:
     st.session_state.poi_id = poi_id
 
@@ -59,9 +70,15 @@ def voltar() -> None:
     st.session_state.poi_id = None
 
 
+def sair() -> None:
+    st.session_state.utilizador = None
+    st.session_state.poi_id = None
+
+
+# ---------- pequenas peças reutilizadas ----------
+
 def subir_ao_topo(chave: int) -> None:
-    """O Streamlit mantém a posição do scroll; isto sobe a página ao topo.
-    A 'chave' muda de POI para POI, para o código correr sempre que se abre um."""
+    """O Streamlit mantém a posição do scroll; isto sobe a página ao topo."""
     ETIQUETA = "scr" + "ipt"
     codigo = f"""
         // poi {chave}
@@ -86,7 +103,10 @@ def mostrar_poi(p: dict, chave: str) -> None:
     """Cartão de um POI, com botão para abrir a página dele."""
     with st.container(border=True):
         st.markdown(f"**{p['nome']}**")
-        st.caption(f"{linha_info(p)} · semelhança {p['score']:.3f}")
+        info = linha_info(p)
+        if "score" in p:
+            info += f" · semelhança {p['score']:.3f}"
+        st.caption(info)
         if p.get("morada"):
             st.write(f"📍 {p['morada']}")
         if p["origem"] == "qdrant":
@@ -94,11 +114,70 @@ def mostrar_poi(p: dict, chave: str) -> None:
         st.button("Ver detalhes", key=f"{chave}-{p['id']}", on_click=abrir_poi, args=(p["id"],))
 
 
+def botao_favorito(utilizador: dict | None, poi_id: int) -> None:
+    """❤️ guardar / 💔 remover dos favoritos (MySQL)."""
+    if not utilizador:
+        st.caption("Entra na tua conta para guardar este local nos favoritos.")
+        return
+    e_favorito = poi_id in obter_favoritos(utilizador["id"])
+    rotulo = "💔 Remover dos favoritos" if e_favorito else "❤️ Guardar nos favoritos"
+    if st.button(rotulo, key=f"fav-{poi_id}"):
+        erro = alternar_favorito(utilizador["id"], poi_id, guardar=not e_favorito)
+        if erro:
+            st.warning(erro)
+        else:
+            st.rerun()
+
+
+# ---------- barra lateral: menu e conta ----------
+
+def barra_lateral() -> dict | None:
+    with st.sidebar:
+        st.header("🧭 Turismo inteligente")
+        st.radio("Página", [PAGINA_EXPLORAR, PAGINA_PARA_TI], key="pagina", on_change=voltar)
+        st.divider()
+
+        utilizador = st.session_state.utilizador
+        if utilizador:
+            st.success(f"Olá, **{utilizador['nome']}**!")
+            st.caption(utilizador["email"])
+            st.button("Sair", on_click=sair)
+            return utilizador
+
+        st.subheader("👤 Conta")
+        tab_entrar, tab_criar = st.tabs(["Entrar", "Criar conta"])
+        with tab_entrar:
+            with st.form("login"):
+                email = st.text_input("Email", placeholder="utilizador1@exemplo.pt")
+                if st.form_submit_button("Entrar"):
+                    u = entrar(email)
+                    if u:
+                        st.session_state.utilizador = u
+                        st.rerun()
+                    st.error("Conta não encontrada. Cria uma no separador ao lado.")
+        with tab_criar:
+            with st.form("registo"):
+                nome = st.text_input("Nome")
+                email_novo = st.text_input("Email")
+                pais = st.text_input("País (opcional)")
+                if st.form_submit_button("Criar conta"):
+                    u, erro = criar_conta(nome, email_novo, pais)
+                    if erro:
+                        st.error(erro)
+                    else:
+                        st.session_state.utilizador = u
+                        st.rerun()
+        st.caption("Sem conta, podes pesquisar como visitante.")
+    return None
+
+
+# ---------- páginas ----------
+
 def pagina_pesquisa() -> None:
     cidades, categorias = opcoes_filtros()
 
-    st.title("🧭 Turismo inteligente")
-    st.caption("Pesquisa semântica de pontos de interesse")
+    st.title("🔎 Explorar")
+    st.caption("Descreve o que procuras por palavras tuas")
 
     with st.form("pesquisa"):
         texto = st.text_input(
@@ -149,9 +228,9 @@ def pagina_pesquisa() -> None:
         mostrar_poi(p, "pesquisa")
 
 
-def pagina_poi(poi_id: int) -> None:
+def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
     subir_ao_topo(poi_id)
-    st.button("← Voltar à pesquisa", on_click=voltar)
+    st.button("← Voltar", on_click=voltar)
 
     poi = obter_poi(poi_id)
     if poi is None:
@@ -166,6 +245,7 @@ def pagina_poi(poi_id: int) -> None:
         st.write(poi["descricao"])
     if poi["origem"] == "qdrant":
         st.caption("⚠️ Detalhes indisponíveis (POI não encontrado no MySQL).")
+    botao_favorito(utilizador, poi_id)
 
     st.divider()
     inicio = time.perf_counter()
@@ -184,8 +264,48 @@ def pagina_poi(poi_id: int) -> None:
             mostrar_poi(p, "outros")
 
 
+def pagina_para_ti(utilizador: dict | None) -> None:
+    st.title("✨ Para ti")
+    if not utilizador:
+        st.info("Entra na tua conta (na barra lateral) para veres recomendações personalizadas.")
+        return
+
+    favoritos = pois_favoritos(utilizador["id"])
+    with st.expander(f"❤️ Os teus favoritos ({len(favoritos)})"):
+        if not favoritos:
+            st.write("Ainda não tens favoritos.")
+        for p in favoritos:
+            st.button(f"{p['nome']} · {p['categoria']} · {p['cidade']}",
+                      key=f"lista-fav-{p['id']}", on_click=abrir_poi, args=(p["id"],))
+
+    if not favoritos:
+        st.info("Guarda alguns locais com ❤️ para receberes recomendações.")
+        return
+
+    cidades, _ = opcoes_filtros()
+    cidade = st.selectbox("Para onde vais a seguir?", ["Qualquer cidade"] + cidades,
+                          key="cidade_para_ti")
+    with st.spinner("A preparar as tuas recomendações..."):
+        recomendacoes = recomendacoes_para(
+            utilizador["id"], cidade=None if cidade == "Qualquer cidade" else cidade
+        )
+
+    st.subheader("Recomendados com base nos teus favoritos")
+    if not recomendacoes:
+        st.info("Não encontrámos recomendações para esta cidade.")
+    colunas = st.columns(2)
+    for i, p in enumerate(recomendacoes):
+        with colunas[i % 2]:
+            mostrar_poi(p, "para-ti")
+
+
+# ---------- arranque ----------
+
 preparar_app()
-if st.session_state.poi_id is None:
-    pagina_pesquisa()
+utilizador = barra_lateral()
+if st.session_state.poi_id is not None:
+    pagina_poi(st.session_state.poi_id, utilizador)
+elif st.session_state.pagina == PAGINA_PARA_TI:
+    pagina_para_ti(utilizador)
 else:
-    pagina_poi(st.session_state.poi_id)
+    pagina_pesquisa()
