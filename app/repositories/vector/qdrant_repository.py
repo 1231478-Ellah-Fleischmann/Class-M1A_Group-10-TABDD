@@ -22,6 +22,7 @@ load_dotenv()
 VECTOR_HOST = os.getenv("VECTOR_HOST", "localhost")
 VECTOR_PORT = int(os.getenv("VECTOR_PORT", "6333"))
 VECTOR_API_KEY = os.getenv("VECTOR_API_KEY") or None
+VECTOR_HTTPS = os.getenv("VECTOR_HTTPS", "false").lower() == "true"
 VECTOR_COLLECTION = os.getenv("VECTOR_COLLECTION", "pois")
 
 # Campos do payload usados em filtros: cada um tem um índice no Qdrant
@@ -30,7 +31,7 @@ CAMPOS_FILTRAVEIS = ["cidade", "categoria"]
 
 def get_client() -> QdrantClient:
     """Cria e devolve uma ligação ao Qdrant."""
-    return QdrantClient(host=VECTOR_HOST, port=VECTOR_PORT, api_key=VECTOR_API_KEY)
+    return QdrantClient(host=VECTOR_HOST,port=VECTOR_PORT,api_key=VECTOR_API_KEY,https=VECTOR_HTTPS,)
 
 
 def create_collection(
