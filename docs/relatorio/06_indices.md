@@ -130,3 +130,25 @@ Importa ainda considerar que os índices ocupam espaço adicional e introduzem a
 
 
 ## Cenário vetorial (Qdrant)
+**Consulta analisada.** Pesquisa semântica (top 10) com filtro no payload, como a que a aplicação faz quando o utilizador escreve uma frase e escolhe uma cidade e/ou categoria. O índice analisado é o **índice de payload** do tipo `KEYWORD` nos campos `cidade` e `categoria` (`create_payload_index`), que no Qdrant faz o papel de um índice secundário. O índice vetorial (HNSW) existe nas duas coleções.
+
+**Como medimos.** Com apenas 585 POIs, qualquer pesquisa é instantânea e não mostra diferenças. Por isso, o script `benchmarks/qdrant_indices_preparar.py` cria duas coleções iguais com 50 000 pontos sintéticos (vetores E5 dos 80 POIs de teste com ruído, categoria herdada e cidade sorteada com pesos, Lisboa 25 %… Aveiro 2 %, semente 42): `bench_sem_indice` e `bench_com_indice` (com os índices de payload criados antes da inserção). O script `benchmarks/qdrant_indices_medir.py` corre 50 pesquisas × 5 repetições em três filtros, em modo HNSW e em modo exato (`exact=True`, força bruta, que serve de referência para o recall). O tempo é o reportado pelo servidor (campo `time`, sem rede) e o **plano escolhido** é lido dos contadores do endpoint `/telemetry` antes e depois de cada série, o equivalente ao `EXPLAIN`. Os valores são a mediana de três execuções (`benchmarks/resultados/qdrant_indices_2026-11-11_*.txt`), muito estáveis entre si.
+
+| Filtro | Pontos que cumprem | Coleção | Plano escolhido | Tempo (HNSW) | Tempo (exato) | Recall@10 |
+|---|---:|---|---|---:|---:|---:|
+| Sem filtro | 50 000 | sem índice | `unfiltered_hnsw` | 1,95 ms | 4,29 ms | 0,982 |
+| | | com índice | `unfiltered_hnsw` | 2,60 ms | 4,33 ms | 0,982 |
+| `cidade = Lisboa` (pouco seletivo) | 12 433 (25 %) | sem índice | percorre o payload de todos os pontos | 10,03 ms | 10,03 ms | 1,000 |
+| | | com índice | `filtered_small_cardinality` | 2,16 ms | 2,15 ms | 1,000 |
+| `cidade = Aveiro` e `categoria = bar` (muito seletivo) | 23 (0,05 %) | sem índice | percorre o payload de todos os pontos | 9,57 ms | 9,46 ms | 1,000 |
+| | | com índice | `filtered_small_cardinality` | 0,88 ms | 0,88 ms | 1,000 |
+
+**Com filtro, o índice de payload compensa.** Sem índice, o Qdrant tem de ler o payload de todos os pontos para saber quais cumprem o filtro, o equivalente a um `COLLSCAN` no MongoDB ou a um `ALL` no MySQL. Com o índice, obtém logo a lista de pontos da cidade/categoria e só calcula a semelhança para esses. O ganho foi de 4,6× em Lisboa e de 10,9× em Aveiro + bar: quanto mais seletivo é o filtro, maior é o ganho, porque sobram menos pontos para comparar.
+
+**O planeador do Qdrant escolhe com base na cardinalidade.** Com filtro, o Qdrant escolheu sempre `filtered_small_cardinality`, ou seja, uma pesquisa exata sobre o subconjunto filtrado em vez do HNSW, mesmo em Lisboa. Os dados estão divididos em 8 segmentos e, em cada um, Lisboa tem cerca de 1 550 pontos, abaixo do limite (`full_scan_threshold`) a partir do qual compensaria usar o grafo. Por isso, com filtro, os tempos HNSW e exato são iguais e o recall é 1,0. É o mesmo raciocínio de um otimizador baseado em custo: a estimativa de quantos pontos cumprem o filtro decide o plano.
+
+**Caso sem benefício relevante: pesquisa sem filtro.** Sem filtro, o índice de payload não é usado e os tempos são praticamente iguais (até ligeiramente piores na coleção com índice, que nesta construção ficou com 3 segmentos sem HNSW). Aqui o que importa é o índice vetorial: o HNSW é cerca de 2× mais rápido do que a força bruta, em troca de um recall de 0,982 (perde-se em média 1 resultado em cada 50). Da mesma forma, na coleção real de 585 POIs nenhum dos índices traz ganho visível: com tão poucos pontos, a pesquisa exata já é imediata.
+
+**Custos.** A coleção com índices de payload demorou mais a construir (23,1 s contra 17,5 s, numa das execuções), porque cada inserção também atualiza os índices, e estes ocupam memória. Também foi preciso baixar o `indexing_threshold` (para 1000 KB): com o valor por defeito, os segmentos de ~9,6 MB ficavam sem HNSW e a pesquisa era feita por força bruta.
+
+**Conclusão.** Na aplicação, criamos índices de payload apenas nos campos usados em filtros (`cidade` e `categoria`), não no `nome` nem na descrição. Os dados são sintéticos para conseguir volume. O objetivo é comparar planos e ordens de grandeza, não prever tempos reais.
