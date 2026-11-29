@@ -92,12 +92,32 @@ def _sem_acentos(texto: str) -> str:
     return unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
 
 
+# Localidades que não são cidades do dataset, mas ficam perto de uma delas
+# (escritas sem acentos e em minúsculas). Ex.: "praia em Matosinhos" -> cidade Porto.
+LOCALIDADES = {
+    "matosinhos": "Porto", "vila nova de gaia": "Porto", "gaia": "Porto",
+    "foz do douro": "Porto", "foz": "Porto", "leca da palmeira": "Porto",
+    "belem": "Lisboa", "cascais": "Lisboa", "estoril": "Lisboa", "carcavelos": "Lisboa",
+    "oeiras": "Lisboa", "costa da caparica": "Lisboa", "caparica": "Lisboa",
+    "colares": "Sintra", "cabo da roca": "Sintra",
+    "ilhavo": "Aveiro", "costa nova": "Aveiro", "gafanha": "Aveiro", "sao jacinto": "Aveiro",
+    "olhao": "Faro", "ria formosa": "Faro",
+    "praia da luz": "Lagos", "burgau": "Lagos", "sagres": "Lagos",
+    "darque": "Viana do Castelo", "afife": "Viana do Castelo",
+    "sameiro": "Braga", "bom jesus do monte": "Braga",
+    "briteiros": "Guimarães", "penha": "Guimarães",
+    "condeixa": "Coimbra", "conimbriga": "Coimbra",
+}
+
+
 def interpretar_pesquisa(texto: str, cidades: list[str]) -> tuple[str, str | None, str | None]:
     """
     Pesquisa híbrida (regras + vetores): deteta no texto uma cidade e uma categoria.
-    Devolve (texto sem a cidade, cidade detetada, categoria detetada).
-    A cidade sai do texto porque passa a ser um filtro e não deve mudar o vetor.
-    A categoria só é usada se houver uma única categoria detetada (sem ambiguidade).
+    Devolve (texto para o vetor, cidade detetada, categoria detetada).
+    - Cidade do dataset (ex.: "no Porto"): sai do texto, porque passa a ser um filtro.
+    - Localidade perto de uma cidade (ex.: "em Matosinhos"): filtra pela cidade (Porto)
+      e o nome fica no texto, para o vetor preferir os sítios dessa localidade.
+    - A categoria só é usada se houver uma única categoria detetada (sem ambiguidade).
     """
     cidade = None
     for c in cidades:
@@ -107,6 +127,13 @@ def interpretar_pesquisa(texto: str, cidades: list[str]) -> tuple[str, str | Non
             texto = re.sub(padrao, " ", texto, flags=re.IGNORECASE)
             texto = " ".join(texto.split())
             break
+
+    if cidade is None:
+        texto_simples = _sem_acentos(texto)
+        for localidade, cidade_proxima in LOCALIDADES.items():
+            if re.search(rf"\b{re.escape(localidade)}\b", texto_simples) and cidade_proxima in cidades:
+                cidade = cidade_proxima
+                break
 
     palavras = set(re.findall(r"[a-z]+", _sem_acentos(texto)))
     encontradas = [cat for cat, sinonimos in SINONIMOS_CATEGORIA.items() if palavras & sinonimos]

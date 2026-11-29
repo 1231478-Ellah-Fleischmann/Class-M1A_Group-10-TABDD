@@ -4,27 +4,19 @@ import pandas as pd
 import pydeck as pdk
 import streamlit as st
 
-# Uma cor (vermelho, verde, azul) por categoria
-CORES = {
-    "restaurante": (230, 57, 70),
-    "café": (150, 90, 50),
-    "bar": (142, 68, 173),
-    "museu": (41, 128, 185),
-    "praia": (230, 170, 0),
-    "miradouro": (22, 160, 133),
-    "igreja": (110, 120, 130),
-    "monumento": (211, 84, 0),
-    "parque": (39, 174, 96),
-    "mercado": (255, 110, 70),
-    "atividade": (232, 67, 147),
-}
-COR_OUTRA = (100, 100, 100)
+from app.services.fotos_service import foto_principal
+from app.ui.visual import COR_OUTRA, CORES, ICONE_OUTRO, ICONES
 
 
 def legenda(categorias: list[str]) -> None:
-    """Legenda das cores: ● restaurante  ● museu ..."""
-    partes = [f'<span style="color:rgb{CORES.get(c, COR_OUTRA)}; font-size:1.3em">●</span> {c}'
-              for c in sorted(set(categorias))]
+    """Legenda das categorias: ícone com a cor de cada uma."""
+    partes = []
+    for c in sorted(set(categorias)):
+        r, g, b = CORES.get(c, COR_OUTRA)
+        partes.append(
+            f'<span style="white-space:nowrap"><span class="icone" style="color:rgb({r},{g},{b});'
+            f'font-size:18px;vertical-align:-4px">{ICONES.get(c, ICONE_OUTRO)}</span> {c}</span>'
+        )
     st.markdown(" &nbsp; ".join(partes), unsafe_allow_html=True)
 
 
@@ -56,6 +48,12 @@ def mapa_pois(pois: list[dict], chave: str, destaque_id: int | None = None,
     for p in pois:
         destaque = p["id"] == destaque_id
         cor = list(CORES.get(p["categoria"], COR_OUTRA))
+        foto = foto_principal(p)
+        if foto:   # fundo da caixa = foto do sítio, sem ícone
+            fundo, icone = f"center/cover no-repeat url({foto['url']})", ""
+        else:      # fundo da caixa = cor da categoria, com o ícone
+            fundo = "linear-gradient(135deg,rgb({0},{1},{2}),rgba({0},{1},{2},.55))".format(*cor)
+            icone = ICONES.get(p["categoria"], ICONE_OUTRO)
         linhas.append({
             "id": p["id"],
             "nome": p["nome"],
@@ -63,6 +61,8 @@ def mapa_pois(pois: list[dict], chave: str, destaque_id: int | None = None,
             "cidade": p["cidade"],
             "lat": p["lat"],
             "lon": p["lon"],
+            "fundo": fundo,
+            "icone": icone,
             "cor": cor,
             "cor_aureola": cor + [70],             # mesma cor, quase transparente
             "raio": 10 if destaque else 7,
@@ -107,18 +107,22 @@ def mapa_pois(pois: list[dict], chave: str, destaque_id: int | None = None,
         map_provider="carto",
         map_style="road",              # mapa colorido (estradas, parques, água)
         tooltip={
-            "html": "<b>{nome}</b><br/><span style='opacity:.75'>{categoria} · {cidade}</span>",
+            # O pydeck troca {coluna} pelo valor da coluna (como texto, não como HTML)
+            "html": "<div style='height:110px;border-radius:10px;margin-bottom:8px;display:flex;"
+                    "align-items:center;justify-content:center;color:white;background:{fundo}'>"
+                    "<span class='icone' style='font-size:40px'>{icone}</span></div>"
+                    "<b>{nome}</b><br/><span style='opacity:.75'>{categoria} · {cidade}</span>",
             "style": {
                 "backgroundColor": "white",
                 "color": "#1f2937",
                 "fontSize": "13px",
-                "padding": "8px 12px",
-                "borderRadius": "10px",
+                "padding": "8px",
+                "borderRadius": "14px",
                 "boxShadow": "0 4px 14px rgba(0,0,0,.18)",
                 "width": "200px",
-                # centrada por cima do ponto, (o mapa já usa o 'transform' para a posicionar)
-                "marginLeft":"-112px",
-                "marginTop":"-78px",
+                # à esquerda do ponto, centrada na vertical
+                "marginLeft": "-232px",
+                "marginTop": "-88px",
             },
         },
     )
