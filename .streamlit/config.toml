@@ -1,0 +1,7 @@
+[server]
+# Não vigiar ficheiros: com o torch carregado, a vigia atrasa muito cada clique.
+fileWatcherType = "none"
+
+[client]
+# Esconde o botão "Deploy" e o menu de programador.
+toolbarMode = "minimal"
