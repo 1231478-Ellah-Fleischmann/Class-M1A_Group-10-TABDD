@@ -1,0 +1,382 @@
+[
+{
+"nome": "Santuário de Nossa Senhora do Sameiro",
+"cidade": "Braga",
+"categoria": "monumento",
+"morada": "Estrada do Sameiro, 4715-611 Braga",
+"latitude": 41.54268,
+"longitude": -8.37124,
+"preco_medio": 0,
+"descricao": "Este santuário mariano no alto do monte oferece uma experiência monumental e espiritual com vista ampla sobre a região minhota. O ambiente é sereno, solene e arejado, convidando ao recolhimento e a passeios ao ar livre. É indicado para famílias, casais e grupos interessados em património religioso e paisagens elevadas. Os visitantes podem visitar a igreja, caminhar pela esplanada e contemplar o horizonte."
+},
+{
+"nome": "Arco da Porta Nova",
+"cidade": "Braga",
+"categoria": "monumento",
+"morada": "Rua Dom Diogo de Sousa, 4700-420 Braga",
+"latitude": 41.54942,
+"longitude": -8.42956,
+"preco_medio": 0,
+"descricao": "Este arco histórico marca uma das antigas entradas na cidade muralhada de Braga, ligando o centro ao eixo de São Vicente. O ambiente é urbano, tradicional e animado, com passagem constante de peões e comércio local. É indicado para casais, famílias e grupos que percorrem o centro histórico a pé. Pode observar-se a arquitetura do arco, tirar fotografias e continuar o passeio pelas ruas envolventes."
+},
+{
+"nome": "Fonte do Ídolo",
+"cidade": "Braga",
+"categoria": "monumento",
+"morada": "Rua do Raio 406, 4710-923 Braga",
+"latitude": 41.54815,
+"longitude": -8.42012,
+"preco_medio": 2,
+"descricao": "Este monumento rupestre de origem romana esculpido na rocha remete para o passado de Bracara Augusta e para o culto das águas. O ambiente é discreto, histórico e recolhido, inserido numa pequena área ajardinada junto a edifícios urbanos. É indicado para casais e visitantes curiosos sobre arqueologia e história antiga. Os visitantes podem observar a escultura e inscrições, ler os painéis informativos e descansar no espaço envolvente."
+},
+{
+"nome": "Torre de Menagem e Castelo de Braga",
+"cidade": "Braga",
+"categoria": "monumento",
+"morada": "Largo do Castelo, 4700-316 Braga",
+"latitude": 41.55128,
+"longitude": -8.42465,
+"preco_medio": 0,
+"descricao": "A torre medieval remanescente do antigo castelo assinala a memória defensiva da cidade no centro urbano. O ambiente é histórico e urbano, integrado numa praça movimentada e próxima de zonas de comércio. É indicado para famílias, casais e grupos que exploram os marcos históricos de Braga. Pode observar-se a estrutura em pedra, fotografar o conjunto e seguir a pé para as praças vizinhas."
+},
+{
+"nome": "Theatro Circo",
+"cidade": "Braga",
+"categoria": "monumento",
+"morada": "Avenida da Liberdade 697, 4710-251 Braga",
+"latitude": 41.55294,
+"longitude": -8.42185,
+"preco_medio": 14,
+"descricao": "Este edifício histórico de espetáculos combina arquitetura clássica com uma programação cultural contemporânea de música, teatro e dança. O ambiente é cultural, elegante e vibrante, ganhando vida sobretudo nas noites de programação. É indicado para casais, grupos e famílias com jovens que apreciam artes performativas. Os visitantes podem assistir a espetáculos, participar em visitas guiadas e frequentar o espaço de acolhimento."
+},
+{
+"nome": "Museu da Imagem",
+"cidade": "Braga",
+"categoria": "museu",
+"morada": "Campo das Hortas 15, 4700-089 Braga",
+"latitude": 41.54865,
+"longitude": -8.42894,
+"preco_medio": 3,
+"descricao": "Este museu dedica-se à fotografia documental e artística, apresentando exposições temporárias e coleções ligadas à memória visual. O ambiente é calmo, cultural e intimista, convidando à observação atenta das imagens. É indicado para casais, estudantes e entusiastas de fotografia e artes visuais. Pode visitar-se as salas expositivas, acompanhar mostras fotográficas e explorar iniciativas culturais ligadas à imagem."
+},
+{
+"nome": "Museu Pio XII",
+"cidade": "Braga",
+"categoria": "museu",
+"morada": "Rua Cónego Luciano Afonso dos Santos, 4700-369 Braga",
+"latitude": 41.55362,
+"longitude": -8.41978,
+"preco_medio": 4,
+"descricao": "Este museu reúne coleções de arte sacra, arqueologia, etnografia e história natural ligadas à arquidiocese e à região do Minho. O ambiente é tranquilo, didático e acolhedor, com percursos variados ao longo de vários pisos. É indicado para famílias com crianças, casais e grupos interessados em história e tradições locais. Os visitantes podem percorrer as galerias temáticas, conhecer peças religiosas e observar objetos do quotidiano minhoto."
+},
+{
+"nome": "Palácio do Raio - Centro Interpretativo das Memórias da Misericórdia de Braga",
+"cidade": "Braga",
+"categoria": "museu",
+"morada": "Rua do Raio 400, 4710-923 Braga",
+"latitude": 41.54832,
+"longitude": -8.42065,
+"preco_medio": 5,
+"descricao": "Este palácio barroco com fachada revestida de azulejos azuis acolhe um espaço museológico dedicado à história da assistência e do património local. O ambiente é elegante, sereno e cultural, valorizando o contraste entre a fachada exuberante e as salas interiores. É indicado para casais, famílias e visitantes que apreciam arquitetura barroca e história social. Pode visitar-se as exposições, admirar os detalhes decorativos e conhecer a história da instituição."
+},
+{
+"nome": "Museu Nogueira da Silva",
+"cidade": "Braga",
+"categoria": "museu",
+"morada": "Avenida da Liberdade 643, 4710-251 Braga",
+"latitude": 41.55218,
+"longitude": -8.42142,
+"preco_medio": 3,
+"descricao": "Instalado numa casa senhorial com jardim, este museu apresenta coleções de pintura, mobiliário, porcelana e artes decorativas reunidas por um colecionador. O ambiente é calmo, clássico e acolhedor, com atmosfera de residência histórica. É indicado para casais e visitantes que gostam de artes decorativas e espaços tranquilos. Os visitantes podem percorrer as salas com obras de arte e passear pelo jardim exterior."
+},
+{
+"nome": "Igreja de Santa Cruz",
+"cidade": "Braga",
+"categoria": "igreja",
+"morada": "Rua de Santa Cruz, 4700-435 Braga",
+"latitude": 41.55045,
+"longitude": -8.42685,
+"preco_medio": 0,
+"descricao": "Esta igreja barroca na zona histórica destaca-se pela fachada trabalhada em granito e pelo interior decorado com talha dourada e painéis. O ambiente é solene e recolhido no interior, junto a uma praça com movimento urbano agradável. É indicado para casais, famílias e visitantes interessados em arte barroca e património religioso. Pode entrar-se no templo, observar a talha e os altares e assistir a celebrações."
+},
+{
+"nome": "Igreja de São Paulo",
+"cidade": "Braga",
+"categoria": "igreja",
+"morada": "Rua Dom Paio Mendes, 4700-424 Braga",
+"latitude": 41.54978,
+"longitude": -8.42792,
+"preco_medio": 0,
+"descricao": "Este templo barroco no centro da cidade apresenta fachada sóbria e um interior ornamentado com retábulos e elementos artísticos clássicos. O ambiente é calmo e contemplativo, oferecendo uma pausa serena durante o passeio pelo centro. É indicado para casais, famílias e quem aprecia arquitetura religiosa. Os visitantes podem visitar a nave, contemplar os pormenores artísticos e usufruir do silêncio do espaço."
+},
+{
+"nome": "Igreja de São Victor",
+"cidade": "Braga",
+"categoria": "igreja",
+"morada": "Largo de São Victor, 4710-445 Braga",
+"latitude": 41.55385,
+"longitude": -8.41492,
+"preco_medio": 0,
+"descricao": "Situada numa praça arborizada de feição tradicional, esta igreja reúne história paroquial e elementos arquitetónicos de diferentes épocas. O ambiente é acolhedor, calmo e de bairro, com ritmo tranquilo na praça envolvente. É indicado para famílias, casais e caminhantes que exploram zonas mais residenciais perto do centro. Pode visitar-se o templo, observar a praça e descansar à sombra das árvores."
+},
+{
+"nome": "Igreja de São João do Souto",
+"cidade": "Braga",
+"categoria": "igreja",
+"morada": "Rua Dom Diogo de Sousa 116, 4700-420 Braga",
+"latitude": 41.55012,
+"longitude": -8.42615,
+"preco_medio": 0,
+"descricao": "Localizada junto à Sé e a ruas pedonais animadas, esta igreja apresenta fachada renascentista e interior com elementos barrocos e artísticos. O ambiente é tradicional e sereno no interior, contrastando com o movimento das ruas comerciais próximas. É indicado para casais, famílias e visitantes que percorrem o núcleo histórico. Os visitantes podem conhecer o interior do templo, admirar os altares e continuar o passeio a pé."
+},
+{
+"nome": "Jardim de Santa Bárbara",
+"cidade": "Braga",
+"categoria": "parque",
+"morada": "Rua Dom Frei Caetano Brandão, 4700-422 Braga",
+"latitude": 41.55142,
+"longitude": -8.42578,
+"preco_medio": 0,
+"descricao": "Este jardim junto às ruínas do antigo Paço Arquiepiscopal combina canteiros floridos, fontes, heras e arcos em pedra no centro da cidade. O ambiente é romântico, florido e fotogénico, com ritmo agradável durante o dia. É indicado para casais, famílias e grupos em passeio pelo centro histórico. Pode passear-se pelos caminhos ajardinados, observar as ruínas e fotografar as flores e fachadas."
+},
+{
+"nome": "Parque da Rodovia",
+"cidade": "Braga",
+"categoria": "parque",
+"morada": "Avenida António Macedo, 4704-502 Braga",
+"latitude": 41.55425,
+"longitude": -8.42412,
+"preco_medio": 0,
+"descricao": "Este espaço verde urbano oferece zonas relvadas, árvores e percursos pedonais numa zona central de fácil acesso. O ambiente é descontraído, familiar e arejado, usado por moradores para caminhar ou descansar. É indicado para famílias com crianças, casais e caminhantes que procuram ar livre na cidade. Os visitantes podem caminhar pelos trilhos, sentar-se nos bancos e aproveitar o espaço aberto."
+},
+{
+"nome": "Parque de Exposições de Braga - Espaço Verde / Jardim Público",
+"cidade": "Braga",
+"categoria": "parque",
+"morada": "Avenida Doutor Francisco Pires Gonçalves, 4715-558 Braga",
+"latitude": 41.54785,
+"longitude": -8.40418,
+"preco_medio": 0,
+"descricao": "Situado numa zona mais ampla da cidade, este espaço oferece áreas abertas, caminhos e envolvente ajardinada propícia a caminhadas e lazer. O ambiente é espaçoso, calmo e prático, variando conforme a realização de eventos nas proximidades. É indicado para famílias, grupos e pessoas que procuram espaços amplos para caminhar. Pode caminhar-se pelas zonas exteriores, circular de bicicleta e usufruir do espaço aberto."
+},
+{
+"nome": "Miradouro do Monte do Picoto",
+"cidade": "Braga",
+"categoria": "miradouro",
+"morada": "Rua do Picoto, 4715-256 Braga",
+"latitude": 41.55894,
+"longitude": -8.40485,
+"preco_medio": 0,
+"descricao": "Este miradouro numa colina a nascente da cidade proporciona uma vista panorâmica sobre Braga e os montes circundantes. O ambiente é calmo, arejado e panorâmico, com espaço aberto e ar puro. É indicado para casais, famílias e visitantes que procuram vistas amplas e tranquilidade. Os visitantes podem contemplar a cidade a partir do alto, tirar fotografias e aproveitar o ar livre."
+},
+{
+"nome": "Miradouro da Falperra",
+"cidade": "Braga",
+"categoria": "miradouro",
+"morada": "Estrada do Sameiro, 4715-611 Braga",
+"latitude": 41.53985,
+"longitude": -8.37462,
+"preco_medio": 0,
+"descricao": "Situado no eixo entre o Bom Jesus e o Sameiro, este ponto alto oferece vistas extensas sobre o vale e a paisagem minhota. O ambiente é natural, sossegado e panorâmico, rodeado por mata e encostas verdes. É indicado para casais, caminhantes e grupos que exploram a zona dos santuários. Pode observar-se a paisagem, fazer caminhadas na envolvente e respirar o ar da serra."
+},
+{
+"nome": "Miradouro da Torre dos Clérigos / Miradouro do Elevador do Bom Jesus",
+"cidade": "Braga",
+"categoria": "miradouro",
+"morada": "Estrada do Bom Jesus 583, 4715-056 Braga",
+"latitude": 41.55492,
+"longitude": -8.37745,
+"preco_medio": 0,
+"descricao": "Na zona do Bom Jesus, os patamares e percursos elevados oferecem vistas sobre a encosta arborizada, a escadaria e o vale. O ambiente é romântico, verdejante e relaxante, com sombras da mata e brisa agradável. É indicado para casais, famílias e visitantes em passeio pelo monte. Os visitantes podem caminhar pelos trilhos, contemplar a vista e descansar nos bancos ao longo do percurso."
+},
+{
+"nome": "Mercado Municipal de Braga",
+"cidade": "Braga",
+"categoria": "mercado",
+"morada": "Avenida General Norton de Matos, 4700-387 Braga",
+"latitude": 41.55318,
+"longitude": -8.42785,
+"preco_medio": 8,
+"descricao": "Este mercado tradicional reúne bancas de hortícolas, frutas, peixe, carnes e produtos regionais do Minho num espaço funcional. O ambiente é popular, animado e autêntico, marcado pelo comércio diário e pela proximidade com os produtores. É indicado para famílias, casais e visitantes que gostam de mercados locais genuínos. Pode comprar-se produtos frescos, provar especialidades regionais e observar o quotidiano local."
+},
+{
+"nome": "Feira Semanal de Braga - Carandá",
+"cidade": "Braga",
+"categoria": "mercado",
+"morada": "Rua de Carandá, 4715-019 Braga",
+"latitude": 41.56485,
+"longitude": -8.42392,
+"preco_medio": 6,
+"descricao": "Esta feira tradicional ao ar livre reúne dezenas de bancas com vestuário, calçado, utilidades, produtos agrícolas e especialidades locais. O ambiente é animado, movimentado e popular, com muita interação entre feirantes e visitantes. É indicado para famílias, grupos e quem gosta de feiras tradicionais ao ar livre. Os visitantes podem percorrer as bancas, procurar artigos variados e provar petiscos típicos da feira."
+},
+{
+"nome": "Café Brasileira de Braga",
+"cidade": "Braga",
+"categoria": "café",
+"morada": "Largo Barão de São Martinho 9, 4700-314 Braga",
+"latitude": 41.55086,
+"longitude": -8.42532,
+"preco_medio": 7,
+"descricao": "Este café histórico no centro de Braga oferece uma atmosfera tradicional com balcão clássico, mesas e ligação à vida da cidade. O ambiente é acolhedor, tradicional e animado, adequado a pausas ao longo do dia. É indicado para casais, famílias e grupos que exploram o centro histórico. Pode tomar-se café, acompanhar com pastelaria ou salgados e observar o movimento da praça."
+},
+{
+"nome": "Café Vianna",
+"cidade": "Braga",
+"categoria": "café",
+"morada": "Praça da República 1-2, 4700-430 Braga",
+"latitude": 41.55064,
+"longitude": -8.42248,
+"preco_medio": 8,
+"descricao": "Situado na Praça da República, este café centenário combina tradição bracarense, interior clássico e esplanada voltada para a praça. O ambiente é emblemático, animado e acolhedor, com clientes habituais e visitantes. É indicado para casais, famílias e grupos que querem descansar no coração da cidade. Os visitantes podem pedir café ou bebidas, provar doces regionais e desfrutar da esplanada."
+},
+{
+"nome": "Pastelaria São João",
+"cidade": "Braga",
+"categoria": "café",
+"morada": "Rua de São João 101-103, 4700-324 Braga",
+"latitude": 41.55095,
+"longitude": -8.42415,
+"preco_medio": 6,
+"descricao": "Esta casa tradicional destaca-se pela doçaria conventual e regional, incluindo especialidades típicas de Braga como as tíbias e pudins. O ambiente é acolhedor, familiar e tradicional, ideal para um lanche doce a meio do passeio. É indicado para famílias com crianças, casais e grupos com gosto por pastelaria clássica. Pode provar-se doces locais no balcão ou nas mesas e levar caixas para oferecer."
+},
+{
+"nome": "Restaurante Taberna Londrina - Braga",
+"cidade": "Braga",
+"categoria": "restaurante",
+"morada": "Rua de São João 51, 4700-324 Braga",
+"latitude": 41.55118,
+"longitude": -8.42468,
+"preco_medio": 18,
+"descricao": "Este restaurante informal é conhecido pelas bifanas em prato ou pão e por opções de refeição rápida e saborosa no centro. O ambiente é animado, descontraído e jovem, com serviço rápido e ambiente informal. É indicado para grupos de amigos, casais e famílias que procuram uma refeição prática e saborosa. Os visitantes podem pedir bifanas, batatas ou petiscos e acompanhar com bebida."
+},
+{
+"nome": "Restaurante Tia Isabel",
+"cidade": "Braga",
+"categoria": "restaurante",
+"morada": "Rua Dom Frei Caetano Brandão 116, 4700-422 Braga",
+"latitude": 41.55168,
+"longitude": -8.42642,
+"preco_medio": 22,
+"descricao": "Este restaurante tradicional serve cozinha caseira minhota com pratos de carne e peixe preparados de forma simples e saborosa. O ambiente é familiar, acolhedor e tranquilo, com espírito de casa tradicional. É indicado para famílias, casais e grupos que procuram comida regional autêntica. Pode saborear-se pratos do dia, receitas típicas e sobremesas da casa numa refeição completa."
+},
+{
+"nome": "Restaurante Bira dos Namorados",
+"cidade": "Braga",
+"categoria": "restaurante",
+"morada": "Rua Dom Afonso Henriques 184, 4700-030 Braga",
+"latitude": 41.55412,
+"longitude": -8.42785,
+"preco_medio": 16,
+"descricao": "Este espaço descontraído aposta em hambúrgueres artesanais inspirados na cultura e motivos dos lenços dos namorados do Minho. O ambiente é criativo, jovem e animado, com decoração temática e serviço informal. É indicado para casais, grupos de amigos e famílias com jovens que gostam de refeições criativas. Os visitantes podem escolher hambúrgueres variados, acompanhamentos e bebidas num ambiente descontraído."
+},
+{
+"nome": "Restaurante Lucena",
+"cidade": "Braga",
+"categoria": "restaurante",
+"morada": "Rua de São Marcos 27, 4700-328 Braga",
+"latitude": 41.55175,
+"longitude": -8.42345,
+"preco_medio": 26,
+"descricao": "Este restaurante clássico no centro de Braga apresenta pratos da cozinha portuguesa tradicional com foco na qualidade dos ingredientes. O ambiente é elegante, calmo e acolhedor, adequado a refeições pausadas de almoço ou jantar. É indicado para casais, famílias e grupos que valorizam cozinha tradicional cuidada. Pode provar-se pratos de peixe e carne, escolher vinhos e desfrutar de um serviço atencioso."
+},
+{
+"nome": "Restaurante Dom Augusto",
+"cidade": "Braga",
+"categoria": "restaurante",
+"morada": "Praça Conde de Agrolongo 115, 4700-312 Braga",
+"latitude": 41.55392,
+"longitude": -8.42564,
+"preco_medio": 24,
+"descricao": "Situado junto ao Campo das Hortas e à Praça Conde de Agrolongo, este restaurante serve pratos portugueses típicos e doses generosas. O ambiente é tradicional, descontraído e familiar, com ritmo de refeição acolhedora. É indicado para famílias, grupos e casais que procuram cozinha regional substancial. Os visitantes podem saborear pratos típicos do norte, partilhar doses e conviver à mesa."
+},
+{
+"nome": "Restaurante Inácio",
+"cidade": "Braga",
+"categoria": "restaurante",
+"morada": "Campo das Hortas 4, 4700-089 Braga",
+"latitude": 41.54892,
+"longitude": -8.42856,
+"preco_medio": 25,
+"descricao": "Com longa tradição na cidade, este restaurante serve pratos clássicos da cozinha portuguesa com ênfase em carnes e receitas regionais. O ambiente é tradicional, acolhedor e familiar, com serviço direto e ambiente conhecido. É indicado para famílias, casais e grupos que procuram uma refeição clássica em Braga. Pode pedir-se pratos tradicionais, acompanhar com vinho e terminar com sobremesas da casa."
+},
+{
+"nome": "Setra Bar",
+"cidade": "Braga",
+"categoria": "bar",
+"morada": "Rua do Raio 244, 4710-923 Braga",
+"latitude": 41.54912,
+"longitude": -8.42285,
+"preco_medio": 9,
+"descricao": "Este bar no centro da cidade oferece um espaço descontraído para beber um copo, petiscar e conviver ao final do dia ou à noite. O ambiente é jovem, animado e informal, com música e ritmo social. É indicado para grupos de amigos e casais que procuram um ponto de encontro descontraído. Os visitantes podem pedir cerveja, vinho ou gin, petiscar e conversar."
+},
+{
+"nome": "Retorta Bar",
+"cidade": "Braga",
+"categoria": "bar",
+"morada": "Rua Dom Paio Mendes 41, 4700-424 Braga",
+"latitude": 41.55005,
+"longitude": -8.42742,
+"preco_medio": 8,
+"descricao": "Situado na zona histórica de Braga, este bar apresenta uma atmosfera descontraída e boémia para encontros noturnos informais. O ambiente é acolhedor, alternativo e animado, com convívio próximo ao balcão e mesas. É indicado para casais e grupos de amigos que apreciam bares com personalidade. Pode beber-se cerveja artesanal, vinhos ou cocktails simples e desfrutar da noite na cidade."
+},
+{
+"nome": "Bahia Bar / Bar Sé La Vie",
+"cidade": "Braga",
+"categoria": "bar",
+"morada": "Rua Dom Diogo de Sousa 138, 4700-420 Braga",
+"latitude": 41.54988,
+"longitude": -8.42698,
+"preco_medio": 9,
+"descricao": "Este bar na zona histórica oferece uma opção de convívio noturno com bebidas variadas e atmosfera descontraída perto da Sé. O ambiente é animado e social, reunindo visitantes e locais em noites de conversa e música. É indicado para grupos de amigos e casais em saída noturna no centro. Os visitantes podem tomar uma bebida, ouvir música e socializar num espaço informal."
+},
+{
+"nome": "Passeio de Funicular / Elevador do Bom Jesus",
+"cidade": "Braga",
+"categoria": "atividade",
+"morada": "Estrada do Bom Jesus 583, 4715-056 Braga",
+"latitude": 41.55495,
+"longitude": -8.37748,
+"preco_medio": 4,
+"descricao": "Este elevador hidráulico a água liga a base ao topo do santuário do Bom Jesus num percurso inclinado com engenharia centenária. O ambiente é pitoresco, curioso e agradável, com vista sobre a encosta arborizada durante a subida. É indicado para famílias com crianças, casais e grupos que querem viver uma experiência tradicional única. Pode andar-se no elevador histórico, observar o mecanismo e continuar a visita no santuário."
+},
+{
+"nome": "Subida e Visita ao Escadório do Bom Jesus do Monte",
+"cidade": "Braga",
+"categoria": "atividade",
+"morada": "Estrada do Bom Jesus 583, 4715-056 Braga",
+"latitude": 41.55425,
+"longitude": -8.37885,
+"preco_medio": 0,
+"descricao": "Subir ou descer esta escadaria barroca em ziguezague com capelas, fontes simbólicas e estatuária oferece uma experiência cénica e cultural marcante. O ambiente é monumental, sereno e envolvente, rodeado por árvores e sombras da mata. É indicado para casais, famílias com crianças maiores e caminhantes que gostam de percursos a pé. Os visitantes podem percorrer os patamares, observar as fontes alegóricas e fotografar a escadaria."
+},
+{
+"nome": "Percurso Pedestre pelo Centro Histórico e Ruas Barrocas de Braga",
+"cidade": "Braga",
+"categoria": "atividade",
+"morada": "Praça da República, 4700-430 Braga",
+"latitude": 41.55068,
+"longitude": -8.42254,
+"preco_medio": 15,
+"descricao": "Este passeio a pé explora praças, fachadas barrocas, igrejas e ruas históricas que contam mais de dois mil anos de história da cidade. O ambiente é cultural, informativo e caminhável, num ritmo acessível a vários perfis. É indicado para casais, famílias e grupos que querem conhecer o essencial da cidade com contexto histórico. Pode caminhar-se pelas ruas pedonais, conhecer histórias locais e fazer pausas para café ou fotos."
+},
+{
+"nome": "Visita e Prova de Vinhos Verdes na Região de Braga",
+"cidade": "Braga",
+"categoria": "atividade",
+"morada": "Avenida da Liberdade 415, 4710-249 Braga",
+"latitude": 41.55145,
+"longitude": -8.42085,
+"preco_medio": 25,
+"descricao": "Esta experiência apresenta os vinhos verdes da região minhota através de explicações sobre castas, métodos de produção e degustação orientada. O ambiente é cultural, descontraído e convidativo, favorecendo a descoberta gastronómica local. É indicado para casais e grupos interessados em vinhos e cultura regional. Os visitantes podem provar diferentes referências, aprender sobre a região e esclarecer dúvidas sobre harmonizações."
+},
+{
+"nome": "Passeio de Bicicleta e Caminhada no Eixo Verde da Cidade",
+"cidade": "Braga",
+"categoria": "atividade",
+"morada": "Avenida António Macedo, 4704-502 Braga",
+"latitude": 41.55452,
+"longitude": -8.42345,
+"preco_medio": 12,
+"descricao": "Este percurso ativo ao ar livre aproveita zonas verdes e caminhos cicláveis e pedonais para explorar a vertente mais natural da cidade. O ambiente é dinâmico, saudável e ao ar livre, frequentado por desportistas e caminhantes. É indicado para casais, grupos ativos e famílias com crianças habituadas a pedalar ou caminhar. Pode pedalar-se ou caminhar pelos percursos verdes, fazer pausas ao ar livre e desfrutar do exercício."
+}
+]

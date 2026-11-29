@@ -19,10 +19,8 @@ CREATE TABLE destino (
   nome         VARCHAR(100)  NOT NULL,
   pais         VARCHAR(60)   NOT NULL,
   regiao       VARCHAR(100)  NULL,
-  localizacao  POINT SRID 4326 NOT NULL,
   PRIMARY KEY (id),
-  UNIQUE KEY uq_destino_nome_pais (nome, pais),
-  SPATIAL INDEX sx_destino_localizacao (localizacao)
+  UNIQUE KEY uq_destino_nome_pais (nome, pais)
 ) ENGINE=InnoDB;
 
 CREATE TABLE categoria (
@@ -43,13 +41,11 @@ CREATE TABLE poi (
   nome          VARCHAR(200)      NOT NULL,
   morada        VARCHAR(255)      NULL,
   descricao     TEXT              NULL,
-  localizacao   POINT SRID 4326   NOT NULL,
   preco_medio   DECIMAL(8,2)      NULL,
   PRIMARY KEY (id),
   CONSTRAINT fk_poi_destino   FOREIGN KEY (destino_id)   REFERENCES destino (id),
   CONSTRAINT fk_poi_categoria FOREIGN KEY (categoria_id) REFERENCES categoria (id),
-  KEY ix_poi_destino_categoria (destino_id, categoria_id),
-  SPATIAL INDEX sx_poi_localizacao (localizacao)
+  KEY ix_poi_destino_categoria (destino_id, categoria_id)
 ) ENGINE=InnoDB;
 
 CREATE TABLE favorito (
@@ -60,21 +56,4 @@ CREATE TABLE favorito (
   KEY ix_favorito_poi (poi_id),
   CONSTRAINT fk_favorito_utilizador FOREIGN KEY (utilizador_id) REFERENCES utilizador (id) ON DELETE CASCADE,
   CONSTRAINT fk_favorito_poi        FOREIGN KEY (poi_id)        REFERENCES poi (id)        ON DELETE CASCADE
-) ENGINE=InnoDB;
-
--- NOTA: o rating médio de cada POI é calculado com AVG(valor), apoiado pelo ix_rating_poi.
---       Se for uma consulta muito frequente, pode discutir-se guardar a média numa coluna
---       de poi, atualizada a cada novo rating (padrão Computed). Possível cenário para a Parte II.
-CREATE TABLE rating (
-  id             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  utilizador_id  BIGINT UNSIGNED NOT NULL,
-  poi_id         BIGINT UNSIGNED NOT NULL,
-  valor          TINYINT UNSIGNED NOT NULL,
-  data           DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (id),
-  UNIQUE KEY uq_rating_utilizador_poi (utilizador_id, poi_id),
-  KEY ix_rating_poi (poi_id),
-  CONSTRAINT ck_rating_valor CHECK (valor BETWEEN 1 AND 5),
-  CONSTRAINT fk_rating_utilizador FOREIGN KEY (utilizador_id) REFERENCES utilizador (id) ON DELETE CASCADE,
-  CONSTRAINT fk_rating_poi        FOREIGN KEY (poi_id)        REFERENCES poi (id)        ON DELETE CASCADE
 ) ENGINE=InnoDB;

@@ -1,0 +1,502 @@
+[
+  {
+    "nome": "Paço das Escolas",
+    "cidade": "Coimbra",
+    "categoria": "monumento",
+    "morada": "Paço das Escolas, 3004-531 Coimbra",
+    "latitude": 40.20742,
+    "longitude": -8.42611,
+    "preco_medio": 13.5,
+    "descricao": "O Paço das Escolas oferece uma imersão histórica no coração da antiga residência real que deu origem à Universidade de Coimbra. O ambiente é solene, grandioso e carregado de tradição académica, respirando séculos de saber e cultura. É uma visita imprescindível para amantes de história, estudantes, famílias e viajantes curiosos. Aqui pode admirar a Via Latina, subir à Torre da Universidade para vistas panorâmicas e explorar a Sala Grande dos Atos."
+  },
+  {
+    "nome": "Sé Velha de Coimbra",
+    "cidade": "Coimbra",
+    "categoria": "igreja",
+    "morada": "Largo da Sé Velha, 3000-383 Coimbra",
+    "latitude": 40.20876,
+    "longitude": -8.42688,
+    "preco_medio": 2.5,
+    "descricao": "A Sé Velha proporciona uma viagem fascinante à arquitetura românica portuguesa do século XII, com a sua fachada imponente em forma de fortaleza. O ambiente no interior é sereno, introspetivo e místico, contrastando com a animação estudantil da praça exterior. É ideal para apreciadores de arte sacra, arquitetura medieval e casais em passeio pela Alta. Os visitantes podem contemplar o retábulo-mor gótico flamejante e passear pelo claustro gótico."
+  },
+  {
+    "nome": "Sé Nova de Coimbra",
+    "cidade": "Coimbra",
+    "categoria": "igreja",
+    "morada": "Largo Feira dos Estudantes, 3000-213 Coimbra",
+    "latitude": 40.20971,
+    "longitude": -8.42472,
+    "preco_medio": 1,
+    "descricao": "A Sé Nova destaca-se pela sua monumentalidade maneirista e barroca, tendo sido originalmente a igreja do Colégio dos Jesuítas. O espaço transmite uma atmosfera ampla, luminosa e majestosa, marcada pelos altos retábulos em talha dourada. É altamente recomendada para entusiastas de património religioso, história da arte e visitantes em busca de tranquilidade. No interior é possível observar o cadeiral vindo da Sé Velha e admirar a imponente fachada em pedra de Ançã."
+  },
+  {
+    "nome": "Igreja de Santa Cruz",
+    "cidade": "Coimbra",
+    "categoria": "igreja",
+    "morada": "Praça 8 de Maio, 3000-300 Coimbra",
+    "latitude": 40.21088,
+    "longitude": -8.42886,
+    "preco_medio": 3,
+    "descricao": "Classificada como Panteão Nacional, a Igreja de Santa Cruz oferece uma experiência cultural profunda ligada à fundação da nacionalidade portuguesa. O ambiente é recolhido, histórico e artisticamente rico, destacando-se pelo estilo manuelino e pelos painéis de azulejos. É indicada para apaixonados pela história de Portugal, famílias e turistas culturais. Pode visitar os túmulos reais de D. Afonso Henriques e D. Sancho I, bem como o Claustro do Silêncio."
+  },
+  {
+    "nome": "Mosteiro de Santa Clara-a-Nova",
+    "cidade": "Coimbra",
+    "categoria": "monumento",
+    "morada": "Calçada de Santa Isabel, 3040-264 Coimbra",
+    "latitude": 40.20305,
+    "longitude": -8.43578,
+    "preco_medio": 4,
+    "descricao": "Situado no alto da margem esquerda do Mondego, este mosteiro proporciona uma visita marcada pela grandiosidade arquitetónica e pela devoção à Rainha Santa Isabel. O ambiente é calmo, austero e contemplativo, oferecendo um refúgio silencioso longe da azáfama urbana. É perfeito para apreciadores de história, famílias e viajantes que valorizam património monumental. Os visitantes podem admirar o túmulo de prata da Rainha Santa e percorrer o vasto claustro barroco."
+  },
+  {
+    "nome": "Quinta das Lágrimas",
+    "cidade": "Coimbra",
+    "categoria": "parque",
+    "morada": "Rua António Augusto Gonçalves, 3041-901 Coimbra",
+    "latitude": 40.19795,
+    "longitude": -8.43342,
+    "preco_medio": 5,
+    "descricao": "A Quinta das Lágrimas envolve os visitantes na mais célebre lenda de amor de Portugal, entre Pedro e Inês de Castro. O ambiente é profundamente romântico, bucólico e sereno, rodeado por árvores centenárias e cursos de água cristalina. É o destino de eleição para casais apaixonados, famílias e amantes da natureza e da literatura. Aqui pode passear pelos jardins históricos, visitar a Fonte dos Amores e a Fonte das Lágrimas, e observar espécies botânicas raras."
+  },
+  {
+    "nome": "Portugal dos Pequenitos",
+    "cidade": "Coimbra",
+    "categoria": "parque",
+    "morada": "Rossio de Santa Clara, 3040-256 Coimbra",
+    "latitude": 40.20233,
+    "longitude": -8.43076,
+    "preco_medio": 14.95,
+    "descricao": "O Portugal dos Pequenitos oferece uma experiência lúdica e educativa única, apresentando réplicas em escala reduzida dos principais monumentos e casas tradicionais portuguesas. O ambiente é alegre, divertido e acolhedor, despertando a imaginação de miúdos e graúdos. É especialmente indicado para famílias com crianças, escolas e grupos que procuram um passeio descontraído. Os visitantes podem entrar nas pequenas habitações regionais, explorar pavilhões temáticos e tirar fotografias criativas."
+  },
+  {
+    "nome": "Parque Verde do Mondego",
+    "cidade": "Coimbra",
+    "categoria": "parque",
+    "morada": "Avenida da Lousã, 3030-193 Coimbra",
+    "latitude": 40.20361,
+    "longitude": -8.42645,
+    "preco_medio": 0,
+    "descricao": "Estendendo-se ao longo das margens do rio, o Parque Verde do Mondego proporciona uma experiência de lazer ao ar livre com vistas privilegiadas para a cidade alta. O ambiente é descontraído, vibrante e arejado, frequentado tanto por desportistas como por quem procura relaxar na relva. É ideal para famílias, grupos de amigos, casais e praticantes de exercício físico. Pode caminhar ou andar de bicicleta junto ao rio, atravessar a ponte pedonal Pedro e Inês e desfrutar das esplanadas."
+  },
+  {
+    "nome": "Mata Nacional do Choupal",
+    "cidade": "Coimbra",
+    "categoria": "parque",
+    "morada": "Estrada do Choupal, 3000-611 Coimbra",
+    "latitude": 40.22083,
+    "longitude": -8.44278,
+    "preco_medio": 0,
+    "descricao": "A Mata Nacional do Choupal é um pulmão verde histórico que convida ao contacto direto com a natureza e ao descanso sob a sombra de choupos altos. O ambiente é fresco, tranquilo e revitalizante, sendo muito procurado pelos habitantes locais. É excelente para famílias, corredores, ciclistas, crianças e amantes de observação de aves. Aqui é possível fazer piqueniques nas zonas merendeiras, percorrer trilhos planos e praticar exercício nos circuitos de manutenção."
+  },
+  {
+    "nome": "Jardim da Sereia",
+    "cidade": "Coimbra",
+    "categoria": "parque",
+    "morada": "Praça da República, 3000-343 Coimbra",
+    "latitude": 40.21022,
+    "longitude": -8.41845,
+    "preco_medio": 0,
+    "descricao": "Também conhecido como Parque de Santa Cruz, este jardim setecentista combina natureza luxuriante com elementos arquitetónicos barrocos e neoclássicos. O ambiente é calmo, sombreado e algo misterioso, oferecendo um refúgio verde mesmo junto à movimentada Praça da República. É indicado para casais, estudantes, famílias e pessoas que apreciam passeios tranquilos. Pode subir a escadaria monumental, observar a Fonte da Nogueira, admirar painéis de azulejos e relaxar junto ao lago."
+  },
+  {
+    "nome": "Penedo da Saudade",
+    "cidade": "Coimbra",
+    "categoria": "miradouro",
+    "morada": "Avenida Marnoco e Sousa, 3000-271 Coimbra",
+    "latitude": 40.20512,
+    "longitude": -8.41435,
+    "preco_medio": 0,
+    "descricao": "O Penedo da Saudade é um jardim-miradouro carregado de simbolismo poético e tradição académica, dedicado à memória e à nostalgia estudantil. O ambiente é romântico, melancólico e inspirador, repleto de placas comemorativas de cursos antigos e bustos de poetas. É perfeito para casais, estudantes, amantes de poesia e viajantes que procuram vistas desafogadas. Os visitantes podem ler as quadras gravadas nas pedras, passear pelos caminhos sinuosos e contemplar a paisagem sobre a zona oriental da cidade e o rio."
+  },
+  {
+    "nome": "Miradouro do Vale do Inferno",
+    "cidade": "Coimbra",
+    "categoria": "miradouro",
+    "morada": "Rua do Vale do Inferno, 3030-328 Coimbra",
+    "latitude": 40.20284,
+    "longitude": -8.41215,
+    "preco_medio": 0,
+    "descricao": "Situado na encosta sobranceira ao rio Mondego, este miradouro oferece uma perspetiva panorâmica ampla e menos convencional sobre o vale e a ponte Rainha Santa Isabel. O ambiente é sossegado, arejado e contemplativo, ideal para apreciar o entardecer longe das multidões. É indicado para casais, fotógrafos, caminhantes e residentes em busca de silêncio. Pode observar a paisagem fluvial, tirar fotografias panorâmicas e descansar nos bancos voltados para o horizonte."
+  },
+  {
+    "nome": "Miradouro de Santa Clara",
+    "cidade": "Coimbra",
+    "categoria": "miradouro",
+    "morada": "Calçada de Santa Isabel, 3040-264 Coimbra",
+    "latitude": 40.20355,
+    "longitude": -8.43512,
+    "preco_medio": 0,
+    "descricao": "Localizado junto ao Mosteiro de Santa Clara-a-Nova, este ponto de observação oferece uma das vistas mais icónicas e completas de toda a colina histórica de Coimbra. O ambiente é sereno, luminoso e inspirador, permitindo abarcar num só olhar o rio, a Baixa e a Universidade. É recomendado para todo o tipo de viajantes, incluindo casais, famílias e entusiastas de fotografia. Aqui pode identificar os principais monumentos da margem direita e contemplar a cidade iluminada ao anoitecer."
+  },
+  {
+    "nome": "Arco de Almedina",
+    "cidade": "Coimbra",
+    "categoria": "monumento",
+    "morada": "Rua Ferreira Borges, 3000-179 Coimbra",
+    "latitude": 40.20905,
+    "longitude": -8.42934,
+    "preco_medio": 0,
+    "descricao": "O Arco de Almedina constituía a principal porta de entrada na cidade muralhada medieval, ligando a Baixa comercial à Alta aristocrática e religiosa. O ambiente envolvente é dinâmico, histórico e pitoresco, marcado pelo burburinho das ruas estreitas e inclinadas. É ideal para curiosos por história medieval, caminhantes urbanos e turistas em exploração a pé. Pode atravessar a passagem abobadada, observar o brasão da cidade e visitar o núcleo museológico da Torre de Almedina."
+  },
+  {
+    "nome": "Aqueduto de São Sebastião",
+    "cidade": "Coimbra",
+    "categoria": "monumento",
+    "morada": "Rua Alexandre Herculano, 3000-019 Coimbra",
+    "latitude": 40.20718,
+    "longitude": -8.42082,
+    "preco_medio": 0,
+    "descricao": "Conhecido popularmente como Arcos do Jardim, este imponente aqueduto quinhentista atravessa a cidade com os seus elegantes arcos de pedra. O ambiente ao redor é movimentado e tipicamente universitário, servindo de cenário diário à vida académica e cultural. É indicado para amantes de arquitetura histórica, estudantes e visitantes que exploram a zona entre a Universidade e a Praça da República. Os visitantes podem admirar a estrutura monumental de vinte e um arcos e fotografar os detalhes renascentistas."
+  },
+  {
+    "nome": "Convento de São Francisco",
+    "cidade": "Coimbra",
+    "categoria": "monumento",
+    "morada": "Avenida da Guarda Inglesa, 3040-193 Coimbra",
+    "latitude": 40.20392,
+    "longitude": -8.43425,
+    "preco_medio": 5,
+    "descricao": "Antigo convento seiscentista reconvertido num moderno centro cultural e de congressos, oferece um diálogo notável entre o património histórico e a arquitetura contemporânea. O ambiente é sofisticado, amplo e culturalmente efervescente, recebendo exposições e espetáculos de relevo. É adequado para amantes de artes performativas, arquitetura, famílias e público de eventos culturais. Aqui pode visitar espaços expositivos, assistir a concertos e admirar a recuperação dos antigos claustros e igreja."
+  },
+  {
+    "nome": "Exploratório - Centro Ciência Viva de Coimbra",
+    "cidade": "Coimbra",
+    "categoria": "museu",
+    "morada": "Rotunda das Lages, Parque Verde do Mondego, 3040-255 Coimbra",
+    "latitude": 40.19975,
+    "longitude": -8.42968,
+    "preco_medio": 7,
+    "descricao": "O Exploratório proporciona uma experiência científica interativa e participativa onde é obrigatório tocar, experimentar e questionar. O ambiente é dinâmico, estimulante e descontraído, concebido para despertar a curiosidade sobre o corpo humano, a física e o universo. É o espaço perfeito para famílias com crianças, grupos escolares e jovens curiosos. Os visitantes podem interagir com módulos experimentais, assistir a sessões imersivas no Hemispherium e participar em oficinas de ciência."
+  },
+  {
+    "nome": "Museu Municipal de Coimbra - Edifício Chiado",
+    "cidade": "Coimbra",
+    "categoria": "museu",
+    "morada": "Rua Ferreira Borges 85, 3000-180 Coimbra",
+    "latitude": 40.20942,
+    "longitude": -8.42975,
+    "preco_medio": 2.5,
+    "descricao": "Instalado num edifício emblemático da Baixa de Coimbra, este museu apresenta uma rica coleção de pintura, escultura, cerâmica e mobiliário dos séculos XIX e XX. O ambiente é calmo, elegante e intimista, permitindo uma apreciação pausada das obras artísticas. É indicado para apreciadores de belas-artes, colecionadores e viajantes culturais que passeiam pelo centro histórico. Pode contemplar telas de artistas portugueses consagrados, peças de arte decorativa e exposições temporárias."
+  },
+  {
+    "nome": "Núcleo da Cidade Muralhada",
+    "cidade": "Coimbra",
+    "categoria": "museu",
+    "morada": "Rua sobre Ripas 33, 3000-395 Coimbra",
+    "latitude": 40.20898,
+    "longitude": -8.42915,
+    "preco_medio": 1.5,
+    "descricao": "Sediado na Torre de Almedina, este espaço museológico interpreta a evolução das muralhas e da defesa militar de Coimbra ao longo dos séculos. O ambiente é educativo, intimista e historicamente evocativo, aproveitando a própria estrutura defensiva medieval. É recomendado para entusiastas de história militar, arqueologia e turistas interessados nas origens urbanas da cidade. Os visitantes podem explorar maquetes da antiga cerca medieval, ver achados arqueológicos e subir aos pisos superiores da torre."
+  },
+  {
+    "nome": "Museu Académico da Universidade de Coimbra",
+    "cidade": "Coimbra",
+    "categoria": "museu",
+    "morada": "Largo de D. Dinis, 3000-143 Coimbra",
+    "latitude": 40.20635,
+    "longitude": -8.42352,
+    "preco_medio": 2,
+    "descricao": "Este museu dedicado à vida estudantil preserva e divulga a memória das tradições, lutas e vivências dos estudantes de Coimbra ao longo de várias gerações. O ambiente é nostálgico, acolhedor e repleto de simbolismo académico. É ideal para antigos estudantes, visitantes estrangeiros curiosos pela cultura universitária e grupos. Aqui pode observar trajes académicos antigos, guitarras de Coimbra, fotografias históricas da Queima das Fitas e objetos ligados às repúblicas."
+  },
+  {
+    "nome": "Casa-Museu Bissaya Barreto",
+    "cidade": "Coimbra",
+    "categoria": "museu",
+    "morada": "Rua da Infantaria 23, 3000-219 Coimbra",
+    "latitude": 40.20985,
+    "longitude": -8.42012,
+    "preco_medio": 4,
+    "descricao": "Antiga residência do médico e filantropo Bissaya Barreto, esta casa-museu revela o gosto refinado do seu proprietário pela arte portuguesa, azulejaria e artes decorativas. O ambiente é intimista, requintado e envolto num jardim tranquilo de inspiração romântica. É indicado para apreciadores de arquitetura doméstica do século XX, arte e história local. Os visitantes podem percorrer as salas mobiladas com peças de época, admirar painéis de azulejos e passear pelos jardins exteriores."
+  },
+  {
+    "nome": "Mercado Municipal D. Pedro V",
+    "cidade": "Coimbra",
+    "categoria": "mercado",
+    "morada": "Rua Olímpio Nicolau Rui Fernandes, 3000-303 Coimbra",
+    "latitude": 40.21215,
+    "longitude": -8.42812,
+    "preco_medio": 10,
+    "descricao": "O Mercado Municipal D. Pedro V combina a tradição da venda de produtos frescos locais com uma moderna praça de restauração e convívio gastronómico. O ambiente é animado, autêntico e aromático, repleto de cores, vozes e sabores da região. É excelente para amantes de gastronomia, grupos de amigos, famílias e viajantes que gostam de sentir o pulso local. Pode comprar fruta, legumes, flores e queijos regionais durante a manhã, ou petiscar e beber um copo nas bancas de comida."
+  },
+  {
+    "nome": "Café Santa Cruz",
+    "cidade": "Coimbra",
+    "categoria": "café",
+    "morada": "Praça 8 de Maio, 3000-300 Coimbra",
+    "latitude": 40.21065,
+    "longitude": -8.42895,
+    "preco_medio": 6,
+    "descricao": "Instalado numa antiga igreja quinhentista contígua ao Mosteiro de Santa Cruz, este café histórico destaca-se pelos tetos abobadados em pedra e vitrais elegantes. O ambiente é clássico, acolhedor e culturalmente rico, sendo ponto de encontro tradicional de intelectuais, turistas e habitantes locais. É indicado para casais, apreciadores de cafés históricos e viajantes em busca de uma pausa inspiradora. Aqui pode saborear um café acompanhado pelos tradicionais crúzios ou pastel de Santa Clara e assistir ocasionalmente a noites de fado."
+  },
+  {
+    "nome": "Pastelaria Briosa",
+    "cidade": "Coimbra",
+    "categoria": "café",
+    "morada": "Largo da Portagem 33, 3000-337 Coimbra",
+    "latitude": 40.20785,
+    "longitude": -8.42995,
+    "preco_medio": 5,
+    "descricao": "Situada em pleno Largo da Portagem, a Pastelaria Briosa é uma referência incontornável da doçaria conventual e tradicional de Coimbra. O ambiente é movimentado, tradicional e acolhedor, com uma esplanada muito procurada para observar a vida da Baixa. É perfeita para famílias, turistas guloso e grupos em passeio pelo centro. Os clientes podem provar especialidades como as arrufadas de Coimbra, os pastéis de Tentúgal, as queijadas de Pereira e o pudim das Clarissas."
+  },
+  {
+    "nome": "Pastelaria Vénus",
+    "cidade": "Coimbra",
+    "categoria": "café",
+    "morada": "Rua Ferreira Borges 57, 3000-180 Coimbra",
+    "latitude": 40.20918,
+    "longitude": -8.42962,
+    "preco_medio": 4.5,
+    "descricao": "Localizada numa das principais artérias pedonais da Baixa, a Pastelaria Vénus mantém o charme de uma casa tradicional de fabrico próprio. O ambiente é familiar, descontraído e aromático, marcado pelo cheiro a bolos acabados de sair do forno. É ideal para uma pausa rápida durante as compras, famílias e amantes de pastelaria portuguesa. Pode degustar bolos variados, salgados estaladiços e bebidas quentes num espaço central e acessível."
+  },
+  {
+    "nome": "A Brasileira",
+    "cidade": "Coimbra",
+    "categoria": "café",
+    "morada": "Rua Ferreira Borges 118, 3000-180 Coimbra",
+    "latitude": 40.20982,
+    "longitude": -8.42951,
+    "preco_medio": 5,
+    "descricao": "Com uma fachada histórica e décadas de tradição, A Brasileira é um dos cafés mais emblemáticos da baixa coimbrã, evocando a época áurea das tertúlias literárias. O ambiente é nostálgico, elegante e tranquilo no interior, contrastando com o movimento da rua pedonal. É recomendada para amantes de história local, casais e viajantes que apreciam cafés com identidade. Aqui pode tomar o pequeno-almoço, saborear um expresso aromático e provar doces regionais."
+  },
+  {
+    "nome": "Galerias Santa Clara - Café Concerto",
+    "cidade": "Coimbra",
+    "categoria": "café",
+    "morada": "Largo de Santa Clara, 3040-264 Coimbra",
+    "latitude": 40.20288,
+    "longitude": -8.43185,
+    "preco_medio": 7,
+    "descricao": "Este espaço alternativo na margem esquerda do Mondego funde cafetaria, galeria de arte e programação cultural independente num ambiente criativo. A atmosfera é boémia, artística e descontraída, atraindo estudantes, artistas e moradores locais. É ideal para jovens adultos, casais e grupos de amigos que procuram algo fora dos circuitos turísticos convencionais. Pode tomar uma bebida artesanal, apreciar exposições de artistas locais e assistir a pequenos concertos acústicos ou tertúlias."
+  },
+  {
+    "nome": "Restaurante Zé Manel dos Ossos",
+    "cidade": "Coimbra",
+    "categoria": "restaurante",
+    "morada": "Beco do Forno 12, 3000-192 Coimbra",
+    "latitude": 40.21015,
+    "longitude": -8.42912,
+    "preco_medio": 18,
+    "descricao": "Escondido numa viela estreita da Baixa, este restaurante icónico é famoso pelas suas paredes forradas de mensagens deixadas por clientes e pela cozinha rústica generosa. O ambiente é castiço, informal, barulhento e extremamente autêntico, proporcionando uma refeição memorável. É muito procurado por grupos de amigos, estudantes e viajantes aventurosos na gastronomia tradicional. A especialidade incontornável são os ossos assados, acompanhados por arroz de feijão e outras iguarias beirãs."
+  },
+  {
+    "nome": "Restaurante D. Pedro",
+    "cidade": "Coimbra",
+    "categoria": "restaurante",
+    "morada": "Avenida Emídio Navarro 58, 3000-150 Coimbra",
+    "latitude": 40.20652,
+    "longitude": -8.42945,
+    "preco_medio": 22,
+    "descricao": "Com décadas de história junto ao rio Mondego, o Restaurante D. Pedro aposta na gastronomia tradicional portuguesa confecionada com rigor e ingredientes de qualidade. O ambiente é clássico, acolhedor e familiar, com um serviço atento que valoriza a hospitalidade regional. É indicado para famílias, casais e jantares de grupo que procuram uma refeição tranquila e bem servida. No menu destacam-se a chanfana, o leitão assado à Bairrada e pratos de bacalhau tradicional."
+  },
+  {
+    "nome": "Taberna Laura",
+    "cidade": "Coimbra",
+    "categoria": "restaurante",
+    "morada": "Rua de Olivença 19, 3000-306 Coimbra",
+    "latitude": 40.21165,
+    "longitude": -8.42318,
+    "preco_medio": 20,
+    "descricao": "A Taberna Laura oferece uma abordagem contemporânea e criativa aos petiscos e pratos tradicionais portugueses, num espaço pequeno e cheio de personalidade. O ambiente é intimista, acolhedor e vibrante, convidando à partilha à mesa e à conversa demorada. É uma excelente escolha para casais, pequenos grupos de amigos e apreciadores de gastronomia de autor acessível. Os clientes podem partilhar vários petiscos sazonais, acompanhados por uma seleção cuidada de vinhos portugueses."
+  },
+  {
+    "nome": "Arcadas Restaurante",
+    "cidade": "Coimbra",
+    "categoria": "restaurante",
+    "morada": "Rua António Augusto Gonçalves, Quinta das Lágrimas, 3041-901 Coimbra",
+    "latitude": 40.19822,
+    "longitude": -8.43385,
+    "preco_medio": 65,
+    "descricao": "Situado no interior do palácio da Quinta das Lágrimas, o Arcadas proporciona uma experiência gastronómica de alta cozinha inspirada nos sabores portugueses e nos produtos da quinta. O ambiente é sofisticado, romântico e sereno, com vista para os jardins históricos. É o local perfeito para casais em ocasiões especiais, apreciadores de fine dining e jantares executivos. Os visitantes podem desfrutar de menus de degustação criativos harmonizados com grandes vinhos nacionais."
+  },
+  {
+    "nome": "Fangas Maior",
+    "cidade": "Coimbra",
+    "categoria": "restaurante",
+    "morada": "Rua Fernandes Tomás 45, 3000-167 Coimbra",
+    "latitude": 40.20865,
+    "longitude": -8.42815,
+    "preco_medio": 24,
+    "descricao": "Localizado na zona histórica da Alta, o Fangas Maior destaca-se pela reinterpretação moderna da cozinha tradicional portuguesa num edifício reabilitado com bom gosto. O ambiente é elegante, descontraído e intimista, com paredes de pedra à vista que conferem charme rústico. É ideal para casais, grupos de amigos e turistas que exploram a zona da Sé Velha. Aqui pode degustar petiscos regionais criativos, tábuas de queijos e enchidos e vinhos de pequenos produtores."
+  },
+  {
+    "nome": "Restaurante Sete",
+    "cidade": "Coimbra",
+    "categoria": "restaurante",
+    "morada": "Largo da Sé Velha 7, 3000-383 Coimbra",
+    "latitude": 40.20892,
+    "longitude": -8.42715,
+    "preco_medio": 25,
+    "descricao": "Com localização privilegiada mesmo em frente à Sé Velha, o Restaurante Sete combina gastronomia portuguesa contemporânea com uma vista monumental única. O ambiente é moderno, acolhedor e cosmopolita, dispondo de uma esplanada encantadora na praça histórica. É muito apreciado por casais, viajantes internacionais e famílias que desejam jantar num cenário emblemático. Pode saborear pratos de carne e peixe preparados com técnicas atuais e brindar com vinhos regionais."
+  },
+  {
+    "nome": "A Cozinha da Maria",
+    "cidade": "Coimbra",
+    "categoria": "restaurante",
+    "morada": "Rua das Azeiteiras 71, 3000-065 Coimbra",
+    "latitude": 40.21045,
+    "longitude": -8.42988,
+    "preco_medio": 16,
+    "descricao": "Situado numa rua típica da Baixa, este restaurante aposta na comida caseira portuguesa feita com carinho e receitas de família. O ambiente é simples, caloroso e genuíno, fazendo os visitantes sentirem-se em casa desde o primeiro momento. É indicado para famílias, viajantes com orçamento moderado e apreciadores de cozinha tradicional sem artifícios. No cardápio encontram-se pratos do dia reconfortantes, grelhados no carvão e sobremesas caseiras."
+  },
+  {
+    "nome": "Passaporte Coimbra",
+    "cidade": "Coimbra",
+    "categoria": "restaurante",
+    "morada": "Largo da Portagem 14, 3000-337 Coimbra",
+    "latitude": 40.20762,
+    "longitude": -8.42968,
+    "preco_medio": 23,
+    "descricao": "Com vistas panorâmicas sobre o rio Mondego e a Ponte de Santa Clara, o Passaporte oferece uma experiência gastronómica contemporânea e descontraída. O ambiente é moderno, luminoso e vibrante, especialmente agradável ao final da tarde e à noite. É uma ótima opção para grupos de amigos, casais e famílias que apreciam boa comida com vista privilegiada. Pode escolher entre pratos de inspiração portuguesa e internacional, petiscos variados e cocktails bem elaborados."
+  },
+  {
+    "nome": "Solar do Bacalhau",
+    "cidade": "Coimbra",
+    "categoria": "restaurante",
+    "morada": "Rua da Sota 10, 3000-392 Coimbra",
+    "latitude": 40.20835,
+    "longitude": -8.43045,
+    "preco_medio": 26,
+    "descricao": "Como o nome indica, o Solar do Bacalhau é um templo dedicado ao fiel amigo dos portugueses, apresentando dezenas de receitas tradicionais e inovadoras. O ambiente é rústico-elegante, acolhedor e animado, espalhando-se por várias salas decoradas com motivos tradicionais. É ideal para famílias, grupos de turistas e apreciadores da gastronomia nacional. Os clientes podem provar desde o clássico bacalhau à Lagareiro até criações exclusivas da casa."
+  },
+  {
+    "nome": "À Capella - Centro Cultural",
+    "cidade": "Coimbra",
+    "categoria": "bar",
+    "morada": "Rua Corpo de Deus 65, 3000-131 Coimbra",
+    "latitude": 40.20968,
+    "longitude": -8.42842,
+    "preco_medio": 12,
+    "descricao": "Instalado numa antiga capela do século XIV com arcos góticos originais, o À Capella oferece uma experiência noturna singular onde a história encontra a música ao vivo. O ambiente é intimista, místico e envolvente, iluminado de forma suave para realçar a arquitetura secular. É altamente recomendado para casais, turistas culturais e amantes de música tradicional. Aqui pode desfrutar de um copo de vinho ou cocktail enquanto assiste a atuações de Fado de Coimbra."
+  },
+  {
+    "nome": "Diligência Bar",
+    "cidade": "Coimbra",
+    "categoria": "bar",
+    "morada": "Rua Nova 30, 3000-297 Coimbra",
+    "latitude": 40.21145,
+    "longitude": -8.43015,
+    "preco_medio": 10,
+    "descricao": "O Diligência Bar é uma instituição histórica da noite de Coimbra, reconhecido como uma das casas de fado mais autênticas e antigas da cidade. O ambiente é boémio, emotivo e acolhedor, mantendo a tradição das serenatas e tertúlias estudantis. É ideal para casais, pequenos grupos e visitantes que desejam vivenciar o verdadeiro espírito da canção de Coimbra. Os clientes podem beber uma bebida tradicional num espaço intimista e ouvir guitarradas e fados cantados com alma."
+  },
+  {
+    "nome": "Murphy's Irish Pub",
+    "cidade": "Coimbra",
+    "categoria": "bar",
+    "morada": "Rua Venâncio Rodrigues 11, 3000-409 Coimbra",
+    "latitude": 40.20952,
+    "longitude": -8.42165,
+    "preco_medio": 9,
+    "descricao": "Situado perto da Praça da República, este pub de estilo irlandês é um ponto de encontro cosmopolita muito popular entre estudantes internacionais e locais. O ambiente é animado, informal e caloroso, com decoração em madeira escura e música ambiente envolvente. É indicado para grupos de amigos, estudantes universitários e viajantes que procuram convívio noturno descontraído. Pode degustar uma vasta seleção de cervejas internacionais e artesanais, assistir a jogos desportivos e participar em noites temáticas."
+  },
+  {
+    "nome": "Pinga Amor",
+    "cidade": "Coimbra",
+    "categoria": "bar",
+    "morada": "Rua dos Coutinhos 26, 3000-133 Coimbra",
+    "latitude": 40.20855,
+    "longitude": -8.42755,
+    "preco_medio": 8,
+    "descricao": "Localizado nas escadinhas históricas da Alta, o Pinga Amor é uma tasca-bar pitoresca que preserva o espírito irreverente e tradicional da boémia estudantil. O ambiente é descontraído, rústico e animado, prolongando-se frequentemente para as escadas exteriores nas noites quentes. É perfeito para grupos de amigos, estudantes e visitantes que apreciam locais com carácter autêntico. Aqui pode provar licores tradicionais portugueses, vinhos a copo e petiscos simples num cenário típico."
+  },
+  {
+    "nome": "Bigorna Bar",
+    "cidade": "Coimbra",
+    "categoria": "bar",
+    "morada": "Rua Padre António Vieira 28, 3000-315 Coimbra",
+    "latitude": 40.20912,
+    "longitude": -8.42345,
+    "preco_medio": 8,
+    "descricao": "O Bigorna Bar é um espaço alternativo emblemático junto à Universidade, conhecido pela sua programação musical eclética e atmosfera acolhedora. O ambiente é descontraído, criativo e vibrante, reunindo gerações diferentes de estudantes, músicos e residentes. É indicado para grupos de amigos, amantes de música rock e indie e jovens adultos. Os visitantes podem desfrutar de bebidas a preços acessíveis, jogar matraquilhos e assistir a atuações de DJs ou bandas locais."
+  },
+  {
+    "nome": "Fado ao Centro",
+    "cidade": "Coimbra",
+    "categoria": "atividade",
+    "morada": "Rua do Quebra Costas 7, 3000-340 Coimbra",
+    "latitude": 40.20895,
+    "longitude": -8.42885,
+    "preco_medio": 12,
+    "descricao": "O Fado ao Centro é um projeto cultural dedicado à preservação e divulgação do Fado de Coimbra, interpretado exclusivamente por músicos e estudantes locais. O ambiente é intimista, emotivo e culturalmente enriquecedor, permitindo uma proximidade única com os artistas. É altamente recomendado para turistas nacionais e estrangeiros, casais e amantes de música tradicional. A experiência inclui um espetáculo diário ao vivo seguido de um copo de vinho do Porto e conversa com os músicos."
+  },
+  {
+    "nome": "Passeio de Barco no Rio Mondego - O Basófias",
+    "cidade": "Coimbra",
+    "categoria": "atividade",
+    "morada": "Cais das Ameias, Parque Verde do Mondego, 3000-150 Coimbra",
+    "latitude": 40.20545,
+    "longitude": -8.42865,
+    "preco_medio": 10,
+    "descricao": "A bordo da embarcação turística O Basófias, este passeio fluvial oferece uma perspetiva relaxante e cénica de Coimbra a partir das águas calmas do Mondego. O ambiente é tranquilo, agradável e contemplativo, ideal para desfrutar da brisa do rio em dias de sol. É uma excelente atividade para famílias com crianças, casais e grupos de visitantes de todas as idades. Durante o percurso de cerca de uma hora é possível observar as pontes da cidade, a Universidade no topo da colina e as margens verdejantes."
+  },
+  {
+    "nome": "Descida do Rio Mondego em Kayak",
+    "cidade": "Coimbra",
+    "categoria": "atividade",
+    "morada": "Parque Verde do Mondego, Margem Direita, 3030-193 Coimbra",
+    "latitude": 40.20155,
+    "longitude": -8.42412,
+    "preco_medio": 25,
+    "descricao": "Esta atividade náutica combina aventura moderada e contacto direto com a natureza ao longo do curso do rio Mondego até à chegada a Coimbra. O ambiente é energético, divertido e refrescante, rodeado por vegetação ribeirinha e pequenas praias fluviais. É indicada para grupos de amigos, famílias com jovens, casais ativos e amantes de desportos ao ar livre. Os participantes remam em águas maioritariamente calmas, contornando pequenos rápidos suaves e fazendo paragens para banhos."
+  },
+  {
+    "nome": "Teatro Académico de Gil Vicente",
+    "cidade": "Coimbra",
+    "categoria": "atividade",
+    "morada": "Praça da República, 3000-343 Coimbra",
+    "latitude": 40.20988,
+    "longitude": -8.42095,
+    "preco_medio": 10,
+    "descricao": "O Teatro Académico de Gil Vicente é o principal palco das artes performativas e do cinema independente da Universidade de Coimbra. O ambiente é culturalmente vibrante, moderno e acolhedor, apresentando uma programação regular de grande qualidade artística. É ideal para amantes de teatro, dança, música contemporânea, cinema e público universitário. Os visitantes podem assistir a peças de teatro, concertos sinfónicos ou de música alternativa e ciclos de cinema de autor."
+  },
+  {
+    "nome": "Rota das Repúblicas de Coimbra",
+    "cidade": "Coimbra",
+    "categoria": "atividade",
+    "morada": "Rua São João de Deus 1, 3000-370 Coimbra",
+    "latitude": 40.20815,
+    "longitude": -8.42525,
+    "preco_medio": 0,
+    "descricao": "Percorrer as ruas da Alta à descoberta das históricas Repúblicas estudantis permite conhecer um património imaterial único de autogestão e tradição académica. O ambiente é pitoresco, irreverente e surpreendente, marcado pelas fachadas decoradas com murais, objetos insólitos e bandeiras. É uma experiência fascinante para viajantes curiosos, estudantes, grupos de amigos e fotógrafos urbanos. Pode caminhar pelas ruelas da Alta, admirar a criatividade exterior das casas comunitárias e sentir a história viva da academia."
+  },
+  {
+    "nome": "Praia Fluvial do Rebolim",
+    "cidade": "Coimbra",
+    "categoria": "praia",
+    "morada": "Estrada do Rebolim, Portela do Mondego, 3030-215 Coimbra",
+    "latitude": 40.18845,
+    "longitude": -8.40412,
+    "preco_medio": 0,
+    "descricao": "Situada nas portas da cidade, a Praia Fluvial do Rebolim é um refúgio natural junto ao rio Mondego que oferece banhos refrescantes em pleno verão. O ambiente é descontraído, familiar e rodeado de vegetação ribeirinha que proporciona agradáveis zonas de sombra. É ideal para famílias com crianças, grupos de amigos e habitantes locais que procuram fugir ao calor urbano. Aqui pode nadar nas águas tranquilas do rio, estender a toalha no areal e usufruir das infraestruturas de apoio."
+  },
+  {
+    "nome": "Praia Fluvial de Palheiros e Zorro",
+    "cidade": "Coimbra",
+    "categoria": "praia",
+    "morada": "Rua da Praia Fluvial, Torres do Mondego, 3030-230 Coimbra",
+    "latitude": 40.19485,
+    "longitude": -8.37425,
+    "preco_medio": 0,
+    "descricao": "Localizada em Torres do Mondego, a poucos quilómetros do centro de Coimbra, esta praia fluvial galardoada com Bandeira Azul destaca-se pela qualidade das suas águas e envolvente verdejante. O ambiente é calmo, seguro e acolhedor, enquadrado pelas encostas arborizadas do vale do Mondego. É perfeita para famílias, crianças, casais e praticantes de atividades aquáticas ligeiras. Os visitantes podem tomar banho em zonas vigiadas, relaxar no areal extenso e utilizar o parque de merendas."
+  },
+  {
+    "nome": "Ruínas Romanas de Conímbriga",
+    "cidade": "Coimbra",
+    "categoria": "monumento",
+    "morada": "Condeixa-a-Velha, 3150-220 Condeixa-a-Nova",
+    "latitude": 40.09912,
+    "longitude": -8.49145,
+    "preco_medio": 4.5,
+    "descricao": "Embora situadas nos arredores imediatos de Coimbra, as Ruínas de Conímbriga constituem a maior e mais bem preservada estação arqueológica romana de Portugal. O ambiente é grandioso, educativo e fascinante, transportando os visitantes para o quotidiano do Império Romano. É altamente indicada para famílias, estudantes, amantes de história e arqueologia. Pode caminhar sobre passadiços para admirar mosaicos geométricos e figurativos intactos, termas, fórum e a impressionante Casa dos Repuxos."
+  },
+  {
+    "nome": "Jardim da Manga",
+    "cidade": "Coimbra",
+    "categoria": "monumento",
+    "morada": "Rua Olímpio Nicolau Rui Fernandes, 3000-303 Coimbra",
+    "latitude": 40.21132,
+    "longitude": -8.42785,
+    "preco_medio": 0,
+    "descricao": "O Jardim da Manga é uma joia única da arquitetura renascentista em Portugal, constituído por um templete central amarelo rodeado de espelhos de água e pequenas capelas. O ambiente é sereno, fotogénico e surpreendente, escondido entre edifícios modernos junto ao Mosteiro de Santa Cruz. É indicado para apreciadores de arquitetura, fotógrafos e viajantes curiosos por detalhes históricos singulares. Aqui pode contemplar a simetria da estrutura e descansar nos bancos envolventes."
+  }
+]

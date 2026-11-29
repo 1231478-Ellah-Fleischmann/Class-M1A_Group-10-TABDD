@@ -1,0 +1,502 @@
+[
+{
+"nome": "Sé Catedral de Évora",
+"cidade": "Évora",
+"categoria": "igreja",
+"morada": "Largo do Marquês de Marialva, 7000-809 Évora",
+"latitude": 38.57189,
+"longitude": -7.90694,
+"preco_medio": 5,
+"descricao": "A imponente catedral medieval oferece uma visita solene e contemplativa num ambiente grandioso e silencioso. É indicada para casais, famílias e viajantes interessados em arte sacra e arquitetura gótica e românica. Os visitantes podem explorar o claustro, o museu de arte sacra e subir aos telhados para vistas panorâmicas sobre o centro histórico."
+},
+{
+"nome": "Aqueduto da Água de Prata",
+"cidade": "Évora",
+"categoria": "monumento",
+"morada": "Rua do Cano, 7000-852 Évora",
+"latitude": 38.57342,
+"longitude": -7.90125,
+"preco_medio": 0,
+"descricao": "Esta longa estrutura quinhentista proporciona um percurso ao ar livre com atmosfera histórica e tranquila ao longo das ruas da cidade. Adapta-se muito bem a famílias, casais e caminhantes que apreciam património urbano integrado no quotidiano. É possível caminhar junto às arcadas, observar construções encastradas nos pilares e fotografar o traçado ao longo do dia."
+},
+{
+"nome": "Praça do Giraldo",
+"cidade": "Évora",
+"categoria": "miradouro",
+"morada": "Praça do Giraldo, 7000-508 Évora",
+"latitude": 38.57072,
+"longitude": -7.90941,
+"preco_medio": 0,
+"descricao": "O coração da cidade apresenta um ambiente vibrante, aberto e acolhedor, marcado pelas arcadas caiadas e pela fonte central. É ideal para grupos, famílias e casais que procuram sentir o ritmo local e observar o movimento urbano. Pode passear sob as arcadas, descansar junto ao chafariz e usar a praça como ponto de partida para explorar as ruelas vizinhas."
+},
+{
+"nome": "Palácio dos Duques de Cadaval",
+"cidade": "Évora",
+"categoria": "monumento",
+"morada": "Rua das Covas, 7000-523 Évora",
+"latitude": 38.57245,
+"longitude": -7.90812,
+"preco_medio": 8,
+"descricao": "Este conjunto palaciano reúne história nobre e arte num ambiente elegante e sereno junto ao centro histórico. Recomenda-se a casais, famílias e entusiastas de história aristocrática portuguesa. Os visitantes percorrem salas decoradas, coleções artísticas e espaços ligados à memória da família ducal."
+},
+{
+"nome": "Igreja de São Francisco",
+"cidade": "Évora",
+"categoria": "igreja",
+"morada": "Praça 1.º de Maio, 7000-650 Évora",
+"latitude": 38.56781,
+"longitude": -7.91128,
+"preco_medio": 0,
+"descricao": "O templo manuelino combina portal vistoso e nave ampla num ambiente recolhido e de forte carga simbólica. É indicado para casais, famílias e visitantes curiosos com estilos artísticos da transição do gótico para o renascimento. Pode admirar os detalhes arquitetónicos do exterior e do interior e percorrer o espaço envolvente."
+},
+{
+"nome": "Universidade de Évora - Colégio do Espírito Santo",
+"cidade": "Évora",
+"categoria": "monumento",
+"morada": "Largo dos Colegiais 2, 7000-803 Évora",
+"latitude": 38.57315,
+"longitude": -7.90468,
+"preco_medio": 4,
+"descricao": "O pátio renascentista e os painéis de azulejos criam um ambiente académico, luminoso e inspirador no alto da cidade. Serve bem a casais, famílias e viajantes interessados em história do ensino e arte azulejar. Os visitantes podem passear pelos claustros, apreciar os azulejos narrativos e conhecer salas históricas."
+},
+{
+"nome": "Cromeleque dos Almendres",
+"cidade": "Évora",
+"categoria": "monumento",
+"morada": "Nossa Senhora de Guadalupe, 7000-093 Évora",
+"latitude": 38.55794,
+"longitude": -8.06123,
+"preco_medio": 3,
+"descricao": "Este recinto megalítico ergue-se em plena paisagem rural alentejana num ambiente aberto, silencioso e de forte ligação à natureza. É excelente para casais, famílias e caminhantes que gostam de pré-história e espaços amplos. Pode circular entre os menires, observar o alinhamento das pedras e desfrutar da tranquilidade do campo."
+},
+{
+"nome": "Anta Grande do Zambujeiro",
+"cidade": "Évora",
+"categoria": "monumento",
+"morada": "Vale de Valverde, 7000-314 Évora",
+"latitude": 38.53267,
+"longitude": -8.02784,
+"preco_medio": 0,
+"descricao": "Um dos maiores dólmenes da Península Ibérica oferece uma experiência imersiva num ambiente campestre calmo e pouco massificado. É adequado para casais, famílias com crianças maiores e apreciadores de arqueologia ao ar livre. Os visitantes podem observar a câmara megalítica, explorar os caminhos rurais próximos e contemplar a paisagem alentejana."
+},
+{
+"nome": "Convento dos Lóios",
+"cidade": "Évora",
+"categoria": "monumento",
+"morada": "Largo Conde de Vila Flor, 7000-519 Évora",
+"latitude": 38.57291,
+"longitude": -7.90755,
+"preco_medio": 5,
+"descricao": "O antigo mosteiro combina claustro harmonioso e espaços históricos num ambiente sereno e elegante junto ao centro. É indicado para casais e viajantes que valorizam património monástico e ambientes tranquilos. Pode percorrer as galerias do claustro, apreciar a arquitetura e desfrutar da atmosfera reservada do conjunto."
+},
+{
+"nome": "Igreja de Santo Antão",
+"cidade": "Évora",
+"categoria": "igreja",
+"morada": "Praça do Giraldo, 7000-508 Évora",
+"latitude": 38.57095,
+"longitude": -7.90898,
+"preco_medio": 0,
+"descricao": "Situada numa das extremidades da praça principal, apresenta um interior luminoso e acolhedor num ambiente de proximidade com o dia a dia local. É boa opção para famílias, casais e visitantes que fazem uma pausa durante o passeio a pé. Os visitantes podem entrar para observar os altares, a talha e o ambiente recolhido."
+},
+{
+"nome": "Igreja de São João Evangelista",
+"cidade": "Évora",
+"categoria": "igreja",
+"morada": "Largo Conde de Vila Flor, 7000-519 Évora",
+"latitude": 38.57278,
+"longitude": -7.90779,
+"preco_medio": 0,
+"descricao": "A igreja conventual destaca-se pela riqueza decorativa dos azulejos e pela atmosfera recolhida e contemplativa. Adapta-se a casais e amantes de arte barroca e azulejaria tradicional portuguesa. É possível observar os painéis azulejares, a arquitetura interior e a ligação histórica ao complexo vizinho."
+},
+{
+"nome": "Igreja de Nossa Senhora da Graça",
+"cidade": "Évora",
+"categoria": "igreja",
+"morada": "Largo da Graça, 7000-150 Évora",
+"latitude": 38.57412,
+"longitude": -7.90836,
+"preco_medio": 0,
+"descricao": "A fachada renascentista com esferas armilares confere a este templo um carácter marcante num largo calmo e tradicional. É indicada para casais, famílias e interessados em arquitetura clássica portuguesa. Pode apreciar a fachada escultórica, visitar o interior e relaxar no largo em redor."
+},
+{
+"nome": "Igreja de São Tiago",
+"cidade": "Évora",
+"categoria": "igreja",
+"morada": "Largo de São Tiago, 7000-206 Évora",
+"latitude": 38.56984,
+"longitude": -7.90865,
+"preco_medio": 0,
+"descricao": "Este templo paroquial oferece um ambiente simples, sereno e autêntico numa zona histórica de ruas estreitas. É adequado para famílias e viajantes que procuram igrejas tradicionais fora dos circuitos mais movimentados. Os visitantes podem conhecer o interior e passear pelas imediações históricas."
+},
+{
+"nome": "Ermida de São Brás",
+"cidade": "Évora",
+"categoria": "igreja",
+"morada": "Largo de São Brás, 7000-198 Évora",
+"latitude": 38.56642,
+"longitude": -7.91287,
+"preco_medio": 0,
+"descricao": "A ermida fortificada apresenta traços góticos e mudéjares num ambiente sossegado junto à malha urbana exterior. É indicada para casais e exploradores de arquitetura histórica com interesse em detalhes construtivos peculiares. Pode observar as ameias e contrafortes exteriores e conhecer o espaço envolvente."
+},
+{
+"nome": "Museu de Évora - Núcleo Museológico de Arte Sacra",
+"cidade": "Évora",
+"categoria": "museu",
+"morada": "Largo do Marquês de Marialva, 7000-809 Évora",
+"latitude": 38.57198,
+"longitude": -7.90665,
+"preco_medio": 4,
+"descricao": "O espaço expositivo proporciona uma visita pausada e educativa num ambiente silencioso e bem conservado. É ideal para casais, famílias e visitantes curiosos com ourivesaria, paramentos e história religiosa. Pode observar peças litúrgicas antigas, esculturas e objetos que ilustram séculos de tradição local."
+},
+{
+"nome": "Museu Berardo Estremoz - Núcleo de Évora",
+"cidade": "Évora",
+"categoria": "museu",
+"morada": "Rua de Burgos 17, 7000-845 Évora",
+"latitude": 38.57214,
+"longitude": -7.90592,
+"preco_medio": 5,
+"descricao": "A exposição propõe um contacto direto com artes decorativas e peças de coleção num ambiente calmo e intimista. Adapta-se a casais, grupos pequenos e amantes de arte que procuram uma visita cultural mais reservada. É possível explorar as salas temáticas e apreciar o contraste entre o património e as peças expostas."
+},
+{
+"nome": "Centro de Arte e Cultura da Fundação Eugénio de Almeida",
+"cidade": "Évora",
+"categoria": "museu",
+"morada": "Páteo de São Miguel 12, 7000-514 Évora",
+"latitude": 38.57018,
+"longitude": -7.90523,
+"preco_medio": 4,
+"descricao": "Instalado num edifício histórico, oferece exposições temporárias num ambiente contemporâneo, calmo e culturalmente ativo. É indicado para casais, jovens e famílias que apreciam arte moderna, fotografia e design. Pode percorrer as galerias, participar em iniciativas culturais e desfrutar do pátio."
+},
+{
+"nome": "Museu do Relógio - Polo de Évora",
+"cidade": "Évora",
+"categoria": "museu",
+"morada": "Rua da República 63, 7000-656 Évora",
+"latitude": 38.56912,
+"longitude": -7.90987,
+"preco_medio": 3,
+"descricao": "Este espaço dedicado à cronometria cria um ambiente curioso, detalhado e tranquilo no centro histórico. Funciona bem para famílias com crianças curiosas, casais e entusiastas de mecânica e história. Os visitantes podem observar mecanismos antigos, relógios variados e explicações sobre a medição do tempo."
+},
+{
+"nome": "Taberna Típica Quarta-Feira",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Rua do Cano 26, 7000-852 Évora",
+"latitude": 38.57305,
+"longitude": -7.90291,
+"preco_medio": 22,
+"descricao": "O ambiente é acolhedor, tradicional e descontraído, com espírito de taberna alentejana autêntica. É muito indicado para casais, grupos de amigos e famílias que procuram cozinha regional farta. Pode saborear petiscos, pratos de carne e receitas tradicionais num clima hospitaleiro."
+},
+{
+"nome": "Restaurante Dom Joaquim",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Rua dos Penedos 18, 7000-559 Évora",
+"latitude": 38.56895,
+"longitude": -7.90742,
+"preco_medio": 28,
+"descricao": "Oferece uma experiência gastronómica cuidada num ambiente intimista e convidativo, ideal para refeições calmas. Adapta-se especialmente a casais e pequenos grupos que valorizam cozinha de autor com base regional. Os clientes podem desfrutar de pratos elaborados com ingredientes locais e acompanhar com vinhos do Alentejo."
+},
+{
+"nome": "Botequim da Mouraria",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Rua da Mouraria 16, 7000-544 Évora",
+"latitude": 38.56842,
+"longitude": -7.90891,
+"preco_medio": 18,
+"descricao": "Com espaço reduzido e ambiente informal e animado, proporciona uma experiência próxima e genuína. É ideal para casais e amigos abertos a uma cozinha criativa e sem formalidades excessivas. Pode provar petiscos inspirados na gastronomia alentejana e partilhar pratos ao centro da mesa."
+},
+{
+"nome": "Restaurante Fialho",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Travessa das Mascarenhas 14, 7000-541 Évora",
+"latitude": 38.57128,
+"longitude": -7.90568,
+"preco_medio": 35,
+"descricao": "Esta casa clássica proporciona um ambiente elegante, tradicional e acolhedor, com forte identidade gastronómica. É adequada para casais, famílias e grupos que celebram ocasiões ou procuram cozinha regional emblemática. Os visitantes podem saborear pratos tradicionais alentejanos e escolher entre uma ampla carta de vinhos."
+},
+{
+"nome": "Restaurante Origens",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Rua do Raimundo 14, 7000-564 Évora",
+"latitude": 38.56975,
+"longitude": -7.90612,
+"preco_medio": 26,
+"descricao": "Apresenta um ambiente moderno e tranquilo que reinterpreta sabores locais com atenção ao detalhe. É indicado para casais e viajantes que gostam de gastronomia contemporânea baseada em produtos sazonais. Pode desfrutar de menus e pratos que cruzam tradição alentejana e técnicas atuais."
+},
+{
+"nome": "Restaurante Tasquinha do Oliveira",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Rua dos Mercadores 15, 7000-543 Évora",
+"latitude": 38.57042,
+"longitude": -7.90823,
+"preco_medio": 20,
+"descricao": "O espaço oferece um ambiente simples, vivo e acolhedor no centro histórico da cidade. Serve bem a famílias, grupos e casais que pretendem comer bem num registo caseiro. Os clientes podem provar especialidades regionais e pratos reconfortantes num ambiente descontraído."
+},
+{
+"nome": "Restaurante Salsa & Coentros",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Rua dos Mercadores 28, 7000-543 Évora",
+"latitude": 38.57058,
+"longitude": -7.90805,
+"preco_medio": 24,
+"descricao": "Reúne um ambiente familiar e agradável com foco em ervas aromáticas e receitas alentejanas saborosas. É recomendado para famílias, casais e grupos que procuram uma refeição completa e sem pressas. Pode degustar pratos tradicionais de carne ou peixe e sobremesas conventuais."
+},
+{
+"nome": "Restaurante Tia Amância",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Rua da Moeda 23, 7000-542 Évora",
+"latitude": 38.57089,
+"longitude": -7.90762,
+"preco_medio": 19,
+"descricao": "A atmosfera é caseira, calorosa e típica, refletindo a hospitalidade tradicional da região. É uma boa escolha para famílias e viajantes que desejam comida regional autêntica num espaço acolhedor. Os visitantes podem saborear pratos típicos da casa e conversar num ambiente tranquilo."
+},
+{
+"nome": "Restaurante O Combinado",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Rua do Cano 48, 7000-852 Évora",
+"latitude": 38.57328,
+"longitude": -7.90245,
+"preco_medio": 17,
+"descricao": "Com ambiente descontraído e prático, proporciona refeições saborosas num clima acessível e amigável. É indicado para grupos de amigos, famílias e visitantes que procuram comida local sem complicações. Pode pedir pratos do dia, petiscos variados e bebidas frescas."
+},
+{
+"nome": "Restaurante Solar dos Lobos",
+"cidade": "Évora",
+"categoria": "restaurante",
+"morada": "Rua da Mouraria 42, 7000-544 Évora",
+"latitude": 38.56815,
+"longitude": -7.90925,
+"preco_medio": 23,
+"descricao": "O espaço combina acolhimento tradicional e pratos regionais num ambiente calmo e convidativo. Adapta-se bem a casais e famílias que apreciam uma refeição pausada após visitar o centro. Os clientes podem experimentar receitas alentejanas clássicas e vinhos da região."
+},
+{
+"nome": "Jardim da Praça do Giraldo / Jardim Diana",
+"cidade": "Évora",
+"categoria": "parque",
+"morada": "Largo Conde de Vila Flor, 7000-519 Évora",
+"latitude": 38.57262,
+"longitude": -7.90718,
+"preco_medio": 0,
+"descricao": "Este miradouro ajardinado junto ao templo romano oferece um ambiente sereno, arejado e romântico sobre a planície. É ideal para casais, famílias e passeios a pé ao fim da tarde. Pode contemplar a paisagem alentejana, sentar-se à sombra das árvores e aproveitar a brisa."
+},
+{
+"nome": "Parque Verde de Évora",
+"cidade": "Évora",
+"categoria": "parque",
+"morada": "Avenida dos Combatentes da Grande Guerra, 7000-802 Évora",
+"latitude": 38.56542,
+"longitude": -7.90589,
+"preco_medio": 0,
+"descricao": "O amplo espaço verde proporciona um ambiente relaxante, familiar e ativo ao ar livre. É perfeito para famílias com crianças, desportistas e grupos que procuram zonas verdes espaçosas. Os visitantes podem caminhar, correr, fazer piqueniques ou relaxar nos relvados."
+},
+{
+"nome": "Jardim das Portas da Lagoa",
+"cidade": "Évora",
+"categoria": "parque",
+"morada": "Largo das Portas da Lagoa, 7000-546 Évora",
+"latitude": 38.56945,
+"longitude": -7.91215,
+"preco_medio": 0,
+"descricao": "Este pequeno jardim urbano oferece um ambiente calmo e convidativo junto às muralhas e às ruas históricas. É adequado para casais, leitores e famílias que pretendem um descanso breve durante o roteiro. Pode sentar-se nos bancos sombreados, observar o entorno e respirar ar puro."
+},
+{
+"nome": "Parque do Vale do Paraíso",
+"cidade": "Évora",
+"categoria": "parque",
+"morada": "Rua do Vale do Paraíso, 7000-776 Évora",
+"latitude": 38.56318,
+"longitude": -7.91642,
+"preco_medio": 0,
+"descricao": "A área verde periférica oferece um ambiente natural, calmo e espaçoso, ideal para escapar ao movimento urbano. Recomenda-se a famílias, casais e caminhantes que gostam de trilhos suaves e natureza. Os visitantes podem fazer caminhadas, andar de bicicleta leve e desfrutar do contacto com a vegetação."
+},
+{
+"nome": "Café Alentejo",
+"cidade": "Évora",
+"categoria": "café",
+"morada": "Praça do Giraldo 74, 7000-508 Évora",
+"latitude": 38.57061,
+"longitude": -7.90965,
+"preco_medio": 5,
+"descricao": "Com ambiente tradicional e animado junto à praça central, convida a pausas clássicas no quotidiano da cidade. É indicado para casais, famílias e viajantes que gostam de observar o movimento urbano com um café. Pode tomar café, provar doces regionais e descansar após caminhar pelo centro."
+},
+{
+"nome": "Pastelaria Conventual Pão de Rala",
+"cidade": "Évora",
+"categoria": "café",
+"morada": "Rua da República 42, 7000-656 Évora",
+"latitude": 38.56938,
+"longitude": -7.90962,
+"preco_medio": 6,
+"descricao": "Este espaço doce e acolhedor oferece um ambiente tradicional e convidativo centrado na doçaria conventual. É ótimo para famílias, casais e gulosos que querem conhecer os sabores doces da região. Pode degustar pão de rala, queijadas e outras especialidades acompanhadas de café ou chá."
+},
+{
+"nome": "Café Arcada",
+"cidade": "Évora",
+"categoria": "café",
+"morada": "Praça do Giraldo 11, 7000-508 Évora",
+"latitude": 38.57082,
+"longitude": -7.90912,
+"preco_medio": 5,
+"descricao": "Sob as arcadas históricas, apresenta um ambiente descontraído e sociável com vista para a praça. Adapta-se a grupos, casais e viajantes que procuram uma pausa informal a qualquer hora do dia. Os visitantes podem beber um café, partilhar um lanche e conviver ao ar livre ou no interior."
+},
+{
+"nome": "Confeitaria Violeta",
+"cidade": "Évora",
+"categoria": "café",
+"morada": "Rua de Olivença 28, 7000-554 Évora",
+"latitude": 38.56994,
+"longitude": -7.90789,
+"preco_medio": 5,
+"descricao": "O ambiente é tranquilo, clássico e acolhedor, ideal para uma paragem doce longe das ruas mais agitadas. É indicado para famílias com crianças, casais e apreciadores de pastelaria tradicional. Pode provar bolos regionais, pastelaria variada e bebidas quentes num ritmo calmo."
+},
+{
+"nome": "Mercado Municipal de Évora",
+"cidade": "Évora",
+"categoria": "mercado",
+"morada": "Praça 1.º de Maio, 7000-650 Évora",
+"latitude": 38.56812,
+"longitude": -7.91085,
+"preco_medio": 8,
+"descricao": "O espaço apresenta um ambiente animado, colorido e autêntico, repleto de aromas e produtos frescos da região. É excelente para famílias, casais e curiosos pela gastronomia local que querem ver o comércio diário. Pode percorrer as bancas de frutas, legumes, queijos e enchidos e conversar com os vendedores."
+},
+{
+"nome": "Mercado de Produtos Regionais e Artesanato",
+"cidade": "Évora",
+"categoria": "mercado",
+"morada": "Largo Luís de Camões, 7000-532 Évora",
+"latitude": 38.57152,
+"longitude": -7.90918,
+"preco_medio": 10,
+"descricao": "Este ponto de encontro oferece um ambiente descontraído e cultural com foco em saberes tradicionais alentejanos. Adapta-se a casais, famílias e viajantes à procura de lembranças genuínas e produtos da terra. Os visitantes podem explorar peças de artesanato, cerâmica, cortiça e iguarias locais."
+},
+{
+"nome": "Miradouro da muralha - Porta de Alconchel",
+"cidade": "Évora",
+"categoria": "miradouro",
+"morada": "Largo de Alconchel, 7000-502 Évora",
+"latitude": 38.56715,
+"longitude": -7.90794,
+"preco_medio": 0,
+"descricao": "O miradouro junto à muralha proporciona um ambiente calmo e panorâmico com vista aberta sobre os campos envolventes. É ideal para casais e caminhantes que apreciam paisagens amplas e momentos de tranquilidade. Pode observar o horizonte alentejano, tirar fotografias e acompanhar a mudança da luz."
+},
+{
+"nome": "Miradouro do Alto de São Bento",
+"cidade": "Évora",
+"categoria": "miradouro",
+"morada": "Estrada de São Bento, 7000-884 Évora",
+"latitude": 38.55482,
+"longitude": -7.90418,
+"preco_medio": 0,
+"descricao": "Situado numa elevação próxima da cidade, oferece uma vista ampla e serena sobre o perfil urbano de Évora e a planície. É recomendado para casais, fotógrafos e visitantes que procuram um cenário panorâmico especialmente ao pôr do sol. Pode contemplar a silhueta dos monumentos ao longe e desfrutar do sossego do local."
+},
+{
+"nome": "Miradouro das Portas de Avis",
+"cidade": "Évora",
+"categoria": "miradouro",
+"morada": "Largo das Portas de Avis, 7000-545 Évora",
+"latitude": 38.57485,
+"longitude": -7.90612,
+"preco_medio": 0,
+"descricao": "Este ponto junto à antiga entrada da muralha oferece um ambiente simples e tranquilo com perspetivas sobre a zona norte e arredores. Serve bem a casais e viajantes que exploram o perímetro amuralhado a pé. Os visitantes podem observar a estrutura da muralha e aproveitar a calma do largo."
+},
+{
+"nome": "Bar do Museu / Wine Bar Eborense",
+"cidade": "Évora",
+"categoria": "bar",
+"morada": "Rua de Burgos 25, 7000-845 Évora",
+"latitude": 38.57205,
+"longitude": -7.90575,
+"preco_medio": 12,
+"descricao": "O espaço combina ambiente acolhedor e descontraído com foco na cultura vínica e em conversas tranquilas. É indicado para casais e pequenos grupos que apreciam vinho e momentos de convívio ao fim do dia. Pode provar vinhos regionais a copo, acompanhar com petiscos leves e relaxar após os passeios."
+},
+{
+"nome": "Soirée Bar",
+"cidade": "Évora",
+"categoria": "bar",
+"morada": "Rua da República 88, 7000-656 Évora",
+"latitude": 38.56884,
+"longitude": -7.91015,
+"preco_medio": 10,
+"descricao": "Este bar apresenta um ambiente noturno animado e acolhedor no centro da cidade, ideal para descontrair. É boa opção para grupos de amigos e casais que procuram vida noturna leve e convívio. Os clientes podem pedir cocktails, cervejas ou bebidas locais e aproveitar a música ambiente."
+},
+{
+"nome": "Páteo Bar & Lounge",
+"cidade": "Évora",
+"categoria": "bar",
+"morada": "Travessa do Cano 12, 7000-852 Évora",
+"latitude": 38.57312,
+"longitude": -7.90278,
+"preco_medio": 11,
+"descricao": "O espaço oferece um ambiente descontraído e convidativo com pátio agradável para noites amenas. Adapta-se a casais e amigos que preferem um convívio mais recolhido e charmoso. Pode desfrutar de bebidas variadas, petiscos simples e uma atmosfera amigável."
+},
+{
+"nome": "Passeio de Balão de Ar Quente em Évora",
+"cidade": "Évora",
+"categoria": "atividade",
+"morada": "Aeródromo de Évora, 7000-024 Évora",
+"latitude": 38.53412,
+"longitude": -7.89145,
+"preco_medio": 165,
+"descricao": "A experiência proporciona uma perspetiva aérea memorável sobre os campos, montados e património de Évora num ambiente calmo e emocionante. É ideal para casais em ocasião especial, famílias com crianças maiores e aventureiros. Os participantes acompanham a preparação do balão, sobrevoam a paisagem alentejana e celebram no final do voo."
+},
+{
+"nome": "Prova de Vinhos e Passeio em Adega Alentejana",
+"cidade": "Évora",
+"categoria": "atividade",
+"morada": "Estrada de Arraiolos Km 5, 7000-310 Évora",
+"latitude": 38.59124,
+"longitude": -7.95418,
+"preco_medio": 30,
+"descricao": "Esta atividade oferece um ambiente educativo, acolhedor e sensorial ligado à produção vitivinícola da região. É indicada para casais, grupos de amigos e apreciadores de gastronomia e vinhos. Pode conhecer o processo de vinificação, percorrer vinhas ou caves e degustar diferentes referências locais."
+},
+{
+"nome": "Workshop de Culinária Alentejana",
+"cidade": "Évora",
+"categoria": "atividade",
+"morada": "Rua dos Mercadores 44, 7000-543 Évora",
+"latitude": 38.57074,
+"longitude": -7.90788,
+"preco_medio": 45,
+"descricao": "A oficina prática cria um ambiente animado, participativo e descontraído em torno das receitas tradicionais do Alentejo. Adapta-se bem a grupos, casais e famílias que gostam de cozinhar e descobrir ingredientes locais. Os participantes aprendem técnicas regionais, preparam pratos típicos e saboreiam o resultado em conjunto."
+},
+{
+"nome": "Passeio Pedestre Histórico Guiado por Évora",
+"cidade": "Évora",
+"categoria": "atividade",
+"morada": "Praça do Giraldo, 7000-508 Évora",
+"latitude": 38.57068,
+"longitude": -7.90935,
+"preco_medio": 15,
+"descricao": "O percurso a pé oferece um ambiente cultural, dinâmico e acessível pelas ruas e monumentos do centro histórico. É adequado para famílias, casais e viajantes que querem contextualizar a história local com explicações. Pode percorrer praças, becos e miradouros enquanto ouve histórias e curiosidades da cidade."
+},
+{
+"nome": "Passeio de Bicicleta pela Ecopista do Ramal de Mora",
+"cidade": "Évora",
+"categoria": "atividade",
+"morada": "Rua da Ecopista, 7000-740 Évora",
+"latitude": 38.57684,
+"longitude": -7.91542,
+"preco_medio": 12,
+"descricao": "O trajeto em antiga linha ferroviária proporciona uma atividade ao ar livre num ambiente tranquilo, seguro e rodeado de natureza. É ótimo para famílias com crianças, casais e ciclistas recreativos que buscam um percurso suave. Pode pedalar sem trânsito automóvel, observar a fauna e flora locais e fazer pausas ao longo do caminho."
+},
+{
+"nome": "Atelier de Cerâmica Tradicional Alentejana",
+"cidade": "Évora",
+"categoria": "atividade",
+"morada": "Rua de Alconchel 19, 7000-503 Évora",
+"latitude": 38.56758,
+"longitude": -7.90832,
+"preco_medio": 35,
+"descricao": "A experiência manual desenvolve-se num ambiente criativo, calmo e acolhedor dedicado ao trabalho em barro e pintura. É recomendada para casais, famílias e visitantes interessados em artesanato e expressão artística. Pode moldar ou pintar peças tradicionais e levar uma criação própria como recordação."
+}
+]

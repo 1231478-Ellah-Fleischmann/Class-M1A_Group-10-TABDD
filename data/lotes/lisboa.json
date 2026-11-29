@@ -1,0 +1,422 @@
+[
+{
+"nome": "Padrão dos Descobrimentos",
+"cidade": "Lisboa",
+"categoria": "monumento",
+"morada": "Avenida de Brasília, 1400-038 Lisboa",
+"latitude": 38.69362,
+"longitude": -9.20575,
+"preco_medio": 10,
+"descricao": "Este monumento junto ao rio Tejo evoca a expansão marítima portuguesa com esculturas em calcário e uma rosa-dos-ventos no pavimento. O ambiente é amplo, marítimo e movimentado, com brisa constante junto à margem. É indicado para famílias, casais e grupos interessados em história e fotografia. Os visitantes podem subir ao miradouro no topo, ver a exposição interior e caminhar pela frente ribeirinha."
+},
+{
+"nome": "Arco da Rua Augusta",
+"cidade": "Lisboa",
+"categoria": "monumento",
+"morada": "Rua Augusta, 1100-053 Lisboa",
+"latitude": 38.70848,
+"longitude": -9.13646,
+"preco_medio": 4,
+"descricao": "Erguido sobre a ligação entre a Praça do Comércio e a Rua Augusta, este arco monumental oferece uma vista ampla sobre a Baixa e o Tejo. O ambiente é urbano e dinâmico, com o movimento da praça e da rua pedonal logo abaixo. É indicado para casais, famílias e grupos que exploram o centro histórico. Pode subir-se ao topo panorâmico, observar o relógio e contemplar o traçado pombalino."
+},
+{
+"nome": "Castelo de São Jorge",
+"cidade": "Lisboa",
+"categoria": "monumento",
+"morada": "Rua de Santa Cruz do Castelo, 1100-129 Lisboa",
+"latitude": 38.71393,
+"longitude": -9.13348,
+"preco_medio": 15,
+"descricao": "Situado no ponto mais alto da colina, este recinto fortificado reúne muralhas, torres e ruínas arqueológicas com vista sobre Lisboa. O ambiente é histórico e panorâmico, alternando zonas animadas junto às muralhas com recantos mais tranquilos. É indicado para famílias com crianças, casais e grupos que apreciam história e vistas amplas. Os visitantes podem caminhar pelos adarves, visitar o núcleo museológico e observar a cidade."
+},
+{
+"nome": "Panteão Nacional",
+"cidade": "Lisboa",
+"categoria": "monumento",
+"morada": "Campo de Santa Clara, 1100-471 Lisboa",
+"latitude": 38.71514,
+"longitude": -9.12468,
+"preco_medio": 8,
+"descricao": "Este edifício barroco de cúpula imponente acolhe os túmulos e memoriais de figuras marcantes da cultura e história portuguesas. O ambiente é solene, espaçoso e sereno, convidando a um percurso pausado. É indicado para casais, grupos e famílias com jovens interessados em arquitetura e história. Pode percorrer-se o interior em mármore, subir ao terraço panorâmico e admirar a vista sobre o rio e a feira."
+},
+{
+"nome": "Museu Nacional de Arte Antiga",
+"cidade": "Lisboa",
+"categoria": "museu",
+"morada": "Rua das Janelas Verdes, 1249-017 Lisboa",
+"latitude": 38.70528,
+"longitude": -9.16145,
+"preco_medio": 10,
+"descricao": "Instalado num palácio e antigo convento, este museu reúne pintura, escultura, ourivesaria e artes decorativas dos séculos XII a XIX. O ambiente é calmo, erudito e propício à contemplação demorada das obras. É indicado para casais e visitantes que valorizam arte clássica e história cultural. Os visitantes podem explorar as galerias permanentes, conhecer peças emblemáticas e descansar no jardim com vista para o Tejo."
+},
+{
+"nome": "MAAT - Museu de Arte, Arquitetura e Tecnologia",
+"cidade": "Lisboa",
+"categoria": "museu",
+"morada": "Avenida Brasília, 1300-598 Lisboa",
+"latitude": 38.69764,
+"longitude": -9.19412,
+"preco_medio": 11,
+"descricao": "Este complexo cultural na margem do Tejo junta um edifício contemporâneo de fachada ondulada à antiga Central Tejo. O ambiente é moderno, criativo e aberto à ribeira, com espaços amplos para circular. É indicado para casais, grupos e famílias com crianças ou jovens curiosos sobre ciência e arte. Pode visitar-se as exposições de arte e arquitetura, explorar as caldeiras históricas e caminhar pela cobertura."
+},
+{
+"nome": "Museu Calouste Gulbenkian",
+"cidade": "Lisboa",
+"categoria": "museu",
+"morada": "Avenida de Berna 45A, 1067-001 Lisboa",
+"latitude": 38.73726,
+"longitude": -9.15394,
+"preco_medio": 12,
+"descricao": "Este museu apresenta uma coleção privada de arte oriental, clássica e europeia num espaço elegante inserido num jardim arborizado. O ambiente é sereno, refinado e acolhedor, ideal para uma visita sem pressas. É indicado para casais, famílias e grupos que procuram qualidade artística e zonas verdes. Os visitantes podem percorrer as coleções, assistir a iniciativas culturais e passear pelo jardim envolvente."
+},
+{
+"nome": "Museu Nacional dos Coches",
+"cidade": "Lisboa",
+"categoria": "museu",
+"morada": "Avenida da Índia 136, 1300-300 Lisboa",
+"latitude": 38.69752,
+"longitude": -9.19318,
+"preco_medio": 15,
+"descricao": "Este museu exibe uma das mais notáveis coleções mundiais de viaturas de cerimónia e transporte de tração animal dos séculos XVI a XIX. O ambiente é amplo, didático e visualmente rico, com peças ricamente talhadas e douradas. É indicado para famílias com crianças, casais e grupos interessados em história e artes decorativas. Pode observar-se os coches em detalhe, ler os percursos temáticos e visitar o núcleo histórico."
+},
+{
+"nome": "Museu do Oriente",
+"cidade": "Lisboa",
+"categoria": "museu",
+"morada": "Avenida Brasília, Doca de Alcântara (Norte), 1350-352 Lisboa",
+"latitude": 38.70165,
+"longitude": -9.17538,
+"preco_medio": 10,
+"descricao": "Situado junto à doca de Alcântara, este museu explora os laços históricos e culturais entre Portugal e a Ásia através de coleções variadas. O ambiente é tranquilo, cultural e convidativo, com salas bem organizadas e luz natural. É indicado para casais, grupos e famílias com jovens curiosos sobre outras culturas. Os visitantes podem ver coleções etnográficas e de arte asiática e participar em oficinas ou espetáculos."
+},
+{
+"nome": "Basílica da Estrela",
+"cidade": "Lisboa",
+"categoria": "igreja",
+"morada": "Praça da Estrela, 1200-667 Lisboa",
+"latitude": 38.71334,
+"longitude": -9.16025,
+"preco_medio": 4,
+"descricao": "Esta igreja barroca e neoclássica destaca-se pela cúpula visível de vários pontos da cidade e pelo interior em mármores coloridos. O ambiente é solene, luminoso e sereno, favorecendo um momento de pausa e recolhimento. É indicado para casais, famílias e visitantes que apreciam arquitetura sacra e vistas elevadas. Pode visitar-se a nave, o presépio histórico e subir ao terraço da cúpula."
+},
+{
+"nome": "Igreja de São Domingos",
+"cidade": "Lisboa",
+"categoria": "igreja",
+"morada": "Largo de São Domingos, 1150-320 Lisboa",
+"latitude": 38.71452,
+"longitude": -9.13874,
+"preco_medio": 0,
+"descricao": "Este templo histórico junto ao Rossio apresenta um interior amplo com marcas visíveis de incêndios passados e uma atmosfera singular. O ambiente é recolhido e impressionante, contrastando com a intensidade comercial da praça vizinha. É indicado para casais, grupos e visitantes que procuram espaços com forte carga histórica. Os visitantes podem entrar no templo, observar os altares e assistir a celebrações."
+},
+{
+"nome": "Igreja de Santo António de Lisboa",
+"cidade": "Lisboa",
+"categoria": "igreja",
+"morada": "Largo de Santo António da Sé 22, 1100-534 Lisboa",
+"latitude": 38.71056,
+"longitude": -9.13215,
+"preco_medio": 0,
+"descricao": "Erguida no local tradicionalmente associado ao nascimento de Santo António, esta igreja reúne devoção popular e elementos barrocos e neoclássicos. O ambiente é acolhedor, espiritual e movimentado em datas festivas, mantendo recantos de calma. É indicado para famílias, casais e peregrinos ou curiosos pela história local. Pode visitar-se a igreja, o espaço museológico e conhecer a tradição antonina."
+},
+{
+"nome": "Igreja de Santa Engrácia - Paróquia de São Vicente de Fora",
+"cidade": "Lisboa",
+"categoria": "igreja",
+"morada": "Largo de São Vicente, 1100-572 Lisboa",
+"latitude": 38.71485,
+"longitude": -9.12752,
+"preco_medio": 5,
+"descricao": "Este conjunto maneirista e barroco inclui igreja, claustros revestidos de azulejos e terraços com vista sobre Alfama e o Tejo. O ambiente é calmo, histórico e luminoso, longe da confusão das ruas mais centrais. É indicado para casais, famílias e grupos que gostam de azulejaria e arquitetura. Os visitantes podem percorrer os claustros, ver os painéis de azulejos e subir aos terraços."
+},
+{
+"nome": "Jardim da Estrela",
+"cidade": "Lisboa",
+"categoria": "parque",
+"morada": "Praça da Estrela, 1200-630 Lisboa",
+"latitude": 38.71382,
+"longitude": -9.15912,
+"preco_medio": 0,
+"descricao": "Este jardim romântico do século XIX oferece árvores frondosas, lagos com aves, quiosques e um coreto rodeado de relvados. O ambiente é familiar, descontraído e sombreado, com ritmo tranquilo ao longo do dia. É excelente para famílias com crianças, casais e grupos que procuram lazer ao ar livre. Pode passear-se pelos caminhos, brincar junto aos espaços infantis e tomar uma bebida na esplanada."
+},
+{
+"nome": "Parque Eduardo VII",
+"cidade": "Lisboa",
+"categoria": "parque",
+"morada": "Alameda Cardeal Cerejeira, 1070-051 Lisboa",
+"latitude": 38.72945,
+"longitude": -9.15382,
+"preco_medio": 0,
+"descricao": "Este amplo parque urbano estende-se em declive a norte do Marquês de Pombal, com relvados, caminhos largos e vista sobre a cidade e o rio. O ambiente é aberto, arejado e dinâmico, frequentado por caminhantes, corredores e famílias. É indicado para famílias, casais e grupos que querem caminhar ou relaxar ao ar livre. Os visitantes podem percorrer os percursos ajardinados, tirar fotografias e visitar as estufas próximas."
+},
+{
+"nome": "Jardim Botânico Tropical",
+"cidade": "Lisboa",
+"categoria": "parque",
+"morada": "Calçada do Galvão 140, 1400-168 Lisboa",
+"latitude": 38.69874,
+"longitude": -9.20265,
+"preco_medio": 5,
+"descricao": "Em Belém, este espaço verde reúne espécies botânicas exóticas, estufas, esculturas e recantos sombreados junto a uma antiga quinta. O ambiente é sossegado, exótico e repousante, ideal para desligar do movimento urbano. É indicado para casais, famílias e amantes de botânica e fotografia. Pode caminhar-se entre palmeiras e plantas tropicais, observar aves e descansar nos bancos."
+},
+{
+"nome": "Miradouro de Santa Luzia",
+"cidade": "Lisboa",
+"categoria": "miradouro",
+"morada": "Largo de Santa Luzia, 1100-487 Lisboa",
+"latitude": 38.71176,
+"longitude": -9.13028,
+"preco_medio": 0,
+"descricao": "Este miradouro com pérgula e painéis de azulejos oferece uma vista aberta sobre os telhados de Alfama, as igrejas e o Tejo. O ambiente é romântico, luminoso e convidativo, com bancos voltados para a paisagem. É indicado para casais, famílias e visitantes que exploram Alfama a pé. Os visitantes podem contemplar a vista, admirar os azulejos e relaxar na esplanada."
+},
+{
+"nome": "Miradouro das Portas do Sol",
+"cidade": "Lisboa",
+"categoria": "miradouro",
+"morada": "Largo Portas do Sol, 1100-411 Lisboa",
+"latitude": 38.71215,
+"longitude": -9.12974,
+"preco_medio": 0,
+"descricao": "Situado muito perto de Santa Luzia, este miradouro descortina um panorama amplo sobre o casario escalonado de Alfama e o rio Tejo. O ambiente é animado e ensolarado, com artistas de rua e visitantes em circulação constante. É indicado para casais, grupos e famílias em passeio pelo bairro histórico. Pode observar-se a paisagem urbana, tirar fotografias e tomar um café nas proximidades."
+},
+{
+"nome": "Miradouro de São Pedro de Alcântara",
+"cidade": "Lisboa",
+"categoria": "miradouro",
+"morada": "Rua de São Pedro de Alcântara, 1200-470 Lisboa",
+"latitude": 38.71525,
+"longitude": -9.14418,
+"preco_medio": 0,
+"descricao": "Este jardim-miradouro no Bairro Alto oferece uma vista ampla sobre a Baixa, o Castelo de São Jorge e a colina oriental. O ambiente é arborizado, descontraído e animado, sobretudo ao final da tarde. É indicado para casais, grupos de amigos e famílias que procuram uma pausa panorâmica. Os visitantes podem passear pelos patamares, consultar o mapa de azulejos e desfrutar da esplanada."
+},
+{
+"nome": "Miradouro do Parque Mayer / Miradouro do Torel",
+"cidade": "Lisboa",
+"categoria": "miradouro",
+"morada": "Rua Júlio de Andrade, 1150-196 Lisboa",
+"latitude": 38.71865,
+"longitude": -9.14192,
+"preco_medio": 0,
+"descricao": "Escondido numa colina entre a Avenida da Liberdade e o Martim Moniz, este jardim proporciona uma perspetiva distinta sobre o centro e o Tejo. O ambiente é calmo, discreto e refrescante, com árvores, fonte e zona de lazer de verão. É indicado para casais e visitantes que preferem miradouros menos concorridos. Pode ler-se à sombra, contemplar a cidade e descer pelo elevador do Lavra nas imediações."
+},
+{
+"nome": "Mercado da Ribeira - Time Out Market Lisboa",
+"cidade": "Lisboa",
+"categoria": "mercado",
+"morada": "Avenida 24 de Julho 49, 1200-479 Lisboa",
+"latitude": 38.70692,
+"longitude": -9.14625,
+"preco_medio": 22,
+"descricao": "Este espaço combina bancas tradicionais de mercado com uma grande praça gastronómica onde vários chefes e projetos apresentam especialidades locais. O ambiente é vibrante, animado e movimentado, com mesas partilhadas e muita energia. É indicado para grupos de amigos, famílias e casais com vontade de provar diferentes pratos. Os visitantes podem escolher petiscos e pratos variados, pedir bebidas e conviver."
+},
+{
+"nome": "Mercado de Campo de Ourique",
+"cidade": "Lisboa",
+"categoria": "mercado",
+"morada": "Rua Coelho da Rocha 104, 1350-075 Lisboa",
+"latitude": 38.71685,
+"longitude": -9.16542,
+"preco_medio": 18,
+"descricao": "Este mercado de bairro renovado junta bancas de produtos frescos com espaços de restauração e petiscos num ambiente acolhedor. O ambiente é descontraído, familiar e animado, muito procurado por moradores e visitantes. É indicado para famílias, casais e pequenos grupos que gostam de comida informal de bairro. Pode provar-se pratos tradicionais e internacionais, comprar produtos frescos e relaxar nas mesas."
+},
+{
+"nome": "Feira da Ladra",
+"cidade": "Lisboa",
+"categoria": "mercado",
+"morada": "Campo de Santa Clara, 1100-472 Lisboa",
+"latitude": 38.71568,
+"longitude": -9.12415,
+"preco_medio": 5,
+"descricao": "Esta feira ao ar livre junto ao Panteão Nacional reúne bancas de antiguidades, livros usados, artesanato, roupas e curiosidades variadas. O ambiente é pitoresco, animado e eclético, com regateio informal e muita gente a circular. É indicado para casais, grupos e visitantes que gostam de explorar mercados de rua e achados antigos. Os visitantes podem passear entre as bancas, descobrir objetos únicos e tomar café nas redondezas."
+},
+{
+"nome": "A Brasileira",
+"cidade": "Lisboa",
+"categoria": "café",
+"morada": "Rua Garrett 120-122, 1200-205 Lisboa",
+"latitude": 38.71072,
+"longitude": -9.14156,
+"preco_medio": 10,
+"descricao": "Este café histórico do Chiado destaca-se pela decoração clássica, pela esplanada movimentada e pela ligação à vida literária da cidade. O ambiente é animado, emblemático e urbano, com constante passagem de transeuntes. É indicado para casais, famílias e grupos que querem fazer uma pausa no Chiado. Pode tomar-se um café ou pastel de nata, observar o movimento da rua e tirar fotografias junto à estátua exterior."
+},
+{
+"nome": "Café Nicola",
+"cidade": "Lisboa",
+"categoria": "café",
+"morada": "Praça Dom Pedro IV 24-25, 1100-200 Lisboa",
+"latitude": 38.71388,
+"longitude": -9.13945,
+"preco_medio": 11,
+"descricao": "Situado no Rossio, este café centenário combina tradição lisboeta, fachada com motivos decorativos e serviço de sala clássico. O ambiente é tradicional e acolhedor, adequado a pausas durante o passeio pela Baixa. É indicado para casais, famílias e grupos que apreciam cafés históricos. Os visitantes podem saborear cafés, doces ou refeições ligeiras e descansar no interior ou na esplanada."
+},
+{
+"nome": "Fábrica Coffee Roasters - Chiado",
+"cidade": "Lisboa",
+"categoria": "café",
+"morada": "Rua das Flores 63, 1200-192 Lisboa",
+"latitude": 38.70985,
+"longitude": -9.14328,
+"preco_medio": 7,
+"descricao": "Este espaço dedica-se ao café de especialidade torrado localmente, acompanhado por pastelaria e propostas leves num ambiente moderno e acolhedor. O ambiente é jovem, descontraído e agradável, ideal para uma pausa ao longo do dia. É indicado para casais, amigos e amantes de café que procuram qualidade na chávena. Pode provar-se diferentes métodos de extração de café, acompanhar com bolos e conversar."
+},
+{
+"nome": "Pastéis de Belém",
+"cidade": "Lisboa",
+"categoria": "café",
+"morada": "Rua de Belém 84-92, 1300-085 Lisboa",
+"latitude": 38.69754,
+"longitude": -9.20321,
+"preco_medio": 6,
+"descricao": "Esta casa histórica em Belém é conhecida pelos pastéis de nata confecionados segundo receita tradicional e pelas amplas salas decoradas com azulejos. O ambiente é animado e muito concorrido, com fluxo contínuo de visitantes. É indicado para famílias com crianças, casais e grupos que visitam a zona de Belém. Os visitantes podem provar os pastéis ainda mornos, tomar café e percorrer as várias salas do edifício."
+},
+{
+"nome": "Restaurante Ramiro",
+"cidade": "Lisboa",
+"categoria": "restaurante",
+"morada": "Avenida Almirante Reis 1H, 1150-007 Lisboa",
+"latitude": 38.71764,
+"longitude": -9.13812,
+"preco_medio": 50,
+"descricao": "Esta cervejaria e marisqueira icónica é referência para comer marisco fresco, percebes, gambas e carnes num registo direto e tradicional. O ambiente é animado, barulhento e muito concorrido, com serviço rápido e espírito de convívio. É indicado para grupos de amigos, casais e famílias que adoram marisco. Pode partilhar-se pratos de marisco, pedir cerveja ou vinho branco e terminar com a clássica prego."
+},
+{
+"nome": "Restaurante Taberna da Rua das Flores",
+"cidade": "Lisboa",
+"categoria": "restaurante",
+"morada": "Rua das Flores 103-109, 1200-194 Lisboa",
+"latitude": 38.70932,
+"longitude": -9.14456,
+"preco_medio": 32,
+"descricao": "Esta taberna aposta em petiscos e pratos da cozinha portuguesa com carta que muda frequentemente conforme os ingredientes disponíveis. O ambiente é acolhedor, informal e animado, com ambiente de taberna urbana. É indicado para casais e pequenos grupos que gostam de partilhar pratos à mesa. Os visitantes podem pedir várias doses para partilhar, provar vinhos a copo e desfrutar de uma refeição descontraída."
+},
+{
+"nome": "Restaurante Belcanto",
+"cidade": "Lisboa",
+"categoria": "restaurante",
+"morada": "Largo de São Carlos 10, 1200-410 Lisboa",
+"latitude": 38.70965,
+"longitude": -9.14082,
+"preco_medio": 160,
+"descricao": "Este restaurante de alta cozinha no Chiado apresenta menus de degustação inspirados na memória e nos sabores portugueses com execução contemporânea. O ambiente é sofisticado, elegante e íntimo, pensado para uma experiência gastronómica cuidada. É indicado para casais e apreciadores de gastronomia em ocasiões especiais. Pode degustar-se menus elaborados, explorar harmonizações de vinhos e usufruir de um serviço atento."
+},
+{
+"nome": "Restaurante Zé da Mouraria",
+"cidade": "Lisboa",
+"categoria": "restaurante",
+"morada": "Rua João do Outeiro 24, 1100-292 Lisboa",
+"latitude": 38.71548,
+"longitude": -9.13385,
+"preco_medio": 20,
+"descricao": "Esta casa tradicional na Mouraria serve pratos portugueses caseiros e abundantes num espaço simples e autêntico de bairro. O ambiente é genuíno, descontraído e familiar, com ritmo de refeição tradicional. É indicado para grupos, casais e famílias que procuram comida portuguesa sem formalidades. Os visitantes podem saborear pratos do dia, partilhar doses e conviver num ambiente local."
+},
+{
+"nome": "Restaurante Ponto Final",
+"cidade": "Lisboa",
+"categoria": "restaurante",
+"morada": "Rua do Cais Ginjal 72, 2800-001 Lisboa",
+"latitude": 38.68524,
+"longitude": -9.14968,
+"preco_medio": 35,
+"descricao": "Situado na margem sul em frente a Lisboa, com acesso fluvial fácil, este restaurante oferece refeições portuguesas mesmo junto à água. O ambiente é romântico, relaxante e panorâmico, com vista direta sobre a cidade e a ponte. É especialmente indicado para casais e grupos que procuram uma refeição com cenário especial. Pode provar-se pratos de peixe ou carne, beber um copo ao pôr do sol e apreciar a vista sobre Lisboa."
+},
+{
+"nome": "Park Bar",
+"cidade": "Lisboa",
+"categoria": "bar",
+"morada": "Calçada do Combro 58 (Topo do Edifício), 1200-115 Lisboa",
+"latitude": 38.71185,
+"longitude": -9.14764,
+"preco_medio": 12,
+"descricao": "Instalado no último piso de um parque de estacionamento no centro, este bar ao ar livre junta esplanada com vista sobre a cidade e o rio. O ambiente é jovem, descontraído e animado, sobretudo ao final da tarde e à noite. É indicado para casais e grupos de amigos que procuram um espaço informal com vista. Os visitantes podem tomar um cocktail ou cerveja, ouvir música e desfrutar do ambiente ao ar livre."
+},
+{
+"nome": "Cinco Lounge",
+"cidade": "Lisboa",
+"categoria": "bar",
+"morada": "Rua Ruben A. Leitão 17, 1200-392 Lisboa",
+"latitude": 38.71412,
+"longitude": -9.14492,
+"preco_medio": 14,
+"descricao": "Este bar no Príncipe Real centra-se em cocktails de autor preparados com atenção ao detalhe num espaço interior intimista. O ambiente é elegante, acolhedor e tranquilo no início da noite, ganhando ritmo com o avançar das horas. É indicado para casais e pequenos grupos que apreciam boa coquetelaria. Pode pedir-se criações originais ou clássicos reinterpretados e conversar num espaço confortável."
+},
+{
+"nome": "Pavilhão Chinês",
+"cidade": "Lisboa",
+"categoria": "bar",
+"morada": "Rua Dom Pedro V 89-91, 1250-093 Lisboa",
+"latitude": 38.71645,
+"longitude": -9.14785,
+"preco_medio": 13,
+"descricao": "Este bar histórico no Príncipe Real destaca-se pela decoração eclética repleta de coleções e objetos variados distribuídos por várias salas. O ambiente é nostálgico, curioso e acolhedor, convidando a observar os pormenores do espaço. É indicado para casais e grupos que gostam de bares com atmosfera singular. Os visitantes podem tomar uma bebida, jogar bilhar ou snooker e explorar as várias salas."
+},
+{
+"nome": "Foxtrot",
+"cidade": "Lisboa",
+"categoria": "bar",
+"morada": "Rua da Cruz de Santa Catarina 9, 1200-132 Lisboa",
+"latitude": 38.70918,
+"longitude": -9.14942,
+"preco_medio": 11,
+"descricao": "Este bar clássico junto a Santa Catarina oferece uma atmosfera inspirada no início do século XX com iluminação suave e madeira escura. O ambiente é calmo, acolhedor e reservado, ideal para conversas tranquilas à noite. É indicado para casais e pequenos grupos que preferem um espaço mais sossegado. Pode pedir-se bebidas espirituosas, cerveja ou cocktails simples e relaxar num ambiente recolhido."
+},
+{
+"nome": "Passeio de Elétrico 28 em Lisboa",
+"cidade": "Lisboa",
+"categoria": "atividade",
+"morada": "Martim Moniz, 1100-341 Lisboa",
+"latitude": 38.71638,
+"longitude": -9.13564,
+"preco_medio": 3,
+"descricao": "Esta viagem num elétrico histórico percorre ruas estreitas e colinas íngremes ligando zonas tradicionais como Graça, Alfama e Estrela. O ambiente é pitoresco, vibrante e muitas vezes concorrido, com o encanto dos transportes antigos. É indicado para famílias, casais e grupos que querem conhecer bairros históricos com menos esforço a pé. Os visitantes podem embarcar, observar as ruas e fachadas ao longo do trajeto e sair nos miradouros ou bairros."
+},
+{
+"nome": "Passeio de Barco à Vela no Tejo a partir de Belém",
+"cidade": "Lisboa",
+"categoria": "atividade",
+"morada": "Doca do Bom Sucesso, 1400-038 Lisboa",
+"latitude": 38.69385,
+"longitude": -9.20894,
+"preco_medio": 35,
+"descricao": "Este passeio náutico pelo rio Tejo permite ver os monumentos ribeirinhos, a ponte e a silhueta da cidade a partir da água. O ambiente é relaxante, arejado e panorâmico, com o movimento suave do veleiro. É indicado para casais, grupos e famílias com crianças mais crescidas que gostam de experiências ao ar livre. Pode circular-se no convés, tirar fotografias da frente ribeirinha e apreciar o pôr do sol sobre o rio."
+},
+{
+"nome": "Espetáculo de Fado Tradicional em Alfama",
+"cidade": "Lisboa",
+"categoria": "atividade",
+"morada": "Rua dos Remédios, 1100-445 Lisboa",
+"latitude": 38.71248,
+"longitude": -9.12785,
+"preco_medio": 45,
+"descricao": "Esta experiência cultural apresenta atuações de fado acompanhadas por guitarra portuguesa e viola num dos bairros mais emblemáticos de Lisboa. O ambiente é emotivo, intimista e envolvente, marcado pela escuta atenta durante as músicas. É indicado para casais e visitantes interessados na música e identidade cultural portuguesa. Os visitantes podem ouvir canções tradicionais, acompanhar com jantar ou petiscos e conhecer o bairro."
+},
+{
+"nome": "Percurso Guiado de Street Art e Arte Urbana em Marvila",
+"cidade": "Lisboa",
+"categoria": "atividade",
+"morada": "Rua Capitão Leitão 68, 1950-052 Lisboa",
+"latitude": 38.73284,
+"longitude": -9.10695,
+"preco_medio": 20,
+"descricao": "Este passeio a pé explora murais de grande escala e intervenções de arte urbana numa zona em transformação junto ao rio. O ambiente é criativo, alternativo e urbano, longe dos circuitos mais habituais. É indicado para casais, grupos e visitantes que apreciam arte contemporânea e fotografia. Pode caminhar-se entre murais, conhecer o contexto das obras e descobrir espaços culturais da zona."
+},
+{
+"nome": "Travessia de Ferry entre o Cais do Sodré e Cacilhas",
+"cidade": "Lisboa",
+"categoria": "atividade",
+"morada": "Cais do Sodré, 1200-161 Lisboa",
+"latitude": 38.70615,
+"longitude": -9.14438,
+"preco_medio": 2,
+"descricao": "Esta curta viagem fluvial liga o centro de Lisboa à margem sul do Tejo oferecendo vistas amplas sobre o rio e a cidade. O ambiente é quotidiano, descontraído e panorâmico, partilhado por passageiros locais e visitantes. É indicado para famílias, casais e grupos que procuram um passeio simples e económico sobre o rio. Os visitantes podem observar a paisagem fluvial, tirar fotografias e continuar o passeio em Cacilhas."
+},
+{
+"nome": "Visita Guiada aos Azulejos e Fachadas Históricas de Lisboa",
+"cidade": "Lisboa",
+"categoria": "atividade",
+"morada": "Praça do Município, 1100-365 Lisboa",
+"latitude": 38.70825,
+"longitude": -9.13912,
+"preco_medio": 18,
+"descricao": "Este percurso guiado dá a conhecer a história, os padrões e a evolução do azulejo na arquitetura urbana de Lisboa. O ambiente é cultural, informativo e pausado, com explicações ao longo de um passeio a pé. É indicado para casais, grupos e curiosos por arquitetura e artes decorativas. Pode observar-se fachadas revestidas a azulejo, aprender a identificar estilos e colocar questões ao guia."
+}
+]

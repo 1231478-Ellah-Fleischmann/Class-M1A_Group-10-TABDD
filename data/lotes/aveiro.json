@@ -1,0 +1,382 @@
+[
+{
+"nome": "Farol de Aveiro",
+"cidade": "Aveiro",
+"categoria": "monumento",
+"morada": "Avenida Arquitecto Oliveira Martins, 3830-744 Gafanha da Nazaré",
+"latitude": 40.64245,
+"longitude": -8.74692,
+"preco_medio": 2.5,
+"descricao": "O Farol de Aveiro proporciona uma experiência marítima icónica no topo de uma das torres mais altas de Portugal. O ambiente é imponente, arejado e panorâmico, com o som constante do oceano ao fundo. É indicado para famílias, casais, fotógrafos e amantes de história marítima. Pode subir os degraus até ao topo para observar a ria e o litoral e conhecer a história da sinalização costeira."
+},
+{
+"nome": "Ponte Laços de Amizade",
+"cidade": "Aveiro",
+"categoria": "monumento",
+"morada": "Cais dos Botirões, 3800-118 Aveiro",
+"latitude": 40.63885,
+"longitude": -8.65124,
+"preco_medio": 0,
+"descricao": "A Ponte Laços de Amizade liga as margens de um canal da Ria de Aveiro e tornou-se um símbolo contemporâneo de afeto e partilha. O ambiente é descontraído, romântico e fotogénico, ideal para passeios calmos junto à água. É muito procurada por casais, grupos de amigos e viajantes em busca de recordações simbólicas. Pode atravessar a ponte a pé, observar os barcos moliceiros a passar e atar uma fita colorida nos arames."
+},
+{
+"nome": "Estátua de José Estêvão",
+"cidade": "Aveiro",
+"categoria": "monumento",
+"morada": "Praça Marquês de Pombal, 3810-137 Aveiro",
+"latitude": 40.64192,
+"longitude": -8.65378,
+"preco_medio": 0,
+"descricao": "Erguida no centro da cidade em homenagem ao político e orador aveirense, esta estátua enquadra-se numa praça arborizada de grande valor histórico. O ambiente é clássico, sereno e convidativo para pausas no meio do percurso urbano. É indicada para entusiastas de história local, caminhantes e famílias que exploram o centro a pé. Pode apreciar a escultura, descansar nos bancos sombreados e observar a arquitetura circundante."
+},
+{
+"nome": "Monumento aos Navegantes",
+"cidade": "Aveiro",
+"categoria": "monumento",
+"morada": "Jardim do Rossio, 3800-252 Aveiro",
+"latitude": 40.64015,
+"longitude": -8.65312,
+"preco_medio": 0,
+"descricao": "Situado junto ao Rossio, este monumento celebra a ligação profunda de Aveiro ao mar, às pescas longínquas e à navegação. O ambiente é aberto, luminoso e animado, com o movimento constante da zona ribeirinha. É ideal para famílias, viajantes curiosos pela cultura marítima e grupos em passeio. Pode observar os relevos escultóricos dedicados aos homens do mar e passear pelos jardins contíguos."
+},
+{
+"nome": "Catedral de Aveiro - Igreja de São Domingos",
+"cidade": "Aveiro",
+"categoria": "igreja",
+"morada": "Rua de São Domingos, 3810-177 Aveiro",
+"latitude": 40.63842,
+"longitude": -8.65395,
+"preco_medio": 0,
+"descricao": "Antiga igreja de um convento dominicano, a Catedral de Aveiro oferece uma visita marcada pela sobriedade histórica e pela arte sacra. O ambiente é calmo, recolhido e solene, proporcionando um momento de pausa no centro da cidade. É recomendada para apreciadores de património religioso, casais e turistas culturais. Pode admirar os retábulos, as capelas laterais e os detalhes arquitetónicos acumulados ao longo dos séculos."
+},
+{
+"nome": "Capela de São Gonçalinho",
+"cidade": "Aveiro",
+"categoria": "igreja",
+"morada": "Largo de São Gonçalinho, 3800-264 Aveiro",
+"latitude": 40.64268,
+"longitude": -8.65645,
+"preco_medio": 0,
+"descricao": "Com a sua fachada barroca branca e o perfil inconfundível no bairro da Beira-Mar, esta capela é o coração de uma das festas mais populares da cidade. O ambiente é tradicional, pitoresco e acolhedor, refletindo a alma comunitária do bairro piscatório. É indicada para visitantes que desejam conhecer a religiosidade popular, famílias e casais. Pode observar a arquitetura barroca, percorrer as ruelas estreitas em redor e sentir a identidade local."
+},
+{
+"nome": "Igreja da Misericórdia de Aveiro",
+"cidade": "Aveiro",
+"categoria": "igreja",
+"morada": "Rua da Misericórdia, 3810-143 Aveiro",
+"latitude": 40.64085,
+"longitude": -8.65245,
+"preco_medio": 0,
+"descricao": "Localizada no coração histórico de Aveiro, esta igreja destaca-se pelos seus revestimentos azulejares e pela tradição assistencial secular. O ambiente é sereno, tradicional e intimista, convidando a uma observação atenta dos pormenores artísticos. É adequada para amantes de azulejaria, história da cidade e passeios culturais a pé. Pode contemplar os painéis de azulejos, o altar-mor e a integração harmoniosa no tecido urbano."
+},
+{
+"nome": "Museu da Cidade de Aveiro",
+"cidade": "Aveiro",
+"categoria": "museu",
+"morada": "Rua João Mendonça 11, 3800-200 Aveiro",
+"latitude": 40.64132,
+"longitude": -8.65428,
+"preco_medio": 3,
+"descricao": "Instalado junto aos canais da ria, o Museu da Cidade de Aveiro conta a história urbana, económica e social do território aveirense. O ambiente é educativo, tranquilo e bem organizado, ideal para compreender a evolução da cidade. É indicado para famílias, estudantes, casais e viajantes interessados em história local. Pode explorar exposições permanentes e temporárias sobre o quotidiano, o comércio e a identidade de Aveiro."
+},
+{
+"nome": "Museu de Arte Nova",
+"cidade": "Aveiro",
+"categoria": "museu",
+"morada": "Rua Doutor Barbosa de Magalhães 9, 3810-154 Aveiro",
+"latitude": 40.64095,
+"longitude": -8.65185,
+"preco_medio": 3.5,
+"descricao": "Sediado numa casa com fachada decorativa emblemática, este museu celebra o movimento Arte Nova e a sua expressão arquitetónica e artística em Aveiro. O ambiente é elegante, inspirador e intimista, com um agradável espaço de cafetaria no jardim. É perfeito para casais, amantes de design e arquitetura e visitantes culturais. Pode descobrir os motivos florais e sinuosos da Arte Nova, visitar exposições e relaxar na esplanada."
+},
+{
+"nome": "Museu Marítimo de Ílhavo",
+"cidade": "Aveiro",
+"categoria": "museu",
+"morada": "Avenida Arquitecto Oliveira Martins, 3830-196 Ílhavo",
+"latitude": 40.60412,
+"longitude": -8.66528,
+"preco_medio": 4.5,
+"descricao": "Muito próximo de Aveiro, este museu oferece uma viagem envolvente pela epopeia da pesca do bacalhau nos mares da Terra Nova e da Gronelândia. O ambiente é fascinante, educativo e amplo, com peças históricas e um aquário dedicado ao bacalhau. É altamente recomendado para famílias com crianças, grupos e entusiastas de história marítima. Pode subir a bordo de um antigo navio bacalhoeiro, ver embarcações tradicionais e observar os peixes no aquário."
+},
+{
+"nome": "Jardim do Rossio",
+"cidade": "Aveiro",
+"categoria": "parque",
+"morada": "Largo do Rossio, 3800-252 Aveiro",
+"latitude": 40.63985,
+"longitude": -8.65285,
+"preco_medio": 0,
+"descricao": "Situado à beira do canal central da ria, o Jardim do Rossio é um espaço verde aberto e luminoso que serve de ponto de encontro para locais e turistas. O ambiente é animado, descontraído e convidativo, com movimento constante ao longo do dia. É ideal para famílias, casais e grupos que procuram descansar entre visitas. Pode passear junto à água, sentar-se à sombra e assistir à partida e chegada dos barcos moliceiros."
+},
+{
+"nome": "Parque Infante Dom Pedro",
+"cidade": "Aveiro",
+"categoria": "parque",
+"morada": "Rua do Batalhão de Caçadores 10, 3810-064 Aveiro",
+"latitude": 40.63745,
+"longitude": -8.64785,
+"preco_medio": 0,
+"descricao": "Este parque histórico no centro da cidade combina árvores frondosas, lagos, caminhos sinuosos e uma atmosfera de tranquilidade rara. O ambiente é calmo, romântico e refrescante, perfeito para escapar ao ritmo urbano. É indicado para casais, famílias com crianças, caminhantes e leitores ao ar livre. Pode caminhar sob a copa das árvores, observar as aves no lago e descobrir recantos ajardinados cheios de charme."
+},
+{
+"nome": "Reserva Natural das Dunas de São Jacinto",
+"cidade": "Aveiro",
+"categoria": "parque",
+"morada": "Estrada Florestal, 3810-905 São Jacinto",
+"latitude": 40.66825,
+"longitude": -8.73215,
+"preco_medio": 0,
+"descricao": "Protegida pela sua biodiversidade, esta reserva natural reúne dunas costeiras, pinhal e lagoas numa paisagem selvagem e bem preservada. O ambiente é silencioso, natural e contemplativo, oferecendo contacto direto com a fauna e flora locais. É excelente para amantes de natureza, observadores de aves, caminhantes e casais. Pode percorrer trilhos pedestres sinalizados, observar aves aquáticas e contemplar a imensidão das dunas."
+},
+{
+"nome": "Miradouro da Ponte de São João",
+"cidade": "Aveiro",
+"categoria": "miradouro",
+"morada": "Ponte de São João, 3800-264 Aveiro",
+"latitude": 40.64312,
+"longitude": -8.65592,
+"preco_medio": 0,
+"descricao": "A partir desta ponte sobre o canal da ria obtém-se uma vista clássica sobre os barcos coloridos, as casas da Beira-Mar e o movimento fluvial. O ambiente é animado, luminoso e fotogénico, especialmente agradável ao final da tarde. É indicado para casais, fotógrafos e visitantes em passeio a pé pela cidade. Pode tirar fotografias panorâmicas dos canais, observar os barcos a deslizar e prosseguir a pé para o bairro histórico."
+},
+{
+"nome": "Miradouro do Canal de São Roque",
+"cidade": "Aveiro",
+"categoria": "miradouro",
+"morada": "Cais de São Roque, 3800-258 Aveiro",
+"latitude": 40.64178,
+"longitude": -8.65845,
+"preco_medio": 0,
+"descricao": "Ao longo do Canal de São Roque, as margens reabilitadas oferecem perspetivas serenas sobre a água espelhada e a arquitetura tradicional da Beira-Mar. O ambiente é calmo, romântico e relaxante, menos apressado do que as zonas mais centrais. É ideal para casais, caminhantes noturnos e quem procura tranquilidade junto à ria. Pode passear pelo passadiço ribeirinho, contemplar os reflexos na água e apreciar o pôr do sol."
+},
+{
+"nome": "Mercado do Peixe de Aveiro",
+"cidade": "Aveiro",
+"categoria": "mercado",
+"morada": "Praça do Peixe, 3800-242 Aveiro",
+"latitude": 40.64152,
+"longitude": -8.65568,
+"preco_medio": 22,
+"descricao": "Situado no coração do bairro da Beira-Mar, o antigo mercado de peixe transformou-se num polo gastronómico vibrante e cheio de vida. O ambiente é animado, acolhedor e convival, com esplanadas concorridas ao almoço e ao jantar. É excelente para grupos de amigos, casais e famílias que apreciam marisco e cozinha regional. Pode provar pratos de peixe fresco, mariscos da ria e petiscos portugueses num cenário histórico."
+},
+{
+"nome": "Mercado Municipal de Aveiro",
+"cidade": "Aveiro",
+"categoria": "mercado",
+"morada": "Rua de José Estêvão, 3800-202 Aveiro",
+"latitude": 40.64042,
+"longitude": -8.65092,
+"preco_medio": 8,
+"descricao": "Este mercado tradicional reúne bancas de produtos frescos da região, flores, pão e especialidades locais num espaço autêntico do quotidiano aveirense. O ambiente é dinâmico, genuíno e matinalmente movimentado, refletindo a tradição comercial da cidade. É indicado para viajantes curiosos pela cultura local, famílias e amantes de ingredientes frescos. Pode comprar fruta da época, produtos hortícolas, queijos e doces regionais diretamente aos produtores."
+},
+{
+"nome": "Confeitaria Peixinho",
+"cidade": "Aveiro",
+"categoria": "café",
+"morada": "Rua de Coimbra 11, 3810-085 Aveiro",
+"latitude": 40.63895,
+"longitude": -8.64982,
+"preco_medio": 5,
+"descricao": "Fundada no século XIX, a Confeitaria Peixinho é uma das casas mais emblemáticas para provar os célebres Ovos Moles de Aveiro feitos segundo a tradição. O ambiente é clássico, acolhedor e tradicional, com aroma doce e história em cada detalhe. É ideal para famílias, casais e visitantes que não dispensam a doçaria conventual portuguesa. Pode degustar ovos moles em barricas ou hóstias, tomar um café e levar caixas de lembranças."
+},
+{
+"nome": "Café Ramona",
+"cidade": "Aveiro",
+"categoria": "café",
+"morada": "Rua João Mendonça 25, 3800-200 Aveiro",
+"latitude": 40.64148,
+"longitude": -8.65465,
+"preco_medio": 5,
+"descricao": "Com localização privilegiada de frente para o canal, o Café Ramona combina o charme de um espaço histórico com uma vista descontraída sobre a ria. O ambiente é acolhedor, descontraído e luminoso, ótimo para começar o dia ou fazer uma pausa à tarde. É indicado para casais, amigos e viajantes que gostam de observar o movimento da cidade. Pode tomar o pequeno-almoço, beber um café e provar doces regionais junto à janela ou na esplanada."
+},
+{
+"nome": "Gelataria Artisani Aveiro",
+"cidade": "Aveiro",
+"categoria": "café",
+"morada": "Rua João Mendonça 17, 3800-200 Aveiro",
+"latitude": 40.64138,
+"longitude": -8.65442,
+"preco_medio": 4.5,
+"descricao": "Esta gelataria artesanal junto ao canal conquista visitantes com sabores criativos e naturais, incluindo criações inspiradas na gastronomia local. O ambiente é alegre, jovem e descontraído, muito procurado em passeios a pé sob o sol. É perfeita para famílias com crianças, casais e grupos de amigos. Pode escolher entre gelados clássicos de fruta ou chocolate e sabores singulares enquanto passeia pela margem."
+},
+{
+"nome": "Café Viana",
+"cidade": "Aveiro",
+"categoria": "café",
+"morada": "Praça da República 21, 3810-156 Aveiro",
+"latitude": 40.64112,
+"longitude": -8.65128,
+"preco_medio": 4.5,
+"descricao": "Situado numa praça central com vista para a Câmara Municipal, o Café Viana mantém o espírito de café de bairro e tertúlia urbana. O ambiente é simples, acolhedor e tranquilo, ideal para uma conversa pausada ou leitura matinal. É indicado para visitantes locais, casais e viajantes que procuram autenticidade sem pressas. Pode pedir um café, torradas ou pastelaria tradicional e observar o ritmo quotidiano do centro."
+},
+{
+"nome": "Restaurante Salpoente",
+"cidade": "Aveiro",
+"categoria": "restaurante",
+"morada": "Rua do Canal de São Roque 98, 3800-258 Aveiro",
+"latitude": 40.64162,
+"longitude": -8.65912,
+"preco_medio": 55,
+"descricao": "Instalado num antigo armazém de sal junto ao canal, o Salpoente oferece uma experiência gastronómica refinada baseada nos sabores da ria e do mar. O ambiente é sofisticado, romântico e intimista, com arquitetura reabilitada de grande elegância. É o destino de eleição para casais em datas especiais, apreciadores de alta cozinha e jantares memoráveis. Pode saborear pratos criativos de peixe, marisco e sal da ria acompanhados por vinhos selecionados."
+},
+{
+"nome": "Restaurante O Batel",
+"cidade": "Aveiro",
+"categoria": "restaurante",
+"morada": "Rua João Mendonça 23, 3800-200 Aveiro",
+"latitude": 40.64145,
+"longitude": -8.65455,
+"preco_medio": 28,
+"descricao": "De frente para o canal central, O Batel é um clássico da restauração aveirense focado na cozinha tradicional portuguesa e nos produtos do mar. O ambiente é acolhedor, familiar e animado, com serviço próximo e atmosfera convidativa. É ideal para famílias, casais e grupos que procuram comida farta e autêntica. Pode provar caldeiradas, enguias, bacalhau e outros pratos típicos com vista para a ria."
+},
+{
+"nome": "Restaurante Maresia",
+"cidade": "Aveiro",
+"categoria": "restaurante",
+"morada": "Avenida Central 18, 3830-744 Gafanha da Nazaré",
+"latitude": 40.63524,
+"longitude": -8.74518,
+"preco_medio": 26,
+"descricao": "Próximo da zona costeira, o Restaurante Maresia destaca-se pelos peixes grelhados no carvão, mariscos frescos e sabores marítimos genuínos. O ambiente é descontraído, luminoso e familiar, refletindo a proximidade do oceano. É indicado para famílias, grupos de amigos e amantes de peixe fresco após um dia ao ar livre. Pode escolher peixe do dia, arroz de marisco e petiscos do mar num ambiente sem complicações."
+},
+{
+"nome": "Restaurante Porta 19",
+"cidade": "Aveiro",
+"categoria": "restaurante",
+"morada": "Rua da Boavista 19, 3800-115 Aveiro",
+"latitude": 40.63918,
+"longitude": -8.65485,
+"preco_medio": 24,
+"descricao": "Escondido numa rua tranquila perto do centro, o Porta 19 apresenta uma cozinha criativa e contemporânea com forte ligação aos ingredientes sazonais. O ambiente é intimista, acolhedor e moderno, ideal para refeições descontraídas mas cuidadas. É perfeito para casais, pequenos grupos de amigos e apreciadores de gastronomia atual. Pode partilhar pratos inspirados na cozinha portuguesa e internacional e harmonizar com vinhos nacionais."
+},
+{
+"nome": "Restaurante Vasco da Gama",
+"cidade": "Aveiro",
+"categoria": "restaurante",
+"morada": "Rua da Pega 22, 3800-241 Aveiro",
+"latitude": 40.64175,
+"longitude": -8.65525,
+"preco_medio": 22,
+"descricao": "No coração da Beira-Mar, este restaurante oferece cozinha tradicional portuguesa com especial atenção aos sabores marítimos e regionais. O ambiente é típico, caloroso e animado, com o carácter genuíno das casas de bairro. É indicado para famílias, casais e viajantes que querem conhecer a gastronomia local sem artifícios. Pode degustar pratos de peixe, carnes assadas e sobremesas tradicionais num espaço acolhedor."
+},
+{
+"nome": "Restaurante Cais do Pescador",
+"cidade": "Aveiro",
+"categoria": "restaurante",
+"morada": "Cais dos Pescadores, 3830-744 Gafanha da Nazaré",
+"latitude": 40.63685,
+"longitude": -8.72415,
+"preco_medio": 25,
+"descricao": "Com ligação direta à cultura piscatória da ria e do mar, o Cais do Pescador aposta em pratos de peixe e marisco preparados com simplicidade e frescura. O ambiente é informal, luminoso e marítimo, convindo a refeições tranquilas após passeios pela costa. É ótimo para famílias, grupos e viajantes que valorizam produto fresco e vista sobre a água. Pode saborear espetadas, peixe fresco e especialidades regionais num ambiente acolhedor."
+},
+{
+"nome": "Restaurante Raw Superfood & Kitchen",
+"cidade": "Aveiro",
+"categoria": "restaurante",
+"morada": "Rua Dom Jorge de Lencastre 28, 3810-106 Aveiro",
+"latitude": 40.63965,
+"longitude": -8.65015,
+"preco_medio": 18,
+"descricao": "Este espaço contemporâneo propõe refeições leves, nutritivas e coloridas, com opções vegetarianas, veganas e bowls equilibrados. O ambiente é moderno, fresco e descontraído, atraindo quem procura uma alimentação saudável no centro da cidade. É indicado para casais, amigos, viajantes ativos e famílias com preferências variadas. Pode desfrutar de pratos de base vegetal, sumos naturais e opções leves ao almoço ou jantar."
+},
+{
+"nome": "Mercado Negro Aveiro",
+"cidade": "Aveiro",
+"categoria": "bar",
+"morada": "Rua do Doutor Nascimento Leitão 14, 3810-101 Aveiro",
+"latitude": 40.64055,
+"longitude": -8.65195,
+"preco_medio": 9,
+"descricao": "Com decoração eclética e inspiração boémia, o Mercado Negro é um bar de referência para convívio noturno e bebidas criativas. O ambiente é animado, descontraído e criativo, reunindo locais, estudantes e visitantes. É ideal para grupos de amigos, casais e jovens adultos à procura de boa música e animação. Pode pedir cocktails, cervejas artesanais ou gins e desfrutar de noites descontraídas no centro."
+},
+{
+"nome": "Bar do Cais",
+"cidade": "Aveiro",
+"categoria": "bar",
+"morada": "Cais da Fonte Nova, 3810-200 Aveiro",
+"latitude": 40.63592,
+"longitude": -8.64585,
+"preco_medio": 8,
+"descricao": "Situado junto à zona da Fonte Nova, o Bar do Cais oferece um espaço agradável para beber um copo ao final da tarde ou à noite. O ambiente é descontraído, luminoso e sociável, com ligação próxima aos espaços de lazer da cidade. É indicado para grupos de amigos, casais e quem procura um ambiente informal. Pode desfrutar de bebidas refrescantes, conversar ao ar livre e relaxar após um dia de passeios."
+},
+{
+"nome": "Taberna do Moliceiro Bar",
+"cidade": "Aveiro",
+"categoria": "bar",
+"morada": "Rua da Pega 8, 3800-241 Aveiro",
+"latitude": 40.64168,
+"longitude": -8.65502,
+"preco_medio": 8,
+"descricao": "Na zona histórica da Beira-Mar, este bar evoca o imaginário dos barcos moliceiros e das tradições ribeirinhas num espaço acolhedor. O ambiente é pitoresco, informal e animado, convidando ao convívio noturno sem formalidades. É perfeito para grupos de amigos, casais e viajantes que gostam de bares com identidade local. Pode provar bebidas regionais, vinhos a copo ou cervejas num cenário típico."
+},
+{
+"nome": "Passeio de Barco Moliceiro pelos Canais",
+"cidade": "Aveiro",
+"categoria": "atividade",
+"morada": "Cais do Rossio, 3800-252 Aveiro",
+"latitude": 40.64008,
+"longitude": -8.65345,
+"preco_medio": 14,
+"descricao": "Navegar a bordo de um tradicional barco moliceiro pelos canais da ria é a atividade mais emblemática para descobrir Aveiro a partir da água. O ambiente é tranquilo, pitoresco e agradável, com painéis coloridos e histórias contadas a bordo. É indicada para famílias com crianças, casais, grupos e visitantes de primeira viagem. Pode observar as casas Arte Nova, passar sob pontes e conhecer a história das salinas e da ria."
+},
+{
+"nome": "Aluguer de BUGA - Bicicletas Urbanas de Aveiro",
+"cidade": "Aveiro",
+"categoria": "atividade",
+"morada": "Largo do Rossio, 3800-252 Aveiro",
+"latitude": 40.63992,
+"longitude": -8.65298,
+"preco_medio": 0,
+"descricao": "Explorar a cidade plana e as margens da ria numa bicicleta urbana gratuita é uma forma prática e sustentável de conhecer Aveiro. O ambiente é dinâmico, saudável e descontraído, integrando o movimento quotidiano da cidade. É ideal para casais, grupos de amigos, famílias com jovens e viajantes ativos. Pode pedalar pelas ciclovias junto aos canais, chegar a zonas verdes e descobrir a cidade ao seu próprio ritmo."
+},
+{
+"nome": "Oficina de Ovos Moles de Aveiro",
+"cidade": "Aveiro",
+"categoria": "atividade",
+"morada": "Rua João Mendonça 11, 3800-200 Aveiro",
+"latitude": 40.64135,
+"longitude": -8.65432,
+"preco_medio": 18,
+"descricao": "Participar numa oficina prática de confeção de Ovos Moles permite aprender os segredos de um doce conventual com séculos de história. O ambiente é acolhedor, didático e saboroso, proporcionando uma experiência cultural participativa. É indicado para famílias com crianças, casais e grupos que procuram atividades culturais diferentes. Pode preparar o creme tradicional, moldar em hóstias com formas marítimas e provar o resultado final."
+},
+{
+"nome": "Passeio de Barco pela Ria até às Salinas",
+"cidade": "Aveiro",
+"categoria": "atividade",
+"morada": "Cais da Fonte Nova, 3810-200 Aveiro",
+"latitude": 40.63612,
+"longitude": -8.64615,
+"preco_medio": 16,
+"descricao": "Este percurso fluvial leva os visitantes pelas águas da ria até às zonas salineiras, revelando a paisagem tradicional da extração do sal. O ambiente é sereno, educativo e envolvente, longe do bulício mais central. É adequado para casais, famílias, fotógrafos e amantes de paisagens naturais e culturais. Pode observar aves da ria, conhecer o trabalho das marinhas de sal e tirar fotografias panorâmicas."
+},
+{
+"nome": "Praia da Costa Nova",
+"cidade": "Aveiro",
+"categoria": "praia",
+"morada": "Avenida José Estevão, 3830-453 Gafanha da Encarnação",
+"latitude": 40.61425,
+"longitude": -8.75185,
+"preco_medio": 0,
+"descricao": "Famosa pelos seus palheiros coloridos às riscas e pelo extenso areal atlântico, a Praia da Costa Nova combina paisagem marítima e charme arquitetónico. O ambiente é vibrante, solarengo e revigorante, com a brisa do mar e o movimento de banhistas e surfistas. É perfeita para famílias, casais, grupos de amigos e praticantes de desportos náuticos. Pode passear no areal, tomar banho de mar, observar os palheiros e caminhar junto à ria no lado oposto."
+},
+{
+"nome": "Praia de São Jacinto",
+"cidade": "Aveiro",
+"categoria": "praia",
+"morada": "Avenida marginal de São Jacinto, 3810-905 São Jacinto",
+"latitude": 40.66345,
+"longitude": -8.74292,
+"preco_medio": 0,
+"descricao": "Situada numa península entre o oceano e a ria, a Praia de São Jacinto oferece um areal amplo e uma atmosfera mais sossegada e natural. O ambiente é calmo, arejado e envolvente, rodeado por dunas e pinhal. É indicada para casais, caminhantes, famílias e quem prefere praias menos apinhadas. Pode caminhar à beira-mar, descansar nas dunas e combinar o passeio com a reserva natural vizinha."
+},
+{
+"nome": "Praia do Areão",
+"cidade": "Aveiro",
+"categoria": "praia",
+"morada": "Estrada da Praia do Areão, 3810-905 São Jacinto",
+"latitude": 40.68412,
+"longitude": -8.73865,
+"preco_medio": 0,
+"descricao": "Mais a norte da península, a Praia do Areão destaca-se pela extensão do areal e pelo contacto direto com a natureza costeira pouco alterada. O ambiente é tranquilo, aberto e sereno, ideal para quem procura espaço e sossego junto ao Atlântico. É recomendada para caminhantes, casais e amantes de praias naturais. Pode fazer longas caminhadas na areia, ouvir o rebentar das ondas e desfrutar de um dia calmo junto ao mar."
+}
+]

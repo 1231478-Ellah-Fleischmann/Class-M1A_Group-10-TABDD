@@ -1,0 +1,502 @@
+[
+{
+"nome": "Praça da República",
+"cidade": "Viana do Castelo",
+"categoria": "monumento",
+"morada": "Praça da República, 4900-494 Viana do Castelo",
+"latitude": 41.69375,
+"longitude": -8.82891,
+"preco_medio": 0,
+"descricao": "O coração histórico da cidade reúne arquitetura quinhentista e o emblemático chafariz renascentista. O ambiente é animado ao longo do dia, com esplanadas e movimento constante de locais e visitantes. É indicado para famílias, casais e grupos que pretendem conhecer o património urbano a pé. Pode passear pela praça, admirar os edifícios antigos e fotografar o chafariz."
+},
+{
+"nome": "Igreja Matriz de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "igreja",
+"morada": "Largo do Instituto Histórico do Minho, 4900-522 Viana do Castelo",
+"latitude": 41.69422,
+"longitude": -8.82948,
+"preco_medio": 0,
+"descricao": "Um templo românico-gótico imponente marcado por dois torreões defensivos e detalhes escultóricos notáveis. O ambiente no interior é calmo e recolhido, convidando a uma visita pausada. Adapta-se bem a casais, famílias e viajantes interessados em história e arte sacra. Pode explorar a nave central, observar os portais decorados e apreciar a tranquilidade do adro."
+},
+{
+"nome": "Navio Hospital Gil Eannes",
+"cidade": "Viana do Castelo",
+"categoria": "museu",
+"morada": "Doca Comercial, 4900-347 Viana do Castelo",
+"latitude": 41.69085,
+"longitude": -8.83642,
+"preco_medio": 6,
+"descricao": "Um antigo navio de apoio à frota bacalhoeira transformado em espaço museológico junto ao rio. O ambiente é educativo e envolvente, com convés amplo e interiores históricos preservados. É ideal para famílias com crianças, grupos e entusiastas da história marítima. Pode percorrer as enfermarias, a casa das máquinas e a ponte de comando."
+},
+{
+"nome": "Museu de Artes Decorativas",
+"cidade": "Viana do Castelo",
+"categoria": "museu",
+"morada": "Largo de São Domingos, 4900-530 Viana do Castelo",
+"latitude": 41.69483,
+"longitude": -8.82714,
+"preco_medio": 5,
+"descricao": "Instalado num palácio setecentista, apresenta coleções de mobiliário, azulejaria, faiança e arte sacra. O ambiente é sereno e erudito, propício a uma descoberta cultural sem pressas. Recomenda-se a casais, adultos e grupos culturais que apreciam artes aplicadas. Pode visitar as salas mobiliadas, observar peças históricas e passear pelos espaços do solar."
+},
+{
+"nome": "Elevador de Santa Luzia",
+"cidade": "Viana do Castelo",
+"categoria": "atividade",
+"morada": "Largo da Estação, 4900-446 Viana do Castelo",
+"latitude": 41.69682,
+"longitude": -8.83125,
+"preco_medio": 3,
+"descricao": "O funicular mais íngreme de Portugal liga a baixa da cidade ao alto do monte numa subida panorâmica. O ambiente é descontraído e entusiasmante, sobretudo durante a ascensão com vista ampla. Funciona muito bem para famílias com crianças, casais e grupos de turistas. Pode fazer a viagem de ida ou volta, contemplar a paisagem e combinar o trajeto com passeios no monte."
+},
+{
+"nome": "Castelo de Santiago da Barra",
+"cidade": "Viana do Castelo",
+"categoria": "monumento",
+"morada": "Av. 25 de Abril, 4900-505 Viana do Castelo",
+"latitude": 41.68894,
+"longitude": -8.83518,
+"preco_medio": 2,
+"descricao": "Uma fortaleza abaluartada junto à foz do rio Lima com muralhas, baluartes e ligação histórica à defesa costeira. O ambiente é amplo e arejado, com brisa atlântica e vistas sobre o estuário. É indicado para famílias, casais e grupos que gostam de fortificações e caminhadas panorâmicas. Pode caminhar pelas muralhas, explorar os pátios interiores e observar a foz."
+},
+{
+"nome": "Miradouro do Forte de Santiago da Barra",
+"cidade": "Viana do Castelo",
+"categoria": "miradouro",
+"morada": "Av. 25 de Abril, 4900-505 Viana do Castelo",
+"latitude": 41.68841,
+"longitude": -8.83582,
+"preco_medio": 0,
+"descricao": "Um ponto elevado sobre a foz do Lima e o Atlântico com horizonte aberto para a cidade e o mar. O ambiente é revigorante e tranquilo, especialmente ao fim da tarde. Adequado a casais, famílias e fotógrafos em busca de vistas marítimas. Pode contemplar o pôr do sol, observar embarcações e relaxar junto às muralhas."
+},
+{
+"nome": "Mercado Municipal de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "mercado",
+"morada": "Rua Manuel Espregueira, 4900-318 Viana do Castelo",
+"latitude": 41.69512,
+"longitude": -8.83015,
+"preco_medio": 0,
+"descricao": "Um espaço tradicional de comércio local repleto de produtos frescos do Minho, hortícolas e sabores regionais. O ambiente é vibrante e autêntico, com pregões e movimento matinal genuíno. É ótimo para famílias, grupos e viajantes curiosos pela gastronomia local. Pode comprar frutas, queijos e enchidos, conversar com os produtores e conhecer o quotidiano vianense."
+},
+{
+"nome": "Jardim Público de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "parque",
+"morada": "Alameda 5 de Outubro, 4900-049 Viana do Castelo",
+"latitude": 41.69295,
+"longitude": -8.83184,
+"preco_medio": 0,
+"descricao": "Uma zona verde urbana arborizada com caminhos sombreados, canteiros cuidados e espaços de lazer junto ao centro. O ambiente é calmo e familiar, ideal para pausas ao ar livre. Serve bem famílias com crianças, casais e quem procura um respiro na cidade. Pode caminhar sob as árvores, sentar-se nos bancos e deixar as crianças brincar em segurança."
+},
+{
+"nome": "Praia Norte",
+"cidade": "Viana do Castelo",
+"categoria": "praia",
+"morada": "Av. do Atlântico, 4900-350 Viana do Castelo",
+"latitude": 41.69564,
+"longitude": -8.84218,
+"preco_medio": 0,
+"descricao": "Um extenso areal oceânico com passadiços de madeira, dunas e ondas apreciadas por surfistas. O ambiente é dinâmico no verão e mais sereno fora de época, com brisa constante do mar. É indicado para famílias, casais, grupos de amigos e praticantes de desportos náuticos. Pode caminhar nos passadiços, banhar-se no oceano e relaxar no areal."
+},
+{
+"nome": "Praia da Amorosa",
+"cidade": "Viana do Castelo",
+"categoria": "praia",
+"morada": "Rua da Praia da Amorosa, 4935-580 Chafé, Viana do Castelo",
+"latitude": 41.64812,
+"longitude": -8.82645,
+"preco_medio": 0,
+"descricao": "Uma praia ampla a sul da cidade rodeada por cordão dunar e zonas costeiras abertas. O ambiente é descontraído e natural, com espaço generoso mesmo nos dias mais quentes. Adapta-se bem a famílias, casais e grupos que procuram praia e ar puro. Pode estender a toalha, caminhar junto às dunas e desfrutar do mar minhoto."
+},
+{
+"nome": "Praia de Afife",
+"cidade": "Viana do Castelo",
+"categoria": "praia",
+"morada": "Rua da Praia de Afife, 4900-052 Afife, Viana do Castelo",
+"latitude": 41.77345,
+"longitude": -8.87492,
+"preco_medio": 0,
+"descricao": "Um areal extenso e vigoroso a norte de Viana do Castelo, enquadrado por rochas e vegetação costeira. O ambiente é natural e revigorante, com forte presença oceânica. É ideal para casais, famílias ativas e amantes de caminhadas à beira-mar. Pode passear ao longo do areal, observar o mar e aproveitar o contacto com a costa."
+},
+{
+"nome": "Restaurante Os Três Potes",
+"cidade": "Viana do Castelo",
+"categoria": "restaurante",
+"morada": "Beco dos Fornos 7, 4900-523 Viana do Castelo",
+"latitude": 41.69398,
+"longitude": -8.82834,
+"preco_medio": 24,
+"descricao": "Uma casa acolhedora no centro histórico dedicada à cozinha tradicional do Alto Minho e pratos de tacho. O ambiente é intimista e familiar, com serviço atencioso e atmosfera caseira. Recomenda-se a casais, famílias e pequenos grupos que valorizam comida regional farta. Pode saborear especialidades locais, acompanhar com vinho verde e conviver à mesa."
+},
+{
+"nome": "Restaurante Camelo",
+"cidade": "Viana do Castelo",
+"categoria": "restaurante",
+"morada": "Rua do Carmo 14, 4900-467 Viana do Castelo",
+"latitude": 41.69456,
+"longitude": -8.82992,
+"preco_medio": 28,
+"descricao": "Um restaurante tradicional com forte ligação à gastronomia minhota e carnes e peixes bem confecionados. O ambiente é clássico e acolhedor, convidando a refeições demoradas. É adequado a famílias, casais e grupos que procuram sabores autênticos da região. Pode provar pratos regionais clássicos, sobremesas tradicionais e partilhar uma refeição completa."
+},
+{
+"nome": "Restaurante Laranjeira",
+"cidade": "Viana do Castelo",
+"categoria": "restaurante",
+"morada": "Largo Vasco da Gama 13, 4900-539 Viana do Castelo",
+"latitude": 41.69342,
+"longitude": -8.82765,
+"preco_medio": 22,
+"descricao": "Situado numa zona central tranquila, serve cozinha portuguesa tradicional com foco em receitas de família. O ambiente é calmo e convidativo, sem pressas nem excessos. Funciona bem para casais, famílias e grupos que buscam uma refeição reconfortante. Pode desfrutar de pratos do dia ou da carta, petiscos regionais e um ambiente hospitaleiro."
+},
+{
+"nome": "Taberna do Valentim",
+"cidade": "Viana do Castelo",
+"categoria": "restaurante",
+"morada": "Rua da Bandeira 58, 4900-452 Viana do Castelo",
+"latitude": 41.69411,
+"longitude": -8.82618,
+"preco_medio": 20,
+"descricao": "Uma taberna com espírito tradicional centrada em petiscos, pratos minhotos e convívio descontraído. O ambiente é animado e próximo, ideal para conversas longas entre amigos. É indicado para grupos de amigos, casais e viajantes que gostam de espaços informais. Pode partilhar petiscos, provar vinhos da região e viver o ritmo animado da cidade."
+},
+{
+"nome": "Pastelaria Natário",
+"cidade": "Viana do Castelo",
+"categoria": "café",
+"morada": "Rua Manuel Espregueira 53, 4900-318 Viana do Castelo",
+"latitude": 41.69489,
+"longitude": -8.83042,
+"preco_medio": 5,
+"descricao": "Uma pastelaria clássica famosa pela doçaria tradicional vianense, incluindo as conhecidas Bolas de Berlim e especialidades locais. O ambiente é acolhedor e animado nas manhãs e tardes, com movimento constante. É excelente para famílias com crianças, casais e grupos para uma pausa doce. Pode tomar café, provar doces regionais e fazer uma paragem no passeio a pé."
+},
+{
+"nome": "Confeitaria Manuel Natário",
+"cidade": "Viana do Castelo",
+"categoria": "café",
+"morada": "Rua Sacadura Cabral 35, 4900-516 Viana do Castelo",
+"latitude": 41.69362,
+"longitude": -8.82912,
+"preco_medio": 5,
+"descricao": "Um espaço de pastelaria e café com tradição na cidade, onde a doçaria regional ocupa lugar de destaque. O ambiente é familiar e convidativo, ótimo para pequenos-almoços ou lanches. Adapta-se bem a famílias, casais e visitantes que querem conhecer os doces típicos. Pode degustar especialidades locais, pedir um chá ou café e descansar."
+},
+{
+"nome": "Café Lima",
+"cidade": "Viana do Castelo",
+"categoria": "café",
+"morada": "Praça da República 28, 4900-494 Viana do Castelo",
+"latitude": 41.69381,
+"longitude": -8.82874,
+"preco_medio": 4,
+"descricao": "Um café de referência no centro histórico com vista privilegiada para a praça e a vida urbana. O ambiente é clássico e movimentado, perfeito para observar o dia a passar. Serve bem casais, grupos e viajantes em busca de uma paragem central. Pode beber um café ou refresco, sentar-se na esplanada e acompanhar o movimento da praça."
+},
+{
+"nome": "Bar do Cais",
+"cidade": "Viana do Castelo",
+"categoria": "bar",
+"morada": "Rua da Riberia 12, 4900-362 Viana do Castelo",
+"latitude": 41.69215,
+"longitude": -8.83345,
+"preco_medio": 7,
+"descricao": "Um bar junto à zona ribeirinha do Lima com ambiente descontraído e ligação ao passeio fluvial. O ambiente é animado ao final da tarde e à noite, com música e convívio. É ideal para grupos de amigos, casais jovens e viajantes sociáveis. Pode pedir um copo, conversar à beira-rio e descontrair após um dia de passeios."
+},
+{
+"nome": "Igreja da Misericórdia de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "igreja",
+"morada": "Praça da República, 4900-494 Viana do Castelo",
+"latitude": 41.69368,
+"longitude": -8.82905,
+"preco_medio": 0,
+"descricao": "Destaca-se pela galeria renascentista com cariátides esculpidas e pela sua ligação à história assistencial da cidade. O ambiente é sereno e cultural, no centro de uma praça movimentada. É indicado para casais, famílias e entusiastas de arquitetura histórica. Pode observar os pormenores da fachada, visitar o interior e apreciar a harmonia do conjunto."
+},
+{
+"nome": "Igreja de Nossa Senhora da Agonia",
+"cidade": "Viana do Castelo",
+"categoria": "igreja",
+"morada": "Adro da Senhora da Agonia, 4900-565 Viana do Castelo",
+"latitude": 41.69012,
+"longitude": -8.83428,
+"preco_medio": 0,
+"descricao": "Uma igreja com forte simbolismo marítimo e devocional junto ao rio e ao oceano. O ambiente é tranquilo e inspirador, com espaço aberto no adro. Adapta-se bem a famílias, casais e visitantes interessados nas tradições locais. Pode visitar o templo, passear pelo adro e sentir a ligação da cidade ao mar."
+},
+{
+"nome": "Capela das Almas",
+"cidade": "Viana do Castelo",
+"categoria": "igreja",
+"morada": "Largo das Almas, 4900-482 Viana do Castelo",
+"latitude": 41.69534,
+"longitude": -8.82867,
+"preco_medio": 0,
+"descricao": "Um pequeno templo discreto inserido na malha urbana histórica, com traça simples e recolhida. O ambiente é calmo e silencioso, ideal para uma breve paragem contemplativa. É adequado a casais e caminhantes que exploram as ruas antigas. Pode entrar para um momento de sossego e continuar o percurso pelo centro."
+},
+{
+"nome": "Museu Municipal de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "museu",
+"morada": "Rua de São Pedro 64, 4900-476 Viana do Castelo",
+"latitude": 41.69471,
+"longitude": -8.82654,
+"preco_medio": 4,
+"descricao": "Um espaço cultural dedicado à memória, arte e identidade do concelho com exposições permanentes e temporárias. O ambiente é calmo e didático, favorecendo a leitura e a observação. Serve bem famílias, estudantes, casais e grupos interessados em cultura local. Pode percorrer as salas expositivas, conhecer episódios da história local e assistir a mostras temáticas."
+},
+{
+"nome": "Centro Cultural de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "atividade",
+"morada": "Rua de Frei Bartolomeu dos Mártires 164, 4900-377 Viana do Castelo",
+"latitude": 41.69148,
+"longitude": -8.83219,
+"preco_medio": 5,
+"descricao": "Um equipamento cultural moderno junto ao rio que acolhe exposições, espetáculos, conferências e oficinas. O ambiente é contemporâneo e dinâmico, com programação variada ao longo do ano. É indicado para casais, famílias com filhos mais velhos e grupos culturais. Pode assistir a eventos, visitar exposições e usufruir da frente ribeirinha."
+},
+{
+"nome": "Teatro Municipal Sá de Miranda",
+"cidade": "Viana do Castelo",
+"categoria": "atividade",
+"morada": "Praça da República 10, 4900-494 Viana do Castelo",
+"latitude": 41.69392,
+"longitude": -8.82852,
+"preco_medio": 12,
+"descricao": "Um teatro histórico no centro da cidade com programação de teatro, música, dança e artes performativas. O ambiente é elegante e cultural, ganhando vida especial nas noites de espetáculo. Recomenda-se a casais, grupos de amigos e apreciadores de artes cénicas. Pode assistir a peças e concertos e aproveitar a proximidade com cafés e restaurantes."
+},
+{
+"nome": "Jardim Marginal de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "parque",
+"morada": "Av. 25 de Abril, 4900-505 Viana do Castelo",
+"latitude": 41.69045,
+"longitude": -8.83389,
+"preco_medio": 0,
+"descricao": "Um passeio ribeirinho plano e extenso ao longo do estuário do rio Lima, ideal para caminhadas e lazer. O ambiente é aberto, arejado e familiar, com vistas sobre a ponte e a margem oposta. É perfeito para famílias com crianças, casais, ciclistas e caminhantes. Pode caminhar ou pedalar junto à água, relaxar nos relvados e observar aves."
+},
+{
+"nome": "Monte de Santa Luzia",
+"cidade": "Viana do Castelo",
+"categoria": "miradouro",
+"morada": "Estrada de Santa Luzia, 4900-532 Viana do Castelo",
+"latitude": 41.70165,
+"longitude": -8.83512,
+"preco_medio": 0,
+"descricao": "Uma elevação icónica sobranceira à cidade que oferece panoramas abrangentes sobre o rio Lima, o vale e o oceano. O ambiente é amplo e sereno, com ar puro e espaços abertos para circular. Adapta-se bem a famílias, casais e grupos que procuram paisagens grandiosas. Pode apreciar as vistas de vários ângulos, passear pelos caminhos envolventes e tirar fotografias."
+},
+{
+"nome": "Miradouro do Monte da Meadela",
+"cidade": "Viana do Castelo",
+"categoria": "miradouro",
+"morada": "Rua do Monte da Meadela, 4900-241 Meadela, Viana do Castelo",
+"latitude": 41.70984,
+"longitude": -8.80412,
+"preco_medio": 0,
+"descricao": "Um ponto elevado na freguesia da Meadela com perspetivas sobre a zona oriental do concelho e o vale do Lima. O ambiente é sossegado e natural, longe da agitação do centro. É indicado para casais, caminhantes e quem procura vistas tranquilas. Pode contemplar a paisagem, respirar ar fresco e fazer uma pausa ao ar livre."
+},
+{
+"nome": "Ponte Eiffel",
+"cidade": "Viana do Castelo",
+"categoria": "monumento",
+"morada": "Av. 25 de Abril, 4900-505 Viana do Castelo",
+"latitude": 41.69182,
+"longitude": -8.82465,
+"preco_medio": 0,
+"descricao": "Uma ponte metálica histórica de dois tabuleiros que cruza o rio Lima, ligando as margens com silhueta inconfundível. O ambiente é panorâmico e envolvente, sobretudo quando o rio reflete a luz do dia. Serve bem casais, famílias e entusiastas de engenharia e fotografia. Pode atravessar a pé ou de veículo, admirar a estrutura metálica e fotografar o rio."
+},
+{
+"nome": "Casa dos Nichos",
+"cidade": "Viana do Castelo",
+"categoria": "monumento",
+"morada": "Rua de São Pedro 42, 4900-476 Viana do Castelo",
+"latitude": 41.69462,
+"longitude": -8.82689,
+"preco_medio": 0,
+"descricao": "Um edifício histórico de traça antiga com nichos e elementos arquitetónicos que enriquecem o percurso pelo centro. O ambiente é tranquilo e cultural, inserido numa rua tradicional. É adequado a casais e visitantes interessados em arquitetura e história urbana. Pode observar a fachada, percorrer a rua a pé e combinar com outras visitas próximas."
+},
+{
+"nome": "Clube de Vela de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "atividade",
+"morada": "Doca de Recreio, 4900-347 Viana do Castelo",
+"latitude": 41.69112,
+"longitude": -8.83698,
+"preco_medio": 25,
+"descricao": "Um espaço náutico junto à marina vocacionado para a vela e atividades no rio Lima e no mar. O ambiente é ativo e desportivo, com espírito de mar e convívio náutico. É indicado para jovens, grupos, famílias ativas e iniciantes em desportos aquáticos. Pode experimentar aulas de vela, acompanhar regatas e desfrutar da frente de água."
+},
+{
+"nome": "Restaurante Tia Júlia",
+"cidade": "Viana do Castelo",
+"categoria": "restaurante",
+"morada": "Rua da Capela 18, 4900-471 Viana do Castelo",
+"latitude": 41.69435,
+"longitude": -8.82781,
+"preco_medio": 23,
+"descricao": "Um espaço de cozinha regional minhota focado em sabores tradicionais e porções generosas. O ambiente é familiar e acolhedor, com trato próximo e ritmo descontraído. Funciona bem para famílias, casais e grupos que procuram comida portuguesa autêntica. Pode provar pratos típicos da região, acompanhar com vinho da casa e desfrutar de um almoço ou jantar tranquilo."
+},
+{
+"nome": "Restaurante Flor do Lima",
+"cidade": "Viana do Castelo",
+"categoria": "restaurante",
+"morada": "Rua de Santa Maria 49, 4900-519 Viana do Castelo",
+"latitude": 41.69328,
+"longitude": -8.82841,
+"preco_medio": 25,
+"descricao": "Localizado perto do centro histórico, aposta na cozinha tradicional portuguesa com opções de peixe e carne. O ambiente é sossegado e convidativo, adequado a refeições em família ou a dois. Recomenda-se a casais, famílias e viajantes que apreciam gastronomia sem pressas. Pode escolher pratos da cozinha local, saborear sobremesas tradicionais e relaxar à mesa."
+},
+{
+"nome": "Café Santa Luzia",
+"cidade": "Viana do Castelo",
+"categoria": "café",
+"morada": "Estrada de Santa Luzia, 4900-532 Viana do Castelo",
+"latitude": 41.70095,
+"longitude": -8.83478,
+"preco_medio": 5,
+"descricao": "Um café junto ao monte ideal para repor energias antes ou depois de explorar os miradouros e trilhos. O ambiente é descontraído e luminoso, com vista aberta sobre a paisagem envolvente. É indicado para famílias, casais e caminhantes que sobem ao monte. Pode tomar um café, comer um lanche leve e aproveitar a brisa das alturas."
+},
+{
+"nome": "Café do Cais",
+"cidade": "Viana do Castelo",
+"categoria": "café",
+"morada": "Rua da Riberia 4, 4900-362 Viana do Castelo",
+"latitude": 41.69228,
+"longitude": -8.83312,
+"preco_medio": 5,
+"descricao": "Situado junto à zona ribeirinha, oferece uma pausa agradável com vista para o rio e o passeio marítimo-fluvial. O ambiente é calmo durante o dia e mais animado ao entardecer. Serve bem casais, famílias e quem caminha pela margem do Lima. Pode beber um café ou sumo, relaxar na esplanada e observar a movimentação junto à água."
+},
+{
+"nome": "Bar Praça",
+"cidade": "Viana do Castelo",
+"categoria": "bar",
+"morada": "Praça da República 19, 4900-494 Viana do Castelo",
+"latitude": 41.69379,
+"longitude": -8.82882,
+"preco_medio": 7,
+"descricao": "Um bar central junto à praça principal com ambiente jovem e descontraído para o fim de tarde e noite. O ambiente é animado e social, favorecendo o convívio entre visitantes e locais. É ótimo para grupos de amigos, casais e viajantes que querem sair à noite. Pode pedir cocktails ou cervejas artesanais, conversar e aproveitar o centro da cidade."
+},
+{
+"nome": "Praia de Carreço",
+"cidade": "Viana do Castelo",
+"categoria": "praia",
+"morada": "Rua da Praia de Carreço, 4900-141 Carreço, Viana do Castelo",
+"latitude": 41.74128,
+"longitude": -8.87645,
+"preco_medio": 0,
+"descricao": "Uma praia costeira a norte da cidade marcada por afloramentos rochosos, dunas e águas atlânticas vivas. O ambiente é natural e menos massificado, convidando ao contacto com a costa. É indicado para casais, famílias e exploradores do litoral minhoto. Pode caminhar pela areia, observar as formações rochosas e desfrutar do som das ondas."
+},
+{
+"nome": "Praia de Darque",
+"cidade": "Viana do Castelo",
+"categoria": "praia",
+"morada": "Av. do Cabedelo, 4935-174 Darque, Viana do Castelo",
+"latitude": 41.67892,
+"longitude": -8.82615,
+"preco_medio": 0,
+"descricao": "Uma zona balnear junto à margem sul do estuário e ao litoral, com ambiente aberto e ventos frequentes. O ambiente é descontraído e familiar, muito procurado para dias de sol e atividades ao ar livre. Adapta-se bem a famílias, casais e praticantes de desportos de vento e mar. Pode passear junto ao areal, apanhar sol e observar a paisagem costeira."
+},
+{
+"nome": "Parque da Cidade de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "parque",
+"morada": "Rua de São João, 4900-462 Viana do Castelo",
+"latitude": 41.69615,
+"longitude": -8.82348,
+"preco_medio": 0,
+"descricao": "Um espaço verde urbano pensado para o lazer quotidiano, exercício ligeiro e convívio ao ar livre. O ambiente é tranquilo e acolhedor, com zonas sombreadas e percursos pedonais. É ideal para famílias com crianças, casais e moradores ou visitantes que procuram sossego. Pode caminhar pelos trilhos, relaxar no relvado e passar uma tarde calma."
+},
+{
+"nome": "Mercado de Levante da Meadela",
+"cidade": "Viana do Castelo",
+"categoria": "mercado",
+"morada": "Rua da Feira, 4900-228 Meadela, Viana do Castelo",
+"latitude": 41.70642,
+"longitude": -8.81235,
+"preco_medio": 0,
+"descricao": "Uma feira tradicional com bancas de vestuário, utilidades, produtos agrícolas e sabores típicos do Minho. O ambiente é popular, colorido e animado, com intensa interação local. Serve bem famílias, grupos e viajantes interessados em feiras tradicionais portuguesas. Pode passear entre as bancas, descobrir produtos locais e viver uma manhã animada."
+},
+{
+"nome": "Igreja de São Domingos",
+"cidade": "Viana do Castelo",
+"categoria": "igreja",
+"morada": "Largo de São Domingos, 4900-530 Viana do Castelo",
+"latitude": 41.69495,
+"longitude": -8.82732,
+"preco_medio": 0,
+"descricao": "Um templo histórico integrado na zona antiga da cidade com elementos artísticos e valor patrimonial. O ambiente é sereno e de recolhimento, contrastando com o movimento das ruas próximas. É indicado para casais, famílias e apreciadores de história e arte religiosa. Pode visitar o interior, apreciar os detalhes decorativos e fazer uma pausa calma."
+},
+{
+"nome": "Miradouro da Senhora da Agonia",
+"cidade": "Viana do Castelo",
+"categoria": "miradouro",
+"morada": "Adro da Senhora da Agonia, 4900-565 Viana do Castelo",
+"latitude": 41.69025,
+"longitude": -8.83452,
+"preco_medio": 0,
+"descricao": "Oferece vista aberta sobre o rio Lima, o porto e a linha de costa junto à zona histórica. O ambiente é calmo e marítimo, com brisa fresca e luz suave ao entardecer. Adapta-se bem a casais, famílias e caminhantes que percorrem a frente ribeirinha. Pode observar os barcos, contemplar a paisagem e relaxar no adro."
+},
+{
+"nome": "Passeio de Barco no Rio Lima",
+"cidade": "Viana do Castelo",
+"categoria": "atividade",
+"morada": "Cais da Ribeira, 4900-362 Viana do Castelo",
+"latitude": 41.69198,
+"longitude": -8.83285,
+"preco_medio": 15,
+"descricao": "Um percurso fluvial tranquilo pelo rio Lima que permite ver a cidade, as pontes e as margens a partir da água. O ambiente é relaxante e panorâmico, com ritmo suave e ar puro. É ótimo para casais, famílias e grupos que querem uma perspetiva diferente de Viana do Castelo. Pode embarcar no cais, fotografar a cidade a partir do rio e desfrutar do passeio."
+},
+{
+"nome": "Centro de Interpretação Ambiental de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "museu",
+"morada": "Av. do Cabedelo, 4935-174 Darque, Viana do Castelo",
+"latitude": 41.68124,
+"longitude": -8.82789,
+"preco_medio": 3,
+"descricao": "Um espaço educativo dedicado à biodiversidade costeira, dunas e ecossistemas da foz do Lima e do litoral. O ambiente é calmo e pedagógico, com informação acessível e contacto com a natureza. Serve bem famílias com crianças, escolas, casais e amantes de natureza. Pode conhecer os ecossistemas locais, participar em atividades educativas e explorar a zona envolvente."
+},
+{
+"nome": "Casa de Santa Luzia",
+"cidade": "Viana do Castelo",
+"categoria": "monumento",
+"morada": "Estrada de Santa Luzia, 4900-532 Viana do Castelo",
+"latitude": 41.70128,
+"longitude": -8.83545,
+"preco_medio": 0,
+"descricao": "Um edifício com presença marcante no monte de Santa Luzia que compõe o cenário arquitetónico das alturas. O ambiente é sereno e panorâmico, rodeado por vegetação e vistas amplas. É adequado a casais, famílias e caminhantes que sobem ao monte. Pode apreciar a arquitetura no contexto da encosta e prosseguir o passeio pelos miradouros."
+},
+{
+"nome": "Restaurante A Tasquinha",
+"cidade": "Viana do Castelo",
+"categoria": "restaurante",
+"morada": "Rua de São Pedro 21, 4900-476 Viana do Castelo",
+"latitude": 41.69451,
+"longitude": -8.82715,
+"preco_medio": 19,
+"descricao": "Uma tasca tradicional com alma minhota focada em pratos simples, bem temperados e receitas caseiras. O ambiente é descontraído e autêntico, com proximidade entre equipa e clientes. É indicado para grupos de amigos, casais e viajantes que procuram comida tradicional sem formalismos. Pode saborear pratos do dia, petiscos regionais e acompanhar com vinho verde."
+},
+{
+"nome": "Café do Teatro",
+"cidade": "Viana do Castelo",
+"categoria": "café",
+"morada": "Praça da República 12, 4900-494 Viana do Castelo",
+"latitude": 41.69395,
+"longitude": -8.82845,
+"preco_medio": 5,
+"descricao": "Situado junto ao teatro municipal, é uma paragem convidativa antes ou depois de espetáculos ou passeios no centro. O ambiente é cultural e acolhedor, com movimento agradável ao longo do dia e à noite. Adapta-se bem a casais, grupos e espectadores culturais. Pode tomar um café ou bebida, conversar e desfrutar do ambiente central."
+},
+{
+"nome": "Bar Ribeirinho",
+"cidade": "Viana do Castelo",
+"categoria": "bar",
+"morada": "Rua da Riberia 20, 4900-362 Viana do Castelo",
+"latitude": 41.69205,
+"longitude": -8.83372,
+"preco_medio": 7,
+"descricao": "Um bar junto ao rio Lima com clima descontraído para desfrutar do fim de tarde ou da noite em boa companhia. O ambiente é animado e acolhedor, com música ambiente e convívio fácil. É ideal para grupos de amigos, casais e visitantes que apreciam a zona ribeirinha. Pode pedir uma bebida, relaxar após passear e conversar num espaço informal."
+},
+{
+"nome": "Trilho das Dunas de Viana do Castelo",
+"cidade": "Viana do Castelo",
+"categoria": "atividade",
+"morada": "Av. do Atlântico, 4900-350 Viana do Castelo",
+"latitude": 41.69485,
+"longitude": -8.84152,
+"preco_medio": 0,
+"descricao": "Um percurso pedestre junto ao sistema dunar e à linha de costa que liga trechos de praia e vegetação marítima. O ambiente é natural e revigorante, com brisa do mar e horizontes abertos. Serve bem casais, famílias ativas e caminhantes que gostam de natureza costeira. Pode caminhar ao ar livre, observar a flora dunar e desfrutar da proximidade do oceano."
+}
+]

@@ -1,0 +1,502 @@
+[
+{
+"nome": "Praia Dona Ana",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Estrada da Ponta da Piedade, 8600-568 Lagos",
+"latitude": 37.09193,
+"longitude": -8.66942,
+"preco_medio": 0,
+"descricao": "Uma das praias mais emblemáticas do Algarve, marcada por arribas douradas, águas transparentes e formações rochosas esculpidas pelo mar. O ambiente é animado durante a época balnear, mantendo recantos abrigados ideais para relaxar ao sol. É indicada para famílias, casais e viajantes que procuram um cenário costeiro fotogénico. Pode nadar em águas calmas, estender a toalha no areal e explorar as falésias a pé."
+},
+{
+"nome": "Praia do Pinhão",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Rua do Pinhão, 8600-733 Lagos",
+"latitude": 37.09562,
+"longitude": -8.66985,
+"preco_medio": 0,
+"descricao": "Pequena enseada resgatada por encostas calcárias, acessível por escadaria a partir do bairro histórico. Apresenta um ambiente mais calmo e recolhido do que outras praias da cidade, perfeito para quem prefere sossego. É excelente para casais e banhistas que valorizam águas límpidas e um ambiente intimista. Pode mergulhar com máscara, ler à beira-mar e contemplar o contraste entre a rocha e o Atlântico."
+},
+{
+"nome": "Meia Praia",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Estrada da Meia Praia, 8600-315 Lagos",
+"latitude": 37.11645,
+"longitude": -8.65421,
+"preco_medio": 0,
+"descricao": "Um extenso areal dourado que se prolonga pela baía de Lagos em direção à ria de Alvor. O ambiente varia entre zonas animadas junto aos apoios de praia e trechos amplos e tranquilos para longas caminhadas. É muito recomendada para famílias com crianças, grupos de amigos e praticantes de desportos náuticos. Pode fazer caminhadas junto à água, experimentar windsurf ou paddle e aproveitar dias inteiros ao ar livre."
+},
+{
+"nome": "Praia de Porto de Mós",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Estrada de Porto de Mós, 8600-514 Lagos",
+"latitude": 37.08475,
+"longitude": -8.68814,
+"preco_medio": 0,
+"descricao": "Praia ampla flanqueada por arribas altas e uma frente marítima com restaurantes e esplanadas. O ambiente é descontraído e convidativo, com ondulação que agrada a quem procura algum dinamismo sem perder conforto. É indicada para famílias, casais e amantes de caminhadas costeiras. Pode dar longos passeios no areal, banhar-se no oceano e almoçar com vista para o mar."
+},
+{
+"nome": "Praia da Batata",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Largo da Fortaleza, 8600-515 Lagos",
+"latitude": 37.09891,
+"longitude": -8.66873,
+"preco_medio": 0,
+"descricao": "Pequena praia urbana junto à muralha e à foz da ribeira de Bensafrim, muito próxima do centro histórico. O ambiente é prático e animado, com fácil acesso a partir da zona antiga da cidade. É adequada para quem faz uma pausa durante o passeio urbano, casais e famílias com crianças mais velhas. Pode apanhar sol junto às formações rochosas, observar os barcos a passar e caminhar até aos miradouros vizinhos."
+},
+{
+"nome": "Praia dos Estudantes",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Rua dos Estudantes, 8600-733 Lagos",
+"latitude": 37.09724,
+"longitude": -8.66918,
+"preco_medio": 0,
+"descricao": "Enseada pitoresca célebre pela ponte de pedra em arco que liga dois afloramentos rochosos sobre o mar. O ambiente é vibrante e fotogénico, atraindo curiosos e banhistas ao longo do dia. É indicada para casais, jovens e famílias que gostam de cenários naturais singulares. Pode atravessar a ponte rochosa na maré baixa, nadar em águas cristalinas e tirar fotografias das arribas."
+},
+{
+"nome": "Praia de São Roque",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Estrada da Meia Praia, 8600-315 Lagos",
+"latitude": 37.11082,
+"longitude": -8.66094,
+"preco_medio": 0,
+"descricao": "Trecho ocidental da Meia Praia, de acesso cómodo e rodeado por dunas e vegetação costeira. O ambiente é mais sereno e familiar do que no núcleo urbano, convidando a estadias prolongadas. É ideal para famílias com crianças e casais que procuram espaço e tranquilidade. Pode descansar no areal, brincar junto à rebentação suave e caminhar pelo passadiço dunar."
+},
+{
+"nome": "Praia do Canavial",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Estrada da Ponta da Piedade, 8600-568 Lagos",
+"latitude": 37.08512,
+"longitude": -8.67589,
+"preco_medio": 0,
+"descricao": "Praia mais resguardada e menos concorrida, emoldurada por falésias escarpadas a poente da Ponta da Piedade. O ambiente é calmo e natural, ideal para quem prefere escapar às multidões. É indicada para casais e caminhantes experientes que apreciam paisagens selvagens. Pode desfrutar do silêncio do mar, caminhar pelas trilhas no topo das arribas e observar a natureza costeira."
+},
+{
+"nome": "Praia do Burgau",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Rua da Praia, 8650-059 Burgau, Lagos",
+"latitude": 37.07158,
+"longitude": -8.77362,
+"preco_medio": 0,
+"descricao": "Pequena praia abrigada num vale piscatório com casas caiadas encostadas à encosta. O ambiente é acolhedor, familiar e tradicional, com ritmo pausado ao longo do dia. É excelente para famílias com crianças, casais e visitantes que buscam autenticidade algarvia. Pode tomar banho em águas abrigadas, passear pelas ruelas da aldeia piscatória e petiscar junto ao areal."
+},
+{
+"nome": "Praia da Luz",
+"cidade": "Lagos",
+"categoria": "praia",
+"morada": "Avenida dos Pescadores, 8600-156 Praia da Luz, Lagos",
+"latitude": 37.08634,
+"longitude": -8.72947,
+"preco_medio": 0,
+"descricao": "Baía arenosa com calçadão marítimo, palmeiras e uma formação rochosa escura marcante na extremidade poente. O ambiente é animado e familiar, com serviços acessíveis e clima descontraído. É indicada para famílias, casais e grupos que procuram conforto e animação balnear. Pode caminhar pelo passeio marítimo, praticar desportos aquáticos e relaxar na areia."
+},
+{
+"nome": "Igreja de Santo António",
+"cidade": "Lagos",
+"categoria": "igreja",
+"morada": "Rua General Andrade e Sousa, 8600-709 Lagos",
+"latitude": 37.10085,
+"longitude": -8.66964,
+"preco_medio": 4,
+"descricao": "Templo barroco do século XVIII célebre pela riqueza deslumbrante da talha dourada que cobre paredes e altares. O ambiente é solene, silencioso e contemplativo, convidando a uma observação pausada dos detalhes artísticos. É indicada para casais, viajantes culturais e famílias com interesse em história e arte sacra. Pode admirar os painéis de azulejos, observar os motivos escultóricos barrocos e conhecer a história do templo."
+},
+{
+"nome": "Igreja de Santa Maria de Lagos",
+"cidade": "Lagos",
+"categoria": "igreja",
+"morada": "Praça Infante Dom Henrique, 8600-758 Lagos",
+"latitude": 37.10032,
+"longitude": -8.66845,
+"preco_medio": 0,
+"descricao": "Igreja matriz reconstruída após o terramoto de 1755, situada numa das praças mais emblemáticas do centro histórico. O ambiente é sereno e tradicional, oferecendo uma pausa tranquila no meio do passeio pela cidade. É adequada para visitantes culturais, casais e famílias que apreciam o património religioso local. Pode visitar o interior sóbrio e luminoso, apreciar o altar-mor e explorar a praça envolvente."
+},
+{
+"nome": "Igreja de São Sebastião",
+"cidade": "Lagos",
+"categoria": "igreja",
+"morada": "Largo de São Sebastião, 8600-604 Lagos",
+"latitude": 37.10348,
+"longitude": -8.67291,
+"preco_medio": 0,
+"descricao": "Templo setecentista erguido num ponto elevado da cidade, com traça barroca e ossário no interior. O ambiente é recolhido e pacífico, ideal para quem procura um espaço histórico longe do bulício comercial. É indicada para viajantes interessados em arquitetura religiosa e história local. Pode percorrer a nave principal, conhecer o espaço do ossário e desfrutar da tranquilidade do largo."
+},
+{
+"nome": "Ermida de Nossa Senhora dos Remédios",
+"cidade": "Lagos",
+"categoria": "igreja",
+"morada": "Rua dos Remédios, 8600-742 Lagos",
+"latitude": 37.10219,
+"longitude": -8.67082,
+"preco_medio": 0,
+"descricao": "Pequena ermida histórica integrada no tecido urbano antigo de Lagos, marcada pela simplicidade e devoção local. O ambiente é íntimo e calmo, perfeito para um momento breve de recolhimento. É indicada para casais e caminhantes que exploram as ruas históricas a pé. Pode observar a arquitetura tradicional, apreciar os elementos devocionais e prosseguir o percurso pedestre."
+},
+{
+"nome": "Mercado de Escravos",
+"cidade": "Lagos",
+"categoria": "monumento",
+"morada": "Praça Infante Dom Henrique, 8600-758 Lagos",
+"latitude": 37.10018,
+"longitude": -8.66812,
+"preco_medio": 3,
+"descricao": "Edifício histórico do século XV ligado à época dos Descobrimentos e à memória do tráfico atlântico de escravizados. O ambiente é sóbrio, reflexivo e educativo, promovendo uma leitura crítica e informada do passado. É indicado para adultos, jovens e famílias com filhos mais velhos interessados em história. Pode visitar as salas expositivas, ler os painéis explicativos e refletir sobre este capítulo histórico."
+},
+{
+"nome": "Muralhas e Portas de São Gonçalo",
+"cidade": "Lagos",
+"categoria": "monumento",
+"morada": "Rua da Porta de São Gonçalo, 8600-725 Lagos",
+"latitude": 37.10265,
+"longitude": -8.66894,
+"preco_medio": 0,
+"descricao": "Vestígios das antigas fortificações defensivas de Lagos que delimitam o núcleo histórico e evocam o passado militar da cidade. O ambiente é histórico e convidativo ao passeio a pé por ruelas empedradas. É indicado para famílias, casais e entusiastas de património arquitetónico. Pode caminhar junto aos panos de muralha, observar os detalhes da pedra e fotografar a malha urbana."
+},
+{
+"nome": "Castelo dos Governadores",
+"cidade": "Lagos",
+"categoria": "monumento",
+"morada": "Rua Silva Lopes, 8600-749 Lagos",
+"latitude": 37.10054,
+"longitude": -8.66912,
+"preco_medio": 0,
+"descricao": "Antiga estrutura defensiva medieval e renascentista ligada ao governo da praça de Lagos e às campanhas marítimas. O ambiente é histórico e evocativo, inserido no coração antigo da cidade. É indicado para viajantes culturais, casais e famílias que gostam de descobrir marcos históricos. Pode observar a fachada e os elementos fortificados e integrar a visita num roteiro a pé."
+},
+{
+"nome": "Farol da Ponta da Piedade",
+"cidade": "Lagos",
+"categoria": "monumento",
+"morada": "Estrada da Ponta da Piedade, 8600-568 Lagos",
+"latitude": 37.08064,
+"longitude": -8.66853,
+"preco_medio": 0,
+"descricao": "Farol emblemático instalado sobre as falésias calcárias da Ponta da Piedade, orientando a navegação na costa algarvia. O ambiente é panorâmico, revigorante e muitas vezes romântico ao entardecer com a brisa marítima. É indicado para casais, famílias e fotógrafos apaixonados por paisagens costeiras. Pode admirar a torre do farol, percorrer os caminhos junto às arribas e assistir ao pôr do sol."
+},
+{
+"nome": "Centro Cultural de Lagos",
+"cidade": "Lagos",
+"categoria": "museu",
+"morada": "Rua Lançarote de Freitas 42, 8600-607 Lagos",
+"latitude": 37.10142,
+"longitude": -8.67125,
+"preco_medio": 3,
+"descricao": "Espaço cultural instalado num antigo convento que acolhe exposições de arte contemporânea, fotografia e programação multidisciplinar. O ambiente é tranquilo, criativo e inspirador, ideal para uma pausa cultural no centro. É indicado para casais, grupos e visitantes com gosto por artes visuais e exposições. Pode percorrer as galerias de exposição temporária, participar em iniciativas culturais e conhecer a arquitetura do edifício."
+},
+{
+"nome": "Museu da Cera dos Descobrimentos",
+"cidade": "Lagos",
+"categoria": "museu",
+"morada": "Rua Doutor Faria e Silva 24, 8600-655 Lagos",
+"latitude": 37.10178,
+"longitude": -8.66988,
+"preco_medio": 6,
+"descricao": "Espaço expositivo dedicado a figuras históricas ligadas à expansão marítima portuguesa através de esculturas de cera e cenários temáticos. O ambiente é descontraído e didático, facilitando o contacto visual com personagens do passado. É especialmente indicado para famílias com crianças e grupos que procuram uma visita acessível e leve. Pode observar as figuras em tamanho real, acompanhar as histórias narradas e tirar fotografias."
+},
+{
+"nome": "Miradouro da Ponta da Piedade",
+"cidade": "Lagos",
+"categoria": "miradouro",
+"morada": "Estrada da Ponta da Piedade, 8600-568 Lagos",
+"latitude": 37.08115,
+"longitude": -8.66902,
+"preco_medio": 0,
+"descricao": "Ponto panorâmico sobre um conjunto dramático de arribas, grutas, agulhas rochosas e águas azul-turquesa. O ambiente é deslumbrante e frequentemente romântico nas primeiras horas da manhã ou ao fim da tarde. É indicado para casais, famílias e amantes de fotografia e natureza. Pode contemplar o horizonte atlântico, descer os degraus junto às formações rochosas e apreciar a vista."
+},
+{
+"nome": "Miradouro da Praia do Camilo",
+"cidade": "Lagos",
+"categoria": "miradouro",
+"morada": "Estrada da Ponta da Piedade, 8600-568 Lagos",
+"latitude": 37.08862,
+"longitude": -8.66891,
+"preco_medio": 0,
+"descricao": "Varanda natural no topo da falésia que oferece uma perspetiva privilegiada sobre a enseada e o recorte rochoso da costa. O ambiente é cénico e revigorante, com vista aberta sobre o oceano. É indicado para casais, caminhantes e famílias que procuram vistas memoráveis. Pode observar a cor da água a partir do alto, respirar o ar marítimo e registar fotografias panorâmicas."
+},
+{
+"nome": "Miradouro de Porto de Mós",
+"cidade": "Lagos",
+"categoria": "miradouro",
+"morada": "Estrada de Porto de Mós, 8600-514 Lagos",
+"latitude": 37.08295,
+"longitude": -8.69148,
+"preco_medio": 0,
+"descricao": "Miradouro costeiro a poente de Lagos com vista ampla sobre a praia, as arribas e a linha do horizonte. O ambiente é sereno e arejado, ideal para desacelerar longe do centro urbano. É indicado para casais e viajantes que gostam de percursos panorâmicos de carro ou a pé. Pode apreciar o pôr do sol sobre o mar, observar a costa e relaxar com a paisagem."
+},
+{
+"nome": "Miradouro da Meia Praia",
+"cidade": "Lagos",
+"categoria": "miradouro",
+"morada": "Estrada da Meia Praia, 8600-315 Lagos",
+"latitude": 37.11492,
+"longitude": -8.65674,
+"preco_medio": 0,
+"descricao": "Ponto de observação elevado com vista abrangente sobre o extenso areal da Meia Praia e a baía de Lagos. O ambiente é aberto e luminoso, com brisa suave vinda do Atlântico. É indicado para famílias, casais e caminhantes ao longo do litoral. Pode contemplar a extensão da praia, avistar embarcações ao largo e desfrutar da amplitude visual."
+},
+{
+"nome": "Mercado Municipal de Lagos",
+"cidade": "Lagos",
+"categoria": "mercado",
+"morada": "Avenida dos Descobrimentos, 8600-645 Lagos",
+"latitude": 37.10468,
+"longitude": -8.67042,
+"preco_medio": 0,
+"descricao": "Mercado tradicional de dois pisos onde se reúnem bancas de peixe fresco, marisco, hortícolas, frutas e especialidades regionais. O ambiente é animado, autêntico e cheio de vida, especialmente durante a manhã. É indicado para famílias, casais e amantes de gastronomia local. Pode escolher produtos frescos, provar sabores algarvios e subir ao terraço para aproveitar a vista sobre a cidade."
+},
+{
+"nome": "Mercado de Levante de Lagos",
+"cidade": "Lagos",
+"categoria": "mercado",
+"morada": "Rua das Hortas, 8600-315 Lagos",
+"latitude": 37.10894,
+"longitude": -8.66518,
+"preco_medio": 0,
+"descricao": "Feira semanal ao ar livre com bancas de vestuário, calçado, artesanato, produtos agrícolas e artigos do quotidiano. O ambiente é movimentado, popular e descontraído, com pregões e convívio local. É indicado para grupos, famílias e visitantes que gostam de feiras tradicionais. Pode passear entre as bancas, procurar lembranças ou artigos úteis e sentir o pulso do comércio local."
+},
+{
+"nome": "Jardim da Constituição",
+"cidade": "Lagos",
+"categoria": "parque",
+"morada": "Avenida dos Descobrimentos, 8600-645 Lagos",
+"latitude": 37.10382,
+"longitude": -8.67164,
+"preco_medio": 0,
+"descricao": "Jardim urbano arborizado junto à frente ribeirinha e ao centro, com sombras agradáveis e zonas de estar. O ambiente é calmo e familiar, perfeito para repousar após caminhar pela cidade. É indicado para famílias com crianças, casais e idosos que procuram sombra e sossego. Pode ler num banco à sombra, passear pelos caminhos ajardinados e observar o movimento ribeirinho."
+},
+{
+"nome": "Parque Zoológico de Lagos",
+"cidade": "Lagos",
+"categoria": "parque",
+"morada": "Sítio do Figueiral, 8600-140 Barão de São João, Lagos",
+"latitude": 37.13624,
+"longitude": -8.78645,
+"preco_medio": 18,
+"descricao": "Parque botânico e zoológico com centenas de espécies de aves, mamíferos e plantas num percurso rodeado de natureza. O ambiente é educativo, familiar e descontraído, com trilhos agradáveis ao ar livre. É ideal para famílias com crianças e grupos interessados em vida animal e botânica. Pode percorrer os habitats, assistir a alimentações orientadas e fazer uma pausa na zona de piquenique."
+},
+{
+"nome": "Mata Nacional de Barão de São João",
+"cidade": "Lagos",
+"categoria": "parque",
+"morada": "Estrada Florestal, 8600-140 Barão de São João, Lagos",
+"latitude": 37.14582,
+"longitude": -8.79512,
+"preco_medio": 0,
+"descricao": "Área florestal extensa com pinheiros, sobreiros e trilhos pedestres e cicláveis em pleno interior do concelho. O ambiente é tranquilo, natural e revigorante, longe do ambiente balnear. É indicado para casais, grupos ativos e famílias que apreciam natureza e caminhadas. Pode fazer percursos pedestres, andar de bicicleta de montanha e observar a fauna e flora locais."
+},
+{
+"nome": "Restaurante Dom Sebastião",
+"cidade": "Lagos",
+"categoria": "restaurante",
+"morada": "Rua 25 de Abril 20, 8600-656 Lagos",
+"latitude": 37.10114,
+"longitude": -8.67028,
+"preco_medio": 35,
+"descricao": "Restaurante tradicional no centro histórico dedicado à cozinha portuguesa e algarvia, com peixe fresco e pratos de tacho. O ambiente é acolhedor, clássico e animado à hora das refeições. É indicado para casais, famílias e grupos que valorizam cozinha regional autêntica. Pode saborear especialidades de peixe e marisco, acompanhar com vinhos portugueses e desfrutar do serviço atencioso."
+},
+{
+"nome": "Restaurante Nah Nah Bah",
+"cidade": "Lagos",
+"categoria": "restaurante",
+"morada": "Rua das Portas de Portugal 36, 8600-699 Lagos",
+"latitude": 37.10234,
+"longitude": -8.67185,
+"preco_medio": 26,
+"descricao": "Espaço descontraído com inspiração em comida de rua e sabores criativos, servindo hambúrgueres artesanais e petiscos saborosos. O ambiente é jovem, vibrante e informal, com decoração colorida e energia contagiante. É indicado para grupos de amigos, casais e famílias com jovens que gostam de refeições informais. Pode partilhar petiscos, experimentar combinações de sabores ousadas e desfrutar de um jantar descontraído."
+},
+{
+"nome": "Restaurante O Camilo",
+"cidade": "Lagos",
+"categoria": "restaurante",
+"morada": "Praia do Camilo, 8600-568 Lagos",
+"latitude": 37.08915,
+"longitude": -8.66912,
+"preco_medio": 40,
+"descricao": "Restaurante panorâmico junto à falésia da Praia do Camilo, especializado em peixe grelhado, marisco e pratos do mar. O ambiente é luminoso e cénico, com vista aberta sobre o azul do Atlântico. É indicado para casais e famílias que procuram uma refeição memorável à beira-mar. Pode almoçar com vista para as arribas, provar peixe fresco do dia e relaxar após um passeio costeiro."
+},
+{
+"nome": "Restaurante Casa do Pintor",
+"cidade": "Lagos",
+"categoria": "restaurante",
+"morada": "Rua da Oliveira 65, 8600-716 Lagos",
+"latitude": 37.10165,
+"longitude": -8.67241,
+"preco_medio": 32,
+"descricao": "Restaurante acolhedor numa rua estreita do centro histórico, com carta de inspiração mediterrânica e atenção ao detalhe. O ambiente é intimista, charmoso e muitas vezes romântico ao jantar. É indicado para casais e pequenos grupos que apreciam boa mesa num espaço recolhido. Pode desfrutar de pratos elaborados, harmonizar com vinhos selecionados e passar uma noite tranquila."
+},
+{
+"nome": "Restaurante Adega da Marina",
+"cidade": "Lagos",
+"categoria": "restaurante",
+"morada": "Marina de Lagos, 8600-315 Lagos",
+"latitude": 37.11245,
+"longitude": -8.66682,
+"preco_medio": 30,
+"descricao": "Restaurante junto à marina com forte ligação à gastronomia portuguesa, grelhados e pratos de peixe e carne. O ambiente é animado e acolhedor, com movimento de barcos e passeantes por perto. É indicado para famílias, casais e grupos que procuram uma refeição variada junto à água. Pode jantar após um passeio pela marina, experimentar pratos tradicionais e conviver num espaço descontraído."
+},
+{
+"nome": "Restaurante Meia Praia Beach Club",
+"cidade": "Lagos",
+"categoria": "restaurante",
+"morada": "Estrada da Meia Praia, 8600-315 Lagos",
+"latitude": 37.11528,
+"longitude": -8.65541,
+"preco_medio": 38,
+"descricao": "Restaurante de praia moderno virado para o areal, com cozinha leve, saladas, peixe e pratos de inspiração contemporânea. O ambiente é descontraído, solarengo e elegante, ideal para dias longos junto ao mar. É indicado para casais, grupos de amigos e famílias que gostam de ambiente de praia sofisticado. Pode almoçar junto à areia, beber algo fresco ao sol e relaxar com vista para a baía."
+},
+{
+"nome": "Restaurante Alma Lusa",
+"cidade": "Lagos",
+"categoria": "restaurante",
+"morada": "Rua da Ferraria 3, 8600-694 Lagos",
+"latitude": 37.10192,
+"longitude": -8.67065,
+"preco_medio": 28,
+"descricao": "Espaço gastronómico no centro antigo que reinterpreta receitas portuguesas com ingredientes sazonais e apresentação cuidada. O ambiente é acolhedor e intimista, convidando a refeições calmas e saborosas. É indicado para casais e viajantes que valorizam a cozinha nacional contemporânea. Pode provar petiscos e pratos principais portugueses, descobrir vinhos locais e desfrutar de um atendimento próximo."
+},
+{
+"nome": "Restaurante Pizzeria La Nonna",
+"cidade": "Lagos",
+"categoria": "restaurante",
+"morada": "Rua das Portas de Portugal 14, 8600-699 Lagos",
+"latitude": 37.10215,
+"longitude": -8.67132,
+"preco_medio": 20,
+"descricao": "Pizzaria informal e acolhedora no coração da cidade, conhecida por pizzas de massa fina e pratos italianos clássicos. O ambiente é descontraído, familiar e animado ao jantar. É excelente para famílias com crianças, grupos de amigos e casais que querem uma refeição saborosa e acessível. Pode escolher entre várias pizzas artesanais, partilhar massas e desfrutar de uma noite sem formalidades."
+},
+{
+"nome": "Café Fresco",
+"cidade": "Lagos",
+"categoria": "café",
+"morada": "Rua Lançarote de Freitas 16, 8600-607 Lagos",
+"latitude": 37.10108,
+"longitude": -8.67089,
+"preco_medio": 12,
+"descricao": "Cafetaria moderna e luminosa focada em cafés de especialidade, pequenos-almoços completos e opções leves saudáveis. O ambiente é calmo, acolhedor e contemporâneo, ótimo para começar o dia sem pressas. É indicada para casais, nómadas digitais e viajantes que apreciam bom café e brunch. Pode tomar um café filtrado ou cappuccino, provar tostas e pastelaria e ler ou planear o dia."
+},
+{
+"nome": "Pastelaria Gombá",
+"cidade": "Lagos",
+"categoria": "café",
+"morada": "Rua da Oliveira 28, 8600-716 Lagos",
+"latitude": 37.10154,
+"longitude": -8.67192,
+"preco_medio": 8,
+"descricao": "Espaço acolhedor com doçaria cuidada, bolos caseiros e opções de pequeno-almoço e lanche numa rua charmosa. O ambiente é tranquilo, simpático e convidativo para uma pausa doce a meio da manhã ou da tarde. É indicada para casais, famílias e amantes de pastelaria. Pode saborear doces, acompanhar com café ou chá e desfrutar de um momento sossegado no centro."
+},
+{
+"nome": "Café Mar d'Estórias",
+"cidade": "Lagos",
+"categoria": "café",
+"morada": "Rua Silva Lopes 22, 8600-749 Lagos",
+"latitude": 37.10042,
+"longitude": -8.66945,
+"preco_medio": 10,
+"descricao": "Cafetaria e espaço cultural dedicado a produtos artesanais portugueses, livros e sabores regionais. O ambiente é criativo, acolhedor e sereno, ideal para quem gosta de espaços com identidade local. É indicada para casais, viajantes culturais e famílias em passeio pelo centro histórico. Pode tomar um café ou chá, provar doçaria regional e explorar produtos feitos em Portugal."
+},
+{
+"nome": "Padaria e Pastelaria Central",
+"cidade": "Lagos",
+"categoria": "café",
+"morada": "Praça Gil Eanes, 8600-668 Lagos",
+"latitude": 37.10205,
+"longitude": -8.67118,
+"preco_medio": 7,
+"descricao": "Café e pastelaria tradicional junto a uma das praças centrais de Lagos, com pão fresco, salgados e doces conventuais e regionais. O ambiente é animado, popular e acolhedor, com movimento constante de locais e visitantes. É indicada para famílias, grupos e quem procura um pequeno-almoço ou lanche clássico. Pode pedir um expresso com pastel de nata ou doce de amêndoa e observar o dia a dia da cidade."
+},
+{
+"nome": "The Garden",
+"cidade": "Lagos",
+"categoria": "bar",
+"morada": "Rua das Portas de Portugal 19, 8600-699 Lagos",
+"latitude": 37.10228,
+"longitude": -8.67156,
+"preco_medio": 15,
+"descricao": "Bar ao ar livre num pátio ajardinado com iluminação acolhedora, cocktails, cervejas e música ambiente. O ambiente é descontraído, social e animado ao fim da tarde e à noite. É indicado para grupos de amigos e casais que procuram convívio ao ar livre. Pode beber um cocktail ou cerveja artesanal, conversar num espaço verde e aproveitar as noites amenas."
+},
+{
+"nome": "Bon Vivant",
+"cidade": "Lagos",
+"categoria": "bar",
+"morada": "Rua 25 de Abril 14, 8600-656 Lagos",
+"latitude": 37.10122,
+"longitude": -8.67012,
+"preco_medio": 14,
+"descricao": "Bar acolhedor no centro histórico com carta variada de bebidas, vinhos e cocktails num espaço com personalidade. O ambiente é animado e descontraído, ideal para convívio noturno. É indicado para grupos e casais que gostam de sair à noite em Lagos. Pode experimentar diferentes bebidas, ouvir música e socializar num ambiente próximo e informal."
+},
+{
+"nome": "Grand Café Lagos",
+"cidade": "Lagos",
+"categoria": "bar",
+"morada": "Rua 25 de Abril 52, 8600-656 Lagos",
+"latitude": 37.10089,
+"longitude": -8.66992,
+"preco_medio": 16,
+"descricao": "Bar e espaço noturno central conhecido pela atmosfera vibrante, cocktails e noites animadas no coração da cidade. O ambiente é festivo e dinâmico, sobretudo nas horas mais tardias. É indicado para grupos de amigos e viajantes que procuram vida noturna. Pode pedir um gin ou cocktail, conviver ao balcão e prolongar a noite em Lagos."
+},
+{
+"nome": "Ed's Bar",
+"cidade": "Lagos",
+"categoria": "bar",
+"morada": "Rua 25 de Abril 38, 8600-656 Lagos",
+"latitude": 37.10098,
+"longitude": -8.67004,
+"preco_medio": 13,
+"descricao": "Bar informal e acolhedor no centro antigo, com ambiente despretensioso e boa seleção de cervejas e bebidas clássicas. O ambiente é amigável e descontraído, propício a conversas fáceis. É indicado para casais e grupos que pretendem começar a noite ou relaxar após o jantar. Pode tomar uma bebida com calma, conhecer outros viajantes e desfrutar do ambiente local."
+},
+{
+"nome": "Passeio de Barco às Grutas da Ponta da Piedade",
+"cidade": "Lagos",
+"categoria": "atividade",
+"morada": "Cais da Solaria, 8600-758 Lagos",
+"latitude": 37.09945,
+"longitude": -8.66862,
+"preco_medio": 25,
+"descricao": "Saída marítima em embarcação ágil para navegar por entre arcos naturais, grutas e formações rochosas esculpidas pelo mar. O ambiente é emocionante, cénico e refrescante, com contacto direto com a costa. É indicada para famílias, casais e grupos que querem explorar o litoral a partir da água. Pode observar formações rochosas únicas, passar por passagens estreitas quando o mar permite e fotografar a costa."
+},
+{
+"nome": "Aula de Surf na Praia do Amado ou Costa Vicentina",
+"cidade": "Lagos",
+"categoria": "atividade",
+"morada": "Avenida dos Descobrimentos 78, 8600-645 Lagos",
+"latitude": 37.10412,
+"longitude": -8.67105,
+"preco_medio": 45,
+"descricao": "Sessão acompanhada por instrutores credenciados com transporte, prancha e fato incluídos a partir de Lagos para praias de ondas. O ambiente é enérgico, divertido e motivador, adequado a diferentes níveis de experiência. É indicada para jovens, grupos de amigos, casais ativos e famílias com crianças mais velhas. Pode aprender as bases do surf, apanhar as primeiras ondas em segurança e passar um dia ativo na praia."
+},
+{
+"nome": "Passeio de Stand-Up Paddle na Costa de Lagos",
+"cidade": "Lagos",
+"categoria": "atividade",
+"morada": "Praia da Batata, 8600-515 Lagos",
+"latitude": 37.09912,
+"longitude": -8.66895,
+"preco_medio": 30,
+"descricao": "Experiência aquática sobre prancha de stand-up paddle ao longo das águas calmas e abrigadas junto às falésias de Lagos. O ambiente é ativo mas sereno quando o mar está calmo, permitindo uma ligação próxima com a água. É indicada para casais, grupos e iniciantes que procuram uma atividade física leve e divertida. Pode remar ao longo da costa, testar o equilíbrio na prancha e refrescar-se no Atlântico."
+},
+{
+"nome": "Passeio Pedestre no Trilho dos Penhascos",
+"cidade": "Lagos",
+"categoria": "atividade",
+"morada": "Praia da Luz, 8600-156 Praia da Luz, Lagos",
+"latitude": 37.08485,
+"longitude": -8.72341,
+"preco_medio": 0,
+"descricao": "Percurso costeiro a pé sobre as arribas entre a Praia da Luz e o Burgau, com vistas amplas sobre o oceano e a vegetação mediterrânica. O ambiente é natural, revigorante e tranquilo, ideal para quem gosta de caminhar ao ar livre. É indicado para casais, caminhantes e famílias habituadas a passeios a pé. Pode seguir o trilho junto às falésias, respirar o ar do mar e contemplar paisagens costeiras preservadas."
+},
+{
+"nome": "Passeio de Vela na Baía de Lagos",
+"cidade": "Lagos",
+"categoria": "atividade",
+"morada": "Marina de Lagos, 8600-315 Lagos",
+"latitude": 37.11318,
+"longitude": -8.66724,
+"preco_medio": 55,
+"descricao": "Passeio marítimo à vela pela baía de Lagos, com tempo para navegar à boleia do vento e parar para mergulhos em zonas abrigadas. O ambiente é relaxante, elegante e muitas vezes romântico, especialmente ao pôr do sol. É indicado para casais, pequenos grupos e viajantes que apreciam a navegação tranquila. Pode sentir a brisa a bordo, dar um mergulho em águas límpidas e observar a cidade do mar."
+}
+]
