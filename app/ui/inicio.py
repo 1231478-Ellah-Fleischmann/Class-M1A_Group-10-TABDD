@@ -11,6 +11,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 
 from app.services.embeddings import get_model  # noqa: E402
+from app.services.localizacao_service import com_coordenadas  # noqa: E402
 from app.services.perfil_service import (  # noqa: E402
     alternar_favorito,
     criar_conta,
@@ -26,6 +27,7 @@ from app.services.pois_service import (  # noqa: E402
     pesquisar_pois,
     semelhantes,
 )
+from app.ui.mapa import legenda, mapa_pois  # noqa: E402
 
 st.set_page_config(page_title="Turismo inteligente", page_icon="🧭", layout="wide")
 
@@ -38,6 +40,7 @@ st.session_state.setdefault("poi_id", None)      # POI aberto (None = nenhum)
 st.session_state.setdefault("resultados", [])    # últimos resultados da pesquisa
 st.session_state.setdefault("detetados", "")     # filtros detetados no texto
 st.session_state.setdefault("limite", 5)
+st.session_state.setdefault("versao_mapa", 0)    # muda a cada clique no mapa (ver mapa_clicavel)
 
 # Manter os valores dos campos quando não estão desenhados (ex.: ao abrir um POI)
 for chave in ("texto", "cidade", "categoria", "limite", "cidade_para_ti"):
@@ -88,6 +91,22 @@ def subir_ao_topo(chave: int) -> None:
         window.parent.scrollTo(0, 0);
     """
     components.html(f"<{ETIQUETA}>{codigo}</{ETIQUETA}>", height=0)
+
+
+def mapa_clicavel(pois: list[dict], nome: str, destaque_id: int | None = None,
+                  altura: int = 450) -> None:
+    """Mapa em que clicar num ponto abre a página desse POI.
+    A chave do mapa muda depois de cada clique, para o clique antigo não ficar
+    'preso' e voltar a abrir o mesmo POI quando se regressa à página."""
+    pontos = com_coordenadas(pois)
+    legenda([p["categoria"] for p in pontos])
+    clicado = mapa_pois(pontos, chave=f"{nome}-{st.session_state.versao_mapa}",
+                        destaque_id=destaque_id, altura=altura)
+    st.caption("Passa o rato pelos pontos; clica para abrir o local.")
+    if clicado is not None and clicado != st.session_state.poi_id:
+        st.session_state.versao_mapa += 1
+        st.session_state.poi_id = clicado
+        st.rerun()
 
 
 def linha_info(p: dict) -> str:
@@ -221,11 +240,18 @@ def pagina_pesquisa() -> None:
         if not st.session_state.resultados:
             st.info("Nenhum POI encontrado com estes filtros.")
 
-    if st.session_state.detetados and st.session_state.resultados:
+    resultados = st.session_state.resultados
+    if not resultados:
+        return
+    if st.session_state.detetados:
         st.caption(f"🔎 Filtros detetados no texto: {st.session_state.detetados}")
 
-    for p in st.session_state.resultados:
-        mostrar_poi(p, "pesquisa")
+    col_lista, col_mapa = st.columns([3, 2])
+    with col_lista:
+        for p in resultados:
+            mostrar_poi(p, "pesquisa")
+    with col_mapa:
+        mapa_clicavel(resultados, "mapa-pesquisa")
 
 
 def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
@@ -237,22 +263,28 @@ def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
         st.error("POI não encontrado.")
         return
 
-    st.title(poi["nome"])
-    st.caption(linha_info(poi))
-    if poi.get("morada"):
-        st.write(f"📍 {poi['morada']}")
-    if poi.get("descricao"):
-        st.write(poi["descricao"])
-    if poi["origem"] == "qdrant":
-        st.caption("⚠️ Detalhes indisponíveis (POI não encontrado no MySQL).")
-    botao_favorito(utilizador, poi_id)
-
-    st.divider()
     inicio = time.perf_counter()
     with st.spinner("A procurar locais semelhantes..."):
         nesta_cidade, outros_destinos = semelhantes(poi["id"], poi["cidade"])
-    st.caption(f"⏱️ Semelhantes: {(time.perf_counter() - inicio) * 1000:.0f} ms")
+    tempo = (time.perf_counter() - inicio) * 1000
 
+    col_info, col_mapa = st.columns([3, 2])
+    with col_info:
+        st.title(poi["nome"])
+        st.caption(linha_info(poi))
+        if poi.get("morada"):
+            st.write(f"📍 {poi['morada']}")
+        if poi.get("descricao"):
+            st.write(poi["descricao"])
+        if poi["origem"] == "qdrant":
+            st.caption("⚠️ Detalhes indisponíveis (POI não encontrado no MySQL).")
+        botao_favorito(utilizador, poi_id)
+    with col_mapa:
+        # O POI (maior) e os semelhantes da mesma cidade
+        mapa_clicavel([poi] + nesta_cidade, "mapa-poi", destaque_id=poi["id"], altura=350)
+
+    st.divider()
+    st.caption(f"⏱️ Semelhantes: {tempo:.0f} ms")
     col1, col2 = st.columns(2)
     with col1:
         st.subheader(f"Também em {poi['cidade']}")
@@ -293,10 +325,13 @@ def pagina_para_ti(utilizador: dict | None) -> None:
     st.subheader("Recomendados com base nos teus favoritos")
     if not recomendacoes:
         st.info("Não encontrámos recomendações para esta cidade.")
-    colunas = st.columns(2)
-    for i, p in enumerate(recomendacoes):
-        with colunas[i % 2]:
+        return
+    col_lista, col_mapa = st.columns([3, 2])
+    with col_lista:
+        for p in recomendacoes:
             mostrar_poi(p, "para-ti")
+    with col_mapa:
+        mapa_clicavel(recomendacoes, "mapa-para-ti")
 
 
 # ---------- arranque ----------
