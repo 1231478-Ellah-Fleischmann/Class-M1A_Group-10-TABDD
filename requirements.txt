@@ -8,3 +8,6 @@ matplotlib
 
 # Base de dados vetorial
 qdrant-client>=1.10
+
+# Frontend
+streamlit
