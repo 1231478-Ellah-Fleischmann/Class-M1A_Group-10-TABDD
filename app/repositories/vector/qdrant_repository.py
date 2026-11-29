@@ -22,6 +22,7 @@ load_dotenv()
 VECTOR_HOST = os.getenv("VECTOR_HOST", "localhost")
 VECTOR_PORT = int(os.getenv("VECTOR_PORT", "6333"))
 VECTOR_API_KEY = os.getenv("VECTOR_API_KEY") or None
+VECTOR_HTTPS = os.getenv("VECTOR_HTTPS", "false").lower() == "true"
 VECTOR_COLLECTION = os.getenv("VECTOR_COLLECTION", "pois")
 
 # Campos do payload usados em filtros: cada um tem um índice no Qdrant
@@ -30,7 +31,7 @@ CAMPOS_FILTRAVEIS = ["cidade", "categoria"]
 
 def get_client() -> QdrantClient:
     """Cria e devolve uma ligação ao Qdrant."""
-    return QdrantClient(host=VECTOR_HOST, port=VECTOR_PORT, api_key=VECTOR_API_KEY)
+    return QdrantClient(host=VECTOR_HOST,port=VECTOR_PORT,api_key=VECTOR_API_KEY,https=VECTOR_HTTPS,)
 
 
 def create_collection(
@@ -86,7 +87,9 @@ def upsert_pois(
         for poi, vector in zip(pois, vectors)
     ]
 
-    client.upsert(collection_name=collection_name, points=points)
+        # envia em lotes de 100 para não fazer pedidos HTTP muito grandes
+    for inicio in range(0, len(points), 100):
+        client.upsert(collection_name=collection_name, points=points[inicio:inicio + 100])
     return len(points)
 
 

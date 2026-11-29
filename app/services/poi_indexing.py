@@ -11,6 +11,7 @@ from app.repositories.vector.qdrant_repository import (
 from app.services.embeddings import embed_documents, get_dimension
 
 SAMPLE_FILE = Path("data/sample/pois_exemplo.json")
+DATASET_FILE = Path("data/pois.json")
 
 
 def load_pois(path: Path) -> list[dict]:
@@ -57,7 +58,12 @@ if __name__ == "__main__":
 
     recriar = "--recriar" in sys.argv
 
-    ficheiro = Path("data/sample/pois_teste_modelos.json") if "--maior" in sys.argv else SAMPLE_FILE
+    if "--maior" in sys.argv:
+        ficheiro = Path("data/sample/pois_teste_modelos.json")  # 80 POIs de teste
+    elif "--exemplo" in sys.argv:
+        ficheiro = SAMPLE_FILE  # 8 POIs
+    else:
+        ficheiro = DATASET_FILE  # dataset final (585 POIs)
     pois = load_pois(ficheiro)
     print(f"{len(pois)} POIs lidos de {ficheiro}")
 
