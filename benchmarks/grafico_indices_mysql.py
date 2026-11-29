@@ -23,8 +23,8 @@ FICHEIRO_IMAGEM = Path("docs/relatorio/img/indices_mysql.png")
 
 TITULOS = {
     "Cenário 1": "1. Quem guardou o POI 5\n(favorito, ~30 000 linhas)",
-    "Cenário 2": "2. Museus do Porto\n(poi, 80 linhas)",
-    "Cenário 3": "3. Ordem das colunas\n(poi, 80 linhas)",
+    "Cenário 2": "2. Museus do Porto\n(poi, 585 linhas)",
+    "Cenário 3": "3. Ordem das colunas\n(poi, 585 linhas)",
 }
 AZUL, LARANJA = "#2a78d6", "#eb6834"         # usa o índice / não usa o índice
 TEXTO, TEXTO_2, GRELHA = "#0b0b0b", "#52514e", "#e4e3df"

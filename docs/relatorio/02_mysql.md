@@ -54,7 +54,7 @@ O esquema está versionado em `sql/schema.sql`, as regras de integridade estão 
 - **Servidor:** MySQL 8.0 na cloud privada do DEI (template "MySQL Server v8.0"), com acesso externo ativado. A aplicação usa um utilizador próprio (`tourism_app`), com permissões apenas sobre a base `smart_tourism`; a conta `root` não é usada pela aplicação.
 - **Credenciais:** lidas do ficheiro `.env`, que não vai para o repositório.
 - **Acesso a dados:** `app/repositories/mysql/mysql_repository.py`. Os serviços não escrevem SQL: chamam as funções deste repositório. O teste `teste_mysql_repository.py` verifica as funções principais contra o servidor e apaga os dados de teste no fim.
-- **Dados de teste:** carregados por `data/carregar_mysql.py`. Os 80 POIs (nome, descrição, cidade e categoria) são os mesmos indexados no Qdrant, com os mesmos ids. Os 2000 utilizadores e os 30 177 favoritos são **sintéticos**. O script usa uma semente fixa (gera sempre os mesmos dados) e, no fim, atualiza as estatísticas das tabelas (`ANALYZE TABLE`), para o otimizador escolher bem os índices.
+- **Dados de teste:** carregados por `data/carregar_mysql.py`. Os 585 POIs (nome, morada, descrição, preço médio, cidade e categoria) vêm de `data/pois.json`, o mesmo dataset indexado no Qdrant, com os mesmos ids. Os 2000 utilizadores e os 29 922 favoritos são **sintéticos**. O script usa uma semente fixa (gera sempre os mesmos dados) e, no fim, atualiza as estatísticas das tabelas (`ANALYZE TABLE`), para o otimizador escolher bem os índices.
 
 ## Queries principais
 
