@@ -28,8 +28,10 @@ from app.services.pois_service import (  # noqa: E402
     semelhantes,
 )
 from app.ui.mapa import legenda, mapa_pois  # noqa: E402
+from app.ui.visual import arredores_poi, carregar_estilos, galeria_poi, imagem_poi  # noqa: E402
 
 st.set_page_config(page_title="Turismo inteligente", page_icon="🧭", layout="wide")
+carregar_estilos()  # classe dos ícones das categorias
 
 PAGINA_EXPLORAR = "🔎 Explorar"
 PAGINA_PARA_TI = "✨ Para ti"
@@ -119,18 +121,23 @@ def linha_info(p: dict) -> str:
 
 
 def mostrar_poi(p: dict, chave: str) -> None:
-    """Cartão de um POI, com botão para abrir a página dele."""
+    """Cartão de um POI: foto (ou cartão da categoria) à esquerda, dados à direita."""
     with st.container(border=True):
-        st.markdown(f"**{p['nome']}**")
-        info = linha_info(p)
-        if "score" in p:
-            info += f" · semelhança {p['score']:.3f}"
-        st.caption(info)
-        if p.get("morada"):
-            st.write(f"📍 {p['morada']}")
-        if p["origem"] == "qdrant":
-            st.caption("⚠️ Detalhes indisponíveis (POI não encontrado no MySQL).")
-        st.button("Ver detalhes", key=f"{chave}-{p['id']}", on_click=abrir_poi, args=(p["id"],))
+        col_foto, col_texto = st.columns([1, 2])
+        with col_foto:
+            st.markdown(imagem_poi(p, altura=120), unsafe_allow_html=True)
+        with col_texto:
+            st.markdown(f"**{p['nome']}**")
+            info = linha_info(p)
+            if "score" in p:
+                info += f" · semelhança {p['score']:.3f}"
+            st.caption(info)
+            if p.get("morada"):
+                st.write(f"📍 {p['morada']}")
+            if p["origem"] == "qdrant":
+                st.caption("⚠️ Detalhes indisponíveis (POI não encontrado no MySQL).")
+            st.button("Ver detalhes", key=f"{chave}-{p['id']}", on_click=abrir_poi,
+                      args=(p["id"],))
 
 
 def botao_favorito(utilizador: dict | None, poi_id: int) -> None:
@@ -254,6 +261,11 @@ def pagina_pesquisa() -> None:
         mapa_clicavel(resultados, "mapa-pesquisa")
 
 
+def na_cidade(cidade: str) -> str:
+    """'no Porto', mas 'em Lisboa', 'em Braga'..."""
+    return "no Porto" if cidade == "Porto" else f"em {cidade}"
+
+
 def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
     subir_ao_topo(poi_id)
     st.button("← Voltar", on_click=voltar)
@@ -268,10 +280,13 @@ def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
         nesta_cidade, outros_destinos = semelhantes(poi["id"], poi["cidade"])
     tempo = (time.perf_counter() - inicio) * 1000
 
-    col_info, col_mapa = st.columns([3, 2])
+    # Fotos e dados do POI
+    st.title(poi["nome"])
+    st.caption(linha_info(poi))
+    col_fotos, col_info = st.columns([3, 2])
+    with col_fotos:
+        galeria_poi(poi)      # foto grande + outras fotos do sítio + créditos
     with col_info:
-        st.title(poi["nome"])
-        st.caption(linha_info(poi))
         if poi.get("morada"):
             st.write(f"📍 {poi['morada']}")
         if poi.get("descricao"):
@@ -279,20 +294,25 @@ def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
         if poi["origem"] == "qdrant":
             st.caption("⚠️ Detalhes indisponíveis (POI não encontrado no MySQL).")
         botao_favorito(utilizador, poi_id)
-    with col_mapa:
-        # O POI (maior) e os semelhantes da mesma cidade
-        mapa_clicavel([poi] + nesta_cidade, "mapa-poi", destaque_id=poi["id"], altura=350)
+    arredores_poi(poi)        # fotos tiradas ao lado (secção à parte)
 
+    # Semelhantes na mesma cidade: lista e mapa lado a lado
     st.divider()
+    st.subheader(f"Também {na_cidade(poi['cidade'])}")
     st.caption(f"⏱️ Semelhantes: {tempo:.0f} ms")
-    col1, col2 = st.columns(2)
-    with col1:
-        st.subheader(f"Também em {poi['cidade']}")
+    col_lista, col_mapa = st.columns([3, 2])
+    with col_lista:
         for p in nesta_cidade:
             mostrar_poi(p, "cidade")
-    with col2:
-        st.subheader("Noutros destinos")
-        for p in outros_destinos:
+    with col_mapa:
+        # O POI (maior) e os semelhantes da mesma cidade
+        mapa_clicavel([poi] + nesta_cidade, "mapa-poi", destaque_id=poi["id"], altura=420)
+
+    # Semelhantes noutras cidades, em 2 colunas
+    st.subheader("Noutros destinos")
+    colunas = st.columns(2)
+    for i, p in enumerate(outros_destinos):
+        with colunas[i % 2]:
             mostrar_poi(p, "outros")
 
 
