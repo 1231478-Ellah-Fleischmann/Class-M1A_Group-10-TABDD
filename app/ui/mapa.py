@@ -46,7 +46,7 @@ def _enquadrar(df: pd.DataFrame) -> pdk.ViewState:
     else:
         zoom = 6       # país
     return pdk.ViewState(latitude=(lat_min + lat_max) / 2,
-                         longitude=(lon_min + lon_max) / 2, zoom=zoom)
+                         longitude=(lon_min + lon_max) / 2, zoom=zoom - 0.5)
 
 
 def mapa_pois(pois: list[dict], chave: str, destaque_id: int | None = None,
@@ -106,7 +106,21 @@ def mapa_pois(pois: list[dict], chave: str, destaque_id: int | None = None,
         initial_view_state=_enquadrar(df),
         map_provider="carto",
         map_style="road",              # mapa colorido (estradas, parques, água)
-        tooltip={"text": "{nome}\n{categoria} · {cidade}"},
+        tooltip={
+            "html": "<b>{nome}</b><br/><span style='opacity:.75'>{categoria} · {cidade}</span>",
+            "style": {
+                "backgroundColor": "white",
+                "color": "#1f2937",
+                "fontSize": "13px",
+                "padding": "8px 12px",
+                "borderRadius": "10px",
+                "boxShadow": "0 4px 14px rgba(0,0,0,.18)",
+                "width": "200px",
+                # centrada por cima do ponto, (o mapa já usa o 'transform' para a posicionar)
+                "marginLeft":"-112px",
+                "marginTop":"-78px",
+            },
+        },
     )
     evento = st.pydeck_chart(deck, on_select="rerun", selection_mode="single-object",
                              key=chave, height=altura)
