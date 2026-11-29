@@ -23,6 +23,9 @@ moledo = repo.criar_poi(porto, cat, "TESTE_Moledo")
 ana = repo.criar_utilizador("TESTE_Ana", "teste_ana@exemplo.pt")
 
 try:
+    verificar(repo.obter_utilizador_por_email("teste_ana@exemplo.pt")["id"] == ana,
+              "obter_utilizador_por_email encontra o utilizador (login)")
+
     poi = repo.obter_poi(clerigos)
     verificar(poi["descricao"] == "Torre barroca." and poi["destino"] == "TESTE_Porto",
               "obter_poi devolve a descrição e o nome do destino")

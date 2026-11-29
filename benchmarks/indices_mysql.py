@@ -37,7 +37,7 @@ CENARIOS = [
         ],
     },
     {
-        "titulo": "Cenário 2 - museus do Porto (tabela poi, 80 linhas)",
+        "titulo": "Cenário 2 - museus do Porto (tabela poi, 585 linhas)",
         "versoes": [
             ("com índice", "SELECT id, nome FROM poi "
                            "WHERE destino_id = %(destino)s AND categoria_id = %(categoria)s"),

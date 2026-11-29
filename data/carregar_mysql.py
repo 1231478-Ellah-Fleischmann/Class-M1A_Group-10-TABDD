@@ -1,7 +1,7 @@
 """Carrega os dados de teste no MySQL.
 
-- POIs: os mesmos 80 POIs (e os mesmos ids) que o Qdrant usa
-  (data/sample/pois_teste_modelos.json).
+- POIs: os mesmos 585 POIs (e os mesmos ids) que o Qdrant usa (data/pois.json):
+  nome, morada, descrição e preço médio.
 - A localização (coordenadas) fica no MongoDB, não aqui.
 - Utilizadores e favoritos: gerados aleatoriamente (dados sintéticos).
 
@@ -15,7 +15,7 @@ import random
 
 from app.repositories.mysql.mysql_repository import MySQLRepository
 
-FICHEIRO_POIS = "data/sample/pois_teste_modelos.json"
+FICHEIRO_POIS = "data/pois.json"
 NUM_UTILIZADORES = 2000
 MAX_FAVORITOS_POR_UTILIZADOR = 30
 
@@ -63,10 +63,10 @@ for poi in pois:
         categoria_id[poi["categoria"]] = cursor.lastrowid
 
     cursor.execute(
-        "INSERT INTO poi (id, destino_id, categoria_id, nome, descricao) "
-        "VALUES (%s, %s, %s, %s, %s)",
+        "INSERT INTO poi (id, destino_id, categoria_id, nome, morada, descricao, preco_medio) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s)",
         (poi["id"], destino_id[poi["cidade"]], categoria_id[poi["categoria"]],
-         poi["nome"], poi["descricao"]),
+         poi["nome"], poi.get("morada"), poi["descricao"], poi.get("preco_medio")),
     )
 
 # 4. Utilizadores
