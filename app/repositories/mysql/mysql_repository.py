@@ -66,6 +66,11 @@ class MySQLRepository:
         linhas = self.ler("SELECT * FROM utilizador WHERE id = %s", (utilizador_id,))
         return linhas[0] if linhas else None
 
+    def obter_utilizador_por_email(self, email):
+        """Login: procura o utilizador pelo email (que é único)."""
+        linhas = self.ler("SELECT * FROM utilizador WHERE email = %s", (email,))
+        return linhas[0] if linhas else None
+
     # --- destinos e categorias --------------------------------------------
     def criar_destino(self, nome, pais, regiao=None):
         return self.escrever(

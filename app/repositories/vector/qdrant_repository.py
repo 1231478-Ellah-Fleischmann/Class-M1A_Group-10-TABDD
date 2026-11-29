@@ -1,5 +1,6 @@
 import os
 
+from functools import lru_cache
 from dotenv import load_dotenv
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
@@ -29,7 +30,7 @@ VECTOR_COLLECTION = os.getenv("VECTOR_COLLECTION", "pois")
 # Campos do payload usados em filtros: cada um tem um índice no Qdrant
 CAMPOS_FILTRAVEIS = ["cidade", "categoria"]
 
-
+@lru_cache(maxsize=1)
 def get_client() -> QdrantClient:
     """Cria e devolve uma ligação ao Qdrant."""
     return QdrantClient(host=VECTOR_HOST,port=VECTOR_PORT,api_key=VECTOR_API_KEY,https=VECTOR_HTTPS,)
