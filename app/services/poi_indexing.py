@@ -1,11 +1,14 @@
 import json
+import sys
 from pathlib import Path
 
 from app.repositories.vector.qdrant_repository import (
-    VECTOR_COLLECTION, 
+    VECTOR_COLLECTION,
     count_points,
     create_collection,
+    delete_pois,
     get_client,
+    get_poi,
     upsert_pois,
 )
 from app.services.embeddings import embed_documents, get_dimension
@@ -53,8 +56,56 @@ def index_pois(
     return upsert_pois(client, pois, vectors, collection_name=collection_name)
 
 
+# ---------- NOVO: sincronizar um POI de cada vez ----------
+
+def sync_poi(
+    poi: dict,
+    modo_texto: str = "enriquecido",
+    collection_name: str = VECTOR_COLLECTION,
+) -> None:
+    """Cria ou atualiza um POI no Qdrant, depois de ter sido criado/alterado no MySQL."""
+    vetor = embed_documents([build_text(poi, modo_texto)])[0]
+    upsert_pois(get_client(), [poi], [vetor], collection_name=collection_name)
+
+
+def remove_poi(poi_id: int, collection_name: str = VECTOR_COLLECTION) -> None:
+    """Apaga um POI do Qdrant, depois de ter sido apagado no MySQL."""
+    delete_pois(get_client(), [poi_id], collection_name=collection_name)
+
+
+def teste_sync() -> None:
+    """Testa criar, alterar e apagar um POI fictício (id 999999) na coleção."""
+    from app.services.semantic_search import semantic_search
+
+    client = get_client()
+    print("Antes:", count_points(client), "pontos")
+
+    poi = {
+        "id": 999999,
+        "nome": "POI de teste",
+        "cidade": "Porto",
+        "categoria": "museu",
+        "descricao": "Museu de teste sobre azulejos e cerâmica portuguesa.",
+    }
+    sync_poi(poi)
+    print("1. Criado:", get_poi(client, 999999), "| total:", count_points(client))
+
+    poi["nome"] = "POI de teste (alterado)"
+    poi["categoria"] = "bar"
+    poi["descricao"] = "Bar de teste com música ao vivo e cocktails até de madrugada."
+    sync_poi(poi)
+    print("2. Alterado:", get_poi(client, 999999), "| total:", count_points(client))
+    resultados = semantic_search("bar com música ao vivo", cidade="Porto", categoria="bar")
+    print("   Pesquisa (bar, Porto):", [r["nome"] for r in resultados])
+
+    remove_poi(999999)
+    print("3. Apagado:", get_poi(client, 999999), "| total:", count_points(client))
+
+
 if __name__ == "__main__":
-    import sys
+    if "--teste-sync" in sys.argv:
+        teste_sync()
+        sys.exit()
 
     recriar = "--recriar" in sys.argv
 

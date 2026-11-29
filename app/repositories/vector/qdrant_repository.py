@@ -10,6 +10,7 @@ from qdrant_client.models import (
     MatchAny,
     MatchValue,
     PayloadSchemaType,
+    PointIdsList,
     PointStruct,
     RecommendInput,
     RecommendQuery,
@@ -97,6 +98,16 @@ def count_points(client: QdrantClient, collection_name: str = VECTOR_COLLECTION)
     """Devolve quantos pontos existem na coleção."""
     return client.count(collection_name=collection_name, exact=True).count
 
+def delete_pois(
+    client: QdrantClient,
+    ids: list[int],
+    collection_name: str = VECTOR_COLLECTION,
+) -> None:
+    """Apaga da coleção os pontos com estes ids (ids que não existem são ignorados)."""
+    client.delete(
+        collection_name=collection_name,
+        points_selector=PointIdsList(points=ids),
+    )
 
 def _filtro_payload(
     cidade: str | None = None,
