@@ -62,10 +62,21 @@ docs/relatorio/     Relatório final (um ficheiro .md por secção, gerado em Wo
    docker run -d --name qdrant -p 6333:6333 -v qdrant_storage:/qdrant/storage qdrant/qdrant:v1.20.0
    ```
    Das vezes seguintes basta `docker start qdrant`.
-4. Criar o esquema MySQL: `sql/schema.sql`
-5. Carregar os dados no MySQL: `python -m data.carregar_mysql` (apaga e recarrega a base)
+4. Criar o esquema MySQL (uma vez): o servidor MySQL do DEI tem de estar ligado (`RUNNING`, com acesso externo). Correr `sql/schema.sql` na base `smart_tourism` com o utilizador `tourism_app` (por exemplo, no DBeaver: abrir o ficheiro e executar com Alt+X).
+5. Carregar os dados no MySQL (apaga e recarrega a base: 585 POIs, 2000 utilizadores e ~30 000 favoritos sintéticos):
+   ```
+   python -m data.carregar_mysql
+   ```
+   Para confirmar que o MySQL está bem: `python -m app.repositories.mysql.teste_mysql_repository` (deve dar só `OK`).
 6. Indexar os POIs no Qdrant: `python -m app.services.poi_indexing --recriar --maior`
 7. Arrancar a aplicação: a definir
+
+**Análise de índices (MySQL):**
+```
+python -m benchmarks.indices_mysql
+python -m benchmarks.grafico_indices_mysql
+```
+Os resultados ficam em `benchmarks/resultados/indices_mysql.csv` e o gráfico em `docs/relatorio/img/indices_mysql.png`.
 
 ## Fluxo de trabalho
 
