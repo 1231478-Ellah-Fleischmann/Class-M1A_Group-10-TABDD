@@ -26,8 +26,10 @@ from app.services.pois_service import (  # noqa: E402
     obter_poi,
     pesquisar_pois,
     semelhantes,
+    todos_os_pois,
 )
 from app.ui.mapa import legenda, mapa_pois  # noqa: E402
+from app.ui.mapa_agrupado import mapa_agrupado  # noqa: E402
 from app.ui.visual import arredores_poi, carregar_estilos, galeria_poi, imagem_poi  # noqa: E402
 
 st.set_page_config(page_title="Turismo inteligente", page_icon="🧭", layout="wide")
@@ -35,6 +37,7 @@ carregar_estilos()  # classe dos ícones das categorias
 
 PAGINA_EXPLORAR = "🔎 Explorar"
 PAGINA_PARA_TI = "✨ Para ti"
+PAGINA_MAPA = "🗺️ Mapa"
 
 # Memória entre cliques
 st.session_state.setdefault("utilizador", None)  # dicionário do utilizador com sessão
@@ -43,9 +46,11 @@ st.session_state.setdefault("resultados", [])    # últimos resultados da pesqui
 st.session_state.setdefault("detetados", "")     # filtros detetados no texto
 st.session_state.setdefault("limite", 5)
 st.session_state.setdefault("versao_mapa", 0)    # muda a cada clique no mapa (ver mapa_clicavel)
+st.session_state.setdefault("selecionado", None)  # POI clicado na página Mapa
 
 # Manter os valores dos campos quando não estão desenhados (ex.: ao abrir um POI)
-for chave in ("texto", "cidade", "categoria", "limite", "cidade_para_ti"):
+for chave in ("texto", "cidade", "categoria", "limite", "cidade_para_ti",
+              "mapa_cidade", "mapa_categorias", "mapa_nome"):
     if chave in st.session_state:
         st.session_state[chave] = st.session_state[chave]
 
@@ -63,6 +68,12 @@ def preparar_app() -> bool:
 def opcoes_filtros() -> tuple[list[str], list[str]]:
     """Cidades e categorias (vêm do serviço; guardadas 10 minutos)."""
     return listar_filtros()
+
+
+@st.cache_data(ttl=600, show_spinner="A carregar os locais...")
+def locais_do_mapa() -> list[dict]:
+    """Todos os POIs com coordenadas (guardados 10 minutos)."""
+    return com_coordenadas(todos_os_pois())
 
 
 # ---------- ações dos botões ----------
@@ -160,7 +171,8 @@ def botao_favorito(utilizador: dict | None, poi_id: int) -> None:
 def barra_lateral() -> dict | None:
     with st.sidebar:
         st.header("🧭 Turismo inteligente")
-        st.radio("Página", [PAGINA_EXPLORAR, PAGINA_PARA_TI], key="pagina", on_change=voltar)
+        st.radio("Página", [PAGINA_EXPLORAR, PAGINA_MAPA, PAGINA_PARA_TI], key="pagina",
+                 on_change=voltar)
         st.divider()
 
         utilizador = st.session_state.utilizador
@@ -316,6 +328,57 @@ def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
             mostrar_poi(p, "outros")
 
 
+def pagina_mapa() -> None:
+    st.title("🗺️ Mapa")
+    st.caption("Todos os locais. Os pontos próximos juntam-se num círculo com o número "
+               "de locais; aproxima o mapa ou clica no círculo para os separar.")
+
+    todos = locais_do_mapa()
+    cidades = sorted({p["cidade"] for p in todos})
+    categorias = sorted({p["categoria"] for p in todos})
+
+    col_cidade, col_nome = st.columns([1, 2])
+    cidade = col_cidade.selectbox("Cidade", ["Todas"] + cidades, key="mapa_cidade")
+    nome = col_nome.text_input("Procurar pelo nome", placeholder="ex.: Sé", key="mapa_nome")
+    escolhidas = st.pills("Categorias", categorias, selection_mode="multi",
+                          key="mapa_categorias")
+
+    pois = [
+        p for p in todos
+        if (cidade == "Todas" or p["cidade"] == cidade)
+        and (not escolhidas or p["categoria"] in escolhidas)
+        and nome.strip().lower() in p["nome"].lower()
+    ]
+    st.caption(f"{len(pois)} de {len(todos)} locais")
+    if not pois:
+        st.info("Nenhum local com estes filtros.")
+        return
+
+    col_mapa, col_info = st.columns([3, 1])
+    with col_mapa:
+        legenda([p["categoria"] for p in pois])
+        # A chave muda com os filtros, para o mapa voltar a enquadrar os pontos
+        chave = f"mapa-geral-{cidade}-{'-'.join(sorted(escolhidas))}-{nome.strip().lower()}"
+        clicado = mapa_agrupado(pois, chave=chave)
+    if clicado is not None:
+        st.session_state.selecionado = clicado
+
+    with col_info:
+        selecionado = next((p for p in pois if p["id"] == st.session_state.selecionado), None)
+        if selecionado:
+            with st.container(border=True):
+                st.markdown(imagem_poi(selecionado, altura=160), unsafe_allow_html=True)
+                st.markdown(f"**{selecionado['nome']}**")
+                st.caption(linha_info(selecionado))
+                if selecionado.get("morada"):
+                    st.write(f"📍 {selecionado['morada']}")
+                st.button("Ver detalhes", key=f"mapa-geral-{selecionado['id']}",
+                          on_click=abrir_poi, args=(selecionado["id"],),
+                          use_container_width=True)
+        else:
+            st.info("Clica num ponto do mapa para veres o local aqui.")
+
+
 def pagina_para_ti(utilizador: dict | None) -> None:
     st.title("✨ Para ti")
     if not utilizador:
@@ -362,5 +425,7 @@ if st.session_state.poi_id is not None:
     pagina_poi(st.session_state.poi_id, utilizador)
 elif st.session_state.pagina == PAGINA_PARA_TI:
     pagina_para_ti(utilizador)
+elif st.session_state.pagina == PAGINA_MAPA:
+    pagina_mapa()
 else:
     pagina_pesquisa()

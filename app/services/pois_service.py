@@ -14,6 +14,7 @@ import mysql.connector
 
 from app.repositories.mysql.mysql_repository import MySQLRepository
 from app.repositories.vector.qdrant_repository import get_client, get_poi
+from app.services.localizacao_service import ids_com_localizacao
 from app.services.recommendations import similar_pois
 from app.services.semantic_search import semantic_search
 
@@ -166,7 +167,21 @@ def obter_poi(poi_id: int) -> dict | None:
         return {**p, "morada": None, "descricao": None, "preco_medio": None, "origem": "qdrant"}
     return None
 
+def todos_os_pois() -> list[dict]:
+    """Todos os POIs com localização, com os dados do MySQL (para a página Mapa).
+    Se o MySQL não estiver acessível, usa os dados do dataset (data/pois.json)."""
+    ids = ids_com_localizacao()
+    mysql_repo = get_mysql()
+    if mysql_repo:
+        pois = [{**d, "cidade": d["destino"], "origem": "mysql"}
+                for d in mysql_repo.obter_pois_por_ids(ids)]
+        if pois:
+            return pois
 
+    com_localizacao = set(ids)
+    with open(DATASET_FILE, encoding="utf-8") as f:
+        return [{**p, "origem": "dataset"} for p in json.load(f) if p["id"] in com_localizacao]
+    
 def semelhantes(poi_id: int, cidade: str, limit: int = 4) -> tuple[list[dict], list[dict]]:
     """Os 2 blocos da página do POI: semelhantes nesta cidade e noutros destinos."""
     nesta_cidade = similar_pois(poi_id, limit=limit, cidade=cidade)

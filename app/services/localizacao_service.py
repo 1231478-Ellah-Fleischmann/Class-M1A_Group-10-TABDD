@@ -18,6 +18,9 @@ def _coordenadas_dataset() -> dict[int, tuple[float, float]]:
     with open(DATASET_FILE, encoding="utf-8") as f:
         return {p["id"]: (p["latitude"], p["longitude"]) for p in json.load(f)}
 
+def ids_com_localizacao() -> list[int]:
+    """Ids de todos os POIs que têm localização (para a página Mapa)."""
+    return list(_coordenadas_dataset())
 
 def coordenadas(ids: list[int]) -> dict[int, tuple[float, float]]:
     """{poi_id: (latitude, longitude)} dos POIs pedidos (os que não tiverem são ignorados)."""

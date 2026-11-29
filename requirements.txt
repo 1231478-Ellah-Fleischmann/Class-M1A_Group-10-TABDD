@@ -11,3 +11,5 @@ qdrant-client>=1.10
 
 # Frontend
 streamlit
+folium
+streamlit-folium
