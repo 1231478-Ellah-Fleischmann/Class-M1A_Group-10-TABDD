@@ -87,7 +87,9 @@ def upsert_pois(
         for poi, vector in zip(pois, vectors)
     ]
 
-    client.upsert(collection_name=collection_name, points=points)
+        # envia em lotes de 100 para não fazer pedidos HTTP muito grandes
+    for inicio in range(0, len(points), 100):
+        client.upsert(collection_name=collection_name, points=points[inicio:inicio + 100])
     return len(points)
 
 
