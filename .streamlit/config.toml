@@ -16,6 +16,7 @@ textColor = "#1E2A32"
 linkColor = "#0E6E7E"
 borderColor = "#D6E2E7"
 font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "DM Serif Display:https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
 baseRadius = "0.75rem"
 
 # Barra lateral escura (azul-petróleo profundo)
