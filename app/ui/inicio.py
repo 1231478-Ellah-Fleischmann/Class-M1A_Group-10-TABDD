@@ -19,7 +19,9 @@ from app.services.perfil_service import (  # noqa: E402
     obter_favoritos,
     pois_favoritos,
     recomendacoes_para,
+    resumo_favoritos,
 )
+from app.services.historico_service import historico, registar_visita  # noqa: E402
 from app.services.pois_service import (  # noqa: E402
     interpretar_pesquisa,
     listar_filtros,
@@ -38,6 +40,7 @@ carregar_estilos()  # classe dos ícones das categorias
 PAGINA_EXPLORAR = "🔎 Explorar"
 PAGINA_PARA_TI = "✨ Para ti"
 PAGINA_MAPA = "🗺️ Mapa"
+PAGINA_PERFIL = "👤 Perfil"
 
 # Memória entre cliques
 st.session_state.setdefault("utilizador", None)  # dicionário do utilizador com sessão
@@ -47,10 +50,11 @@ st.session_state.setdefault("detetados", "")     # filtros detetados no texto
 st.session_state.setdefault("limite", 5)
 st.session_state.setdefault("versao_mapa", 0)    # muda a cada clique no mapa (ver mapa_clicavel)
 st.session_state.setdefault("selecionado", None)  # POI clicado na página Mapa
+st.session_state.setdefault("ultima_visita", None)  # para registar cada visita uma só vez
 
 # Manter os valores dos campos quando não estão desenhados (ex.: ao abrir um POI)
 for chave in ("texto", "cidade", "categoria", "limite", "cidade_para_ti",
-              "mapa_cidade", "mapa_categorias", "mapa_nome"):
+              "mapa_cidade", "mapa_categorias", "mapa_nome", "perfil_cidade"):
     if chave in st.session_state:
         st.session_state[chave] = st.session_state[chave]
 
@@ -84,6 +88,7 @@ def abrir_poi(poi_id: int) -> None:
 
 def voltar() -> None:
     st.session_state.poi_id = None
+    st.session_state.ultima_visita = None
 
 
 def sair() -> None:
@@ -171,8 +176,8 @@ def botao_favorito(utilizador: dict | None, poi_id: int) -> None:
 def barra_lateral() -> dict | None:
     with st.sidebar:
         st.header("🧭 Turismo inteligente")
-        st.radio("Página", [PAGINA_EXPLORAR, PAGINA_MAPA, PAGINA_PARA_TI], key="pagina",
-                 on_change=voltar)
+        st.radio("Página", [PAGINA_EXPLORAR, PAGINA_MAPA, PAGINA_PARA_TI, PAGINA_PERFIL],
+                 key="pagina", on_change=voltar)
         st.divider()
 
         utilizador = st.session_state.utilizador
@@ -286,6 +291,10 @@ def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
     if poi is None:
         st.error("POI não encontrado.")
         return
+        # Histórico (MongoDB): registar a visita uma vez por abertura, não a cada clique
+    if utilizador and st.session_state.ultima_visita != poi_id:
+        st.session_state.ultima_visita = poi_id
+        registar_visita(utilizador["id"], poi_id)
 
     inicio = time.perf_counter()
     with st.spinner("A procurar locais semelhantes..."):
@@ -416,7 +425,97 @@ def pagina_para_ti(utilizador: dict | None) -> None:
     with col_mapa:
         mapa_clicavel(recomendacoes, "mapa-para-ti")
 
+TIPOS_EVENTO = {
+    "favorito": "❤️ Guardaste nos favoritos",
+    "view": "👀 Visitaste",
+}
 
+
+def cartao_favorito(p: dict, utilizador: dict) -> None:
+    """Cartão de um favorito: foto em cima, dados e botões em baixo."""
+    with st.container(border=True):
+        st.markdown(imagem_poi(p, altura=150), unsafe_allow_html=True)
+        st.markdown(f"**{p['nome']}**")
+        st.caption(linha_info(p))
+        if p.get("data_adicionado"):
+            st.caption(f"Guardado a {p['data_adicionado']:%d/%m/%Y}")
+        col_ver, col_remover = st.columns(2)
+        col_ver.button("Ver detalhes", key=f"perfil-ver-{p['id']}", on_click=abrir_poi,
+                       args=(p["id"],), use_container_width=True)
+        if col_remover.button("💔 Remover", key=f"perfil-rem-{p['id']}",
+                              use_container_width=True):
+            erro = alternar_favorito(utilizador["id"], p["id"], guardar=False)
+            if erro:
+                st.warning(erro)
+            else:
+                st.rerun()
+
+
+def pagina_perfil(utilizador: dict | None) -> None:
+    st.title("👤 Perfil")
+    if not utilizador:
+        st.info("Entra na tua conta (na barra lateral) para veres o teu perfil.")
+        return
+
+    favoritos = pois_favoritos(utilizador["id"])
+    resumo = resumo_favoritos(favoritos)
+
+    # Cabeçalho: dados da conta (MySQL) e números
+    col_conta, col_numeros = st.columns([2, 3])
+    with col_conta:
+        st.subheader(utilizador["nome"])
+        st.caption(utilizador["email"])
+        if utilizador.get("pais_origem"):
+            st.write(f"🌍 {utilizador['pais_origem']}")
+        if utilizador.get("data_registo"):
+            st.caption(f"Membro desde {utilizador['data_registo']:%d/%m/%Y}")
+    with col_numeros:
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Favoritos", resumo["total"])
+        m2.metric("Cidades", resumo["cidades"])
+        m3.metric("Categoria preferida", resumo["categoria_top"] or "—")
+
+    tab_fav, tab_hist, tab_aval = st.tabs(
+        [f"❤️ Favoritos ({resumo['total']})", "🕘 Histórico", "⭐ Avaliações"]
+    )
+
+    with tab_fav:
+        if not favoritos:
+            st.info("Ainda não tens favoritos. Guarda locais com ❤️ na página de cada local.")
+        else:
+            cidades = sorted({p["cidade"] for p in favoritos})
+            cidade = st.selectbox("Cidade", ["Todas"] + cidades, key="perfil_cidade")
+            lista = [p for p in favoritos if cidade == "Todas" or p["cidade"] == cidade]
+            colunas = st.columns(3)
+            for i, p in enumerate(lista):
+                with colunas[i % 3]:
+                    cartao_favorito(p, utilizador)
+            with st.expander("🗺️ Ver favoritos no mapa"):
+                mapa_clicavel(lista, "mapa-perfil", altura=400)
+
+    with tab_hist:
+        eventos, com_mongo = historico(utilizador["id"])
+        if not com_mongo:
+            st.caption("ℹ️ Por agora o histórico mostra os favoritos guardados (MySQL). "
+                       "As visitas aos locais aparecem quando o MongoDB estiver ligado.")
+        if not eventos:
+            st.write("Ainda não há atividade.")
+        for i, e in enumerate(eventos):
+            p = e["poi"]
+            with st.container(border=True):
+                col_foto, col_texto, col_botao = st.columns([1, 5, 2])
+                with col_foto:
+                    st.markdown(imagem_poi(p, altura=60), unsafe_allow_html=True)
+                with col_texto:
+                    st.markdown(f"{TIPOS_EVENTO.get(e['tipo'], e['tipo'])} · **{p['nome']}**")
+                    st.caption(f"{e['quando']:%d/%m/%Y %H:%M} · {linha_info(p)}")
+                with col_botao:
+                    st.button("Abrir", key=f"hist-{i}-{p['id']}", on_click=abrir_poi,
+                              args=(p["id"],), use_container_width=True)
+
+    with tab_aval:
+        st.info("As tuas avaliações (estrelas e comentários) vão aparecer aqui quando "
+                "estiverem guardadas no MongoDB.")
 # ---------- arranque ----------
 
 preparar_app()
@@ -427,5 +526,7 @@ elif st.session_state.pagina == PAGINA_PARA_TI:
     pagina_para_ti(utilizador)
 elif st.session_state.pagina == PAGINA_MAPA:
     pagina_mapa()
+elif st.session_state.pagina == PAGINA_PERFIL:
+    pagina_perfil(utilizador)
 else:
     pagina_pesquisa()

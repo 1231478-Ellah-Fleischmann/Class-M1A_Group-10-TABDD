@@ -133,3 +133,11 @@ class MySQLRepository:
         linhas = self.ler("SELECT poi_id FROM favorito WHERE utilizador_id = %s",
                           (utilizador_id,))
         return [linha["poi_id"] for linha in linhas]
+
+    def listar_favoritos_com_data(self, utilizador_id):
+        """Favoritos com a data em que foram guardados, do mais recente para o mais antigo."""
+        return self.ler(
+            "SELECT poi_id, data_adicionado FROM favorito "
+            "WHERE utilizador_id = %s ORDER BY data_adicionado DESC",
+            (utilizador_id,),
+        )

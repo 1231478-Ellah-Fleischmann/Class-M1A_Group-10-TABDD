@@ -3,7 +3,7 @@
 Mais tarde (MongoDB): categorias preferidas (cold start) e avaliações
 (>=4 estrelas como positivos, <=2 como negativos).
 """
-
+from collections import Counter
 import mysql.connector
 from qdrant_client.models import RecommendStrategy
 
@@ -41,13 +41,26 @@ def obter_favoritos(user_id: int) -> list[int]:
 
 
 def pois_favoritos(user_id: int) -> list[dict]:
-    """Dados dos POIs favoritos do utilizador (MySQL)."""
+    """Dados dos POIs favoritos (MySQL), do mais recente para o mais antigo,
+    com a data em que cada um foi guardado."""
     mysql_repo = get_mysql()
     if not mysql_repo:
         return []
-    ids = mysql_repo.listar_favoritos(user_id)
-    return [{**d, "cidade": d["destino"], "origem": "mysql"}
-            for d in mysql_repo.obter_pois_por_ids(ids)]
+    datas = {l["poi_id"]: l["data_adicionado"]
+             for l in mysql_repo.listar_favoritos_com_data(user_id)}
+    return [{**d, "cidade": d["destino"], "origem": "mysql",
+             "data_adicionado": datas[d["id"]]}
+            for d in mysql_repo.obter_pois_por_ids(list(datas))]
+
+
+def resumo_favoritos(favoritos: list[dict]) -> dict:
+    """Números para o topo do perfil."""
+    categorias = Counter(p["categoria"] for p in favoritos)
+    return {
+        "total": len(favoritos),
+        "cidades": len({p["cidade"] for p in favoritos}),
+        "categoria_top": categorias.most_common(1)[0][0] if categorias else None,
+    }
 
 
 def alternar_favorito(user_id: int, poi_id: int, guardar: bool) -> str | None:
