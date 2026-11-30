@@ -5,3 +5,24 @@ fileWatcherType = "none"
 [client]
 # Esconde o botão "Deploy" e o menu de programador.
 toolbarMode = "minimal"
+
+# Tema da app: azul-petróleo, fundo claro, letra Inter
+[theme]
+base = "light"
+primaryColor = "#0E6E7E"
+backgroundColor = "#F5F8FA"
+secondaryBackgroundColor = "#E9F1F3"
+textColor = "#1E2A32"
+linkColor = "#0E6E7E"
+borderColor = "#D6E2E7"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "DM Serif Display:https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap"
+baseRadius = "0.75rem"
+
+# Barra lateral escura (azul-petróleo profundo)
+[theme.sidebar]
+backgroundColor = "#0F3C47"
+secondaryBackgroundColor = "#17505D"
+textColor = "#E4F0F2"
+primaryColor = "#5CC8D3"
+borderColor = "#2B6574"
