@@ -68,8 +68,13 @@ docs/relatorio/     Relatório final (um ficheiro .md por secção, gerado em Wo
    python -m data.carregar_mysql
    ```
    Para confirmar que o MySQL está bem: `python -m app.repositories.mysql.teste_mysql_repository` (deve dar só `OK`).
-6. Indexar os POIs no Qdrant: `python -m app.services.poi_indexing --recriar --maior`
-7. Arrancar a aplicação: a definir
+6. Carregar os dados do MongoDB (perfis, histórico e reviews sintéticos):
+   ```
+   python -m data.generate_mongo_data
+   ```
+   (`--reset` recria as collections; `--database <nome>` carrega noutra base)
+7. Indexar os POIs no Qdrant: `python -m app.services.poi_indexing --recriar --maior`
+8. Arrancar a aplicação: a definir
 
 **Análise de índices (MySQL):**
 ```
@@ -77,6 +82,13 @@ python -m benchmarks.indices_mysql
 python -m benchmarks.grafico_indices_mysql
 ```
 Os resultados ficam em `benchmarks/resultados/indices_mysql.csv` e o gráfico em `docs/relatorio/img/indices_mysql.png`.
+
+Testes e benchmarks do MongoDB:
+
+- Ligação: `python scripts/check_mongodb_connection.py`
+- Testes de integração (usam uma base `<MONGODB_DATABASE>_test` que é apagada no fim):
+  `python -m unittest tests.test_mongodb_repository -v`
+- Análise de índices: `python -m benchmarks.mongodb_indices --database smart_tourism_bench`
 
 ## Fluxo de trabalho
 

@@ -31,103 +31,105 @@ Os tempos variam entre execuções, porque o servidor do DEI é partilhado; os p
 
 ## Cenário NoSQL (MongoDB)
 
-### Consulta analisada
+### Dados e método
 
-O cenário escolhido corresponde à consulta do histórico recente de interações de um utilizador. Esta operação é utilizada, por exemplo, para recuperar as últimas pesquisas e visualizações de pontos de interesse realizadas por um utilizador.
+- Collection `user_interactions` com **320 000 eventos** de 5 000 utilizadores, gerados por `data/generate_mongo_data.py` (base separada `smart_tourism_bench` no MongoDB Atlas, versão 8.0). A atividade segue uma distribuição de cauda longa: o utilizador mais ativo tem 47 767 eventos e o utilizador mediano tem 14. Os tipos de evento são 55% `view`, 35% `search` e 10% outros, distribuídos pelos últimos 365 dias.
+- Script: `benchmarks/mongodb_indices.py`; resultados completos em `benchmarks/resultados/mongodb_2026-11-17.md`.
+- Para cada consulta foi usado `explain("executionStats")`, forçando o plano com `hint()`: `[("$natural", 1)]` obriga a um COLLSCAN (equivalente a não ter índice) e o nome do índice obriga a usá-lo. Assim, a mesma consulta é comparada sem apagar e recriar índices.
+- Métricas: `executionTimeMillis` (mediana de 5 execuções, porque o Atlas partilhado tem ruído), `totalKeysExamined`, `totalDocsExamined`, `nReturned` e a forma do plano.
 
-A consulta filtra os documentos pelo identificador do utilizador e ordena os resultados pela data da interação, da mais recente para a mais antiga, limitando o resultado aos 20 registos mais recentes.
+### C1 — Histórico recente de um utilizador (o índice ajuda muito)
 
-```python
-interactions = db.user_interactions.find(
-    {"user_id": 1}
-).sort(
-    "timestamp", -1
-).limit(20)
-```
-
-### Índice criado
-
-Para otimizar esta consulta, foi criado um índice composto sobre os campos `user_id` e `timestamp`, respetivamente por ordem ascendente e descendente.
+Funcionalidade: página "a minha atividade" do perfil.
 
 ```python
-db.user_interactions.create_index([
-    ("user_id", 1),
-    ("timestamp", -1)
-])
+db.user_interactions.find({"user_id": U}).sort("timestamp", -1).limit(20)
 ```
 
-A ordem dos campos é importante: o primeiro permite localizar as interações de um utilizador específico e o segundo permite obter os resultados já ordenados cronologicamente, evitando trabalho adicional de ordenação sempre que o índice é utilizado.
+Índice: `{user_id: 1, timestamp: -1}`. Foi ainda comparado com um índice só em `user_id`, para mostrar porque é que a ordem dos campos importa.
 
-### Como foi medido
+Utilizador muito ativo (47 767 eventos):
 
-A avaliação foi realizada através do método `explain("executionStats")`, disponibilizado pelo MongoDB. Este método permite observar o plano de execução da consulta e recolher métricas sobre o trabalho realizado pelo motor da base de dados.
+| Variante | Plano | Tempo (ms) | Chaves examinadas | Docs examinados | Devolvidos |
+|---|---|---:|---:|---:|---:|
+| sem índice | `SORT > COLLSCAN` | 232 | 0 | 320 000 | 20 |
+| índice só em `user_id` | `SORT > FETCH > IXSCAN` | 101 | 47 767 | 47 767 | 20 |
+| índice `(user_id, timestamp)` | `LIMIT > FETCH > IXSCAN` | 0 | 20 | 20 | 20 |
 
-Foram analisadas as seguintes métricas:
+Utilizador típico (14 eventos):
 
-- `executionTimeMillis`: tempo de execução da consulta, em milissegundos;
-- `totalDocsExamined`: número de documentos examinados;
-- `totalKeysExamined`: número de entradas do índice examinadas;
-- `nReturned`: número de documentos devolvidos.
+| Variante | Plano | Tempo (ms) | Chaves examinadas | Docs examinados | Devolvidos |
+|---|---|---:|---:|---:|---:|
+| sem índice | `SORT > COLLSCAN` | 206 | 0 | 320 000 | 14 |
+| índice só em `user_id` | `SORT > FETCH > IXSCAN` | 0 | 14 | 14 | 14 |
+| índice `(user_id, timestamp)` | `LIMIT > FETCH > IXSCAN` | 0 | 14 | 14 | 14 |
 
-A comparação deve ser feita entre a execução sem utilização do índice e a execução com o índice composto. Para tornar a comparação explícita, pode utilizar-se `hint()` para forçar cada plano:
+**Explicação.**
+- Sem índice, o MongoDB lê os 320 000 documentos e ordena em memória os do utilizador. O custo é o mesmo para qualquer utilizador, por isso cresce com a collection e não com o resultado.
+- O índice só em `user_id` resolve o filtro, mas não a ordenação. Para o utilizador muito ativo, o MongoDB tem de ler as 47 767 entradas e os respetivos documentos e ordená-los (`SORT`) para ficar só com 20. O ganho existe (cerca de 2×), mas é pequeno.
+- O índice composto segue a regra ESR (igualdade em `user_id`, ordenação em `timestamp`). As entradas de um utilizador já estão ordenadas por data dentro do índice, por isso o MongoDB lê exatamente 20 entradas e pára (`LIMIT` sem `SORT`). A rácio docs examinados/devolvidos é 1, que é o ideal.
+- Para o utilizador típico, os dois índices são equivalentes: com 14 eventos a ordenação em memória é trivial. **A diferença entre os dois índices só aparece quando o filtro devolve muitos documentos**, e é por isso que o caso do utilizador muito ativo foi incluído.
+
+### C2 — Visualizações dos últimos 7 dias (o índice ajuda)
+
+Funcionalidade: POIs populares (`most_viewed_pois`), usados no cold start das recomendações.
 
 ```python
-# Execução sem utilização do índice
-without_index = db.user_interactions.find(
-    {"user_id": 1}
-).sort(
-    "timestamp", -1
-).limit(20).hint("$natural").explain("executionStats")
-
-# Execução com utilização do índice
-with_index = db.user_interactions.find(
-    {"user_id": 1}
-).sort(
-    "timestamp", -1
-).limit(20).hint("user_id_1_timestamp_-1").explain("executionStats")
+db.user_interactions.find({"event_type": "view", "timestamp": {"$gte": agora - 7 dias}})
 ```
 
-### Resultados
+Índice: `{event_type: 1, timestamp: -1}`.
 
-Os resultados devem ser preenchidos com os valores obtidos na execução dos testes:
+| Variante | Plano | Tempo (ms) | Chaves examinadas | Docs examinados | Devolvidos |
+|---|---|---:|---:|---:|---:|
+| sem índice | `COLLSCAN` | 236 | 0 | 320 000 | 3 162 |
+| índice `(event_type, timestamp)` | `FETCH > IXSCAN` | 8 | 3 162 | 3 162 | 3 162 |
 
-| Métrica | Sem índice | Com índice |
-|---|---:|---:|
-| Tempo de execução (`executionTimeMillis`) | [valor] | [valor] |
-| Documentos examinados (`totalDocsExamined`) | [valor] | [valor] |
-| Entradas de índice examinadas (`totalKeysExamined`) | [valor] | [valor] |
-| Documentos devolvidos (`nReturned`) | [valor] | [valor] |
+A agregação completa (`$match` + `$group` + `$sort` + `$limit`), medida no cliente e com a rede incluída, passou de 229 ms para 57 ms.
 
-### Explicação dos resultados
+**Explicação.** A combinação de tipo (`view`) com intervalo de 7 dias é muito seletiva: apenas cerca de 1% da collection. O índice permite ir diretamente ao intervalo `[view, agora-7d .. agora]` e ler apenas esses documentos. A igualdade fica antes do intervalo (ESR). Com a ordem inversa `(timestamp, event_type)`, o índice percorreria também os eventos `search` dos mesmos 7 dias.
 
-A utilização do índice composto permite ao MongoDB localizar diretamente as interações associadas ao utilizador e percorrê-las pela ordem temporal pretendida. Assim, evita, em condições normais, a leitura de todos os documentos da coleção e uma ordenação adicional dos resultados.
+### C3 — Todas as pesquisas: filtro pouco seletivo (o índice não ajuda e chega a piorar)
 
-Espera-se, por isso, uma redução do número de documentos examinados e, dependendo do volume de dados e das condições de execução, uma melhoria do tempo de resposta. O impacto deve ser confirmado através dos resultados medidos.
-
-### Caso em que o índice não traz benefício relevante
-
-Foi também considerado o caso de uma consulta que pretende obter as 20 interações mais recentes de todos os utilizadores:
+Funcionalidade: análise das pesquisas feitas na plataforma (por exemplo, exportar as queries).
 
 ```python
-recent_interactions = db.user_interactions.find(
-    {}
-).sort(
-    "timestamp", -1
-).limit(20)
+db.user_interactions.find({"event_type": "search"}, {"context.query": 1})
 ```
 
-O índice composto criado anteriormente não é adequado para esta consulta, porque começa pelo campo `user_id`, que não é utilizado como filtro. Consequentemente, não permite obter diretamente uma ordenação global por `timestamp`.
+O filtro devolve 104 616 de 320 000 documentos (**33%**).
 
-Neste cenário, o MongoDB poderá ter de examinar os documentos e executar uma operação de ordenação, pelo que o índice composto não deverá proporcionar um benefício relevante. Este comportamento deve ser confirmado através de `explain("executionStats")`.
+| Variante | Plano | Tempo (ms) | Chaves examinadas | Docs examinados | Devolvidos |
+|---|---|---:|---:|---:|---:|
+| sem índice | `COLLSCAN` | 294 | 0 | 320 000 | 104 616 |
+| índice `(event_type, timestamp)` | `FETCH > IXSCAN` | **373** | 104 616 | 104 616 | 104 616 |
 
-Este exemplo demonstra que a criação de índices deve ter em conta os padrões reais de consulta da aplicação. Um índice pode melhorar significativamente determinadas operações, mas não ser útil para consultas com filtros ou ordenações diferentes.
+**Explicação.**
+- O índice reduz os documentos examinados para um terço, mas o tempo **aumenta cerca de 25%**.
+- Com o índice, cada uma das 104 616 entradas obriga a ir buscar o documento correspondente (`FETCH`) a uma posição dispersa no armazenamento: são acessos aleatórios, mais leituras de páginas e duas estruturas percorridas. O COLLSCAN lê a collection sequencialmente, de uma só vez, e descarta os documentos que não interessam, o que é barato.
+- Quando uma fração grande da collection é devolvida (regra prática: mais de 10–30%), o índice deixa de compensar. Também não é *covered query*: o campo projetado (`context.query`) não está no índice, por isso o `FETCH` é inevitável.
+- **O otimizador escolhe mesmo assim o índice** (sem `hint`, o plano é `FETCH > IXSCAN`). O MongoDB escolhe o plano com uma "corrida" curta entre candidatos, avaliando os primeiros resultados, e não estima o custo total. Neste tipo de consulta isso leva a uma escolha pior. Se esta consulta fosse frequente, valeria a pena forçar `hint({"$natural": 1})`.
 
-### Considerações finais
+### C4 — Custo dos índices
 
-O índice composto em `user_id` e `timestamp` foi escolhido por corresponder a uma operação frequente da aplicação: consultar o histórico recente de um utilizador. A sua utilidade deve ser avaliada através do número de documentos examinados, das entradas de índice percorridas e do tempo de execução.
+| Índice em `user_interactions` | Tamanho (MB) |
+|---|---:|
+| `_id_` | 9,2 |
+| `event_id_1` (único, UUID) | 14,4 |
+| `user_id_1_timestamp_-1` | 3,9 |
+| `event_type_1_timestamp_-1` | 3,7 |
+| dados da collection | 61,3 |
 
-Importa ainda considerar que os índices ocupam espaço adicional e introduzem algum custo nas operações de escrita, uma vez que têm de ser atualizados quando são inseridos, alterados ou removidos documentos.
+- Os índices somam 31 MB, cerca de metade do tamanho dos dados. O mais caro é o de `event_id`: as chaves são UUIDs de 36 caracteres e aleatórios, que comprimem mal. Os índices compostos são pequenos porque o WiredTiger comprime os prefixos repetidos (`user_id`, `event_type`).
+- O índice `event_id` só existe para garantir idempotência (não registar o mesmo evento duas vezes). É um compromisso consciente entre espaço e garantia de unicidade.
+- Cada inserção tem de atualizar 4 árvores B em vez de 1. No Atlas, a medição da escrita no cliente (5 000 inserções em lotes de 1 000) foi dominada pela latência de rede e a diferença ficou dentro do ruído (12,8 s sem índices secundários e 7,5 s com eles). Por isso não se tiram conclusões quantitativas sobre o custo de escrita. Esta limitação é assinalada no relatório.
 
+### Conclusões do cenário NoSQL
+
+1. Um índice é muito eficaz quando o filtro é **seletivo** e o índice cobre **também a ordenação** (C1 e C2): o trabalho passa a ser proporcional ao resultado e não ao tamanho da collection.
+2. A **ordem dos campos** num índice composto (ESR) decide se a ordenação é feita pelo índice ou em memória (C1, comparação com o índice só em `user_id`).
+3. Com filtros **pouco seletivos**, o índice não ajuda e pode piorar, porque os acessos aleatórios (`FETCH`) custam mais do que uma leitura sequencial (C3). O otimizador nem sempre o deteta.
+4. Os índices têm **custo de espaço e de escrita** (C4). Por isso só foram criados para as consultas frequentes da aplicação.
 
 ## Cenário vetorial (Qdrant)
 **Consulta analisada.** Pesquisa semântica (top 10) com filtro no payload, como a que a aplicação faz quando o utilizador escreve uma frase e escolhe uma cidade e/ou categoria. O índice analisado é o **índice de payload** do tipo `KEYWORD` nos campos `cidade` e `categoria` (`create_payload_index`), que no Qdrant faz o papel de um índice secundário. O índice vetorial (HNSW) existe nas duas coleções.
