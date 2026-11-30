@@ -11,36 +11,21 @@ from folium.plugins import MarkerCluster
 from streamlit_folium import st_folium
 
 from app.services.fotos_service import foto_principal
-from app.ui.visual import COR_OUTRA, CORES, IMG, SRC
+from app.ui.visual import COR_OUTRA, CORES, ICONE_OUTRO, ICONES, IMG, SRC
 
-# O mapa é desenhado num quadro à parte, onde a fonte de ícones do Streamlit
-# não existe. Usamos a Font Awesome, que o Folium já traz.
-# Ícone de cada categoria (parecido com o da legenda)
-ICONES_MAPA = {
-    "restaurante": "fa-utensils",
-    "café": "fa-mug-hot",
-    "bar": "fa-martini-glass",
-    "museu": "fa-building-columns",
-    "praia": "fa-umbrella-beach",
-    "miradouro": "fa-binoculars",
-    "igreja": "fa-church",
-    "monumento": "fa-monument",
-    "parque": "fa-tree",
-    "mercado": "fa-store",
-    "atividade": "fa-person-hiking",
-}
-ICONE_MAPA_OUTRO = "fa-location-dot"
+# O mapa é desenhado num quadro à parte; os ícones (Font Awesome) já vêm com o Folium.
 
-# Aspeto dos grupos: círculo escuro com o número de locais, maior quando tem mais
+# Aspeto dos grupos: círculo azul-petróleo (a cor da app) com o número de locais,
+# maior quando tem mais
 GRUPO_JS = """
 function(grupo) {
     var n = grupo.getChildCount();
     var tamanho = n < 10 ? 34 : (n < 50 ? 42 : 52);
     return L.divIcon({
         html: '<div style="width:' + tamanho + 'px;height:' + tamanho + 'px;border-radius:50%;' +
-              'background:rgba(31,41,55,.88);color:white;font:600 13px sans-serif;' +
+              'background:rgba(14,110,126,.92);color:white;font:600 13px sans-serif;' +
               'display:flex;align-items:center;justify-content:center;' +
-              'box-shadow:0 0 0 6px rgba(31,41,55,.22)">' + n + '</div>',
+              'box-shadow:0 0 0 6px rgba(14,110,126,.25)">' + n + '</div>',
         className: '',
         iconSize: [tamanho, tamanho]
     });
@@ -55,7 +40,7 @@ def _cor(categoria: str) -> str:
 
 def _icone(categoria: str, tamanho: int) -> str:
     """Ícone da categoria (Font Awesome), em branco."""
-    classe = ICONES_MAPA.get(categoria, ICONE_MAPA_OUTRO)
+    classe = ICONES.get(categoria, ICONE_OUTRO)
     return f'<i class="fa-solid {classe}" style="font-size:{tamanho}px;color:white"></i>'
 
 

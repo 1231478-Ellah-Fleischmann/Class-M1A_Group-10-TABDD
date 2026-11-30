@@ -30,17 +30,24 @@ from app.services.pois_service import (  # noqa: E402
     semelhantes,
     todos_os_pois,
 )
-from app.ui.mapa import legenda, mapa_pois  # noqa: E402
+from app.ui.mapa import mapa_pois  # noqa: E402
 from app.ui.mapa_agrupado import mapa_agrupado  # noqa: E402
-from app.ui.visual import arredores_poi, carregar_estilos, galeria_poi, imagem_poi  # noqa: E402
+from app.ui.visual import (  # noqa: E402
+    arredores_poi,
+    carregar_estilos,
+    galeria_poi,
+    imagem_poi,
+    legenda,
+    marca,
+)
 
-st.set_page_config(page_title="Turismo inteligente", page_icon="🧭", layout="wide")
-carregar_estilos()  # classe dos ícones das categorias
+st.set_page_config(page_title="Turismo inteligente", page_icon=":material/explore:", layout="wide")
+carregar_estilos()  # tema, cartões, ícones e legenda (app/ui/visual.py)
 
-PAGINA_EXPLORAR = "🔎 Explorar"
-PAGINA_PARA_TI = "✨ Para ti"
-PAGINA_MAPA = "🗺️ Mapa"
-PAGINA_PERFIL = "👤 Perfil"
+PAGINA_EXPLORAR = ":material/search: Explorar"
+PAGINA_PARA_TI = ":material/auto_awesome: Para ti"
+PAGINA_MAPA = ":material/map: Mapa"
+PAGINA_PERFIL = ":material/person: Perfil"
 
 # Memória entre cliques
 st.session_state.setdefault("utilizador", None)  # dicionário do utilizador com sessão
@@ -138,7 +145,7 @@ def linha_info(p: dict) -> str:
 
 def mostrar_poi(p: dict, chave: str) -> None:
     """Cartão de um POI: foto (ou cartão da categoria) à esquerda, dados à direita."""
-    with st.container(border=True):
+    with st.container(border=True, key=f"cartao-{chave}-{p['id']}"):
         col_foto, col_texto = st.columns([1, 2])
         with col_foto:
             st.markdown(imagem_poi(p, altura=120), unsafe_allow_html=True)
@@ -149,21 +156,25 @@ def mostrar_poi(p: dict, chave: str) -> None:
                 info += f" · semelhança {p['score']:.3f}"
             st.caption(info)
             if p.get("morada"):
-                st.write(f"📍 {p['morada']}")
+                st.write(f":material/location_on: {p['morada']}")
             if p["origem"] == "qdrant":
-                st.caption("⚠️ Detalhes indisponíveis (POI não encontrado no MySQL).")
+                st.caption(":material/warning: Detalhes indisponíveis "
+                           "(POI não encontrado no MySQL).")
             st.button("Ver detalhes", key=f"{chave}-{p['id']}", on_click=abrir_poi,
                       args=(p["id"],))
 
 
 def botao_favorito(utilizador: dict | None, poi_id: int) -> None:
-    """❤️ guardar / 💔 remover dos favoritos (MySQL)."""
+    """Guardar / remover dos favoritos (MySQL)."""
     if not utilizador:
         st.caption("Entra na tua conta para guardar este local nos favoritos.")
         return
     e_favorito = poi_id in obter_favoritos(utilizador["id"])
-    rotulo = "💔 Remover dos favoritos" if e_favorito else "❤️ Guardar nos favoritos"
-    if st.button(rotulo, key=f"fav-{poi_id}"):
+    if e_favorito:
+        rotulo, icone, tipo = "Remover dos favoritos", ":material/heart_minus:", "secondary"
+    else:
+        rotulo, icone, tipo = "Guardar nos favoritos", ":material/favorite:", "primary"
+    if st.button(rotulo, icon=icone, type=tipo, key=f"fav-{poi_id}"):
         erro = alternar_favorito(utilizador["id"], poi_id, guardar=not e_favorito)
         if erro:
             st.warning(erro)
@@ -175,24 +186,24 @@ def botao_favorito(utilizador: dict | None, poi_id: int) -> None:
 
 def barra_lateral() -> dict | None:
     with st.sidebar:
-        st.header("🧭 Turismo inteligente")
+        st.markdown(marca(), unsafe_allow_html=True)
         st.radio("Página", [PAGINA_EXPLORAR, PAGINA_MAPA, PAGINA_PARA_TI, PAGINA_PERFIL],
-                 key="pagina", on_change=voltar)
+                 key="pagina", on_change=voltar, label_visibility="collapsed")
         st.divider()
 
         utilizador = st.session_state.utilizador
         if utilizador:
-            st.success(f"Olá, **{utilizador['nome']}**!")
+            st.success(f"Olá, **{utilizador['nome']}**!", icon=":material/waving_hand:")
             st.caption(utilizador["email"])
-            st.button("Sair", on_click=sair)
+            st.button("Sair", icon=":material/logout:", on_click=sair)
             return utilizador
 
-        st.subheader("👤 Conta")
+        st.subheader(":material/account_circle: Conta")
         tab_entrar, tab_criar = st.tabs(["Entrar", "Criar conta"])
         with tab_entrar:
             with st.form("login"):
                 email = st.text_input("Email", placeholder="utilizador1@exemplo.pt")
-                if st.form_submit_button("Entrar"):
+                if st.form_submit_button("Entrar", type="primary"):
                     u = entrar(email)
                     if u:
                         st.session_state.utilizador = u
@@ -203,7 +214,7 @@ def barra_lateral() -> dict | None:
                 nome = st.text_input("Nome")
                 email_novo = st.text_input("Email")
                 pais = st.text_input("País (opcional)")
-                if st.form_submit_button("Criar conta"):
+                if st.form_submit_button("Criar conta", type="primary"):
                     u, erro = criar_conta(nome, email_novo, pais)
                     if erro:
                         st.error(erro)
@@ -219,7 +230,7 @@ def barra_lateral() -> dict | None:
 def pagina_pesquisa() -> None:
     cidades, categorias = opcoes_filtros()
 
-    st.title("🔎 Explorar")
+    st.title("Explorar")
     st.caption("Descreve o que procuras por palavras tuas")
 
     with st.form("pesquisa"):
@@ -232,7 +243,7 @@ def pagina_pesquisa() -> None:
         cidade = col1.selectbox("Cidade", ["Todas"] + cidades, key="cidade")
         categoria = col2.selectbox("Categoria", ["Todas"] + categorias, key="categoria")
         limite = col3.number_input("Resultados", min_value=1, max_value=20, key="limite")
-        pesquisar = st.form_submit_button("Pesquisar")
+        pesquisar = st.form_submit_button("Pesquisar", type="primary", icon=":material/search:")
 
     if pesquisar and not texto.strip():
         st.warning("Escreve o que procuras.")
@@ -259,7 +270,7 @@ def pagina_pesquisa() -> None:
                 cidade=cidade_final,
                 categoria=categoria_final,
             )
-        st.caption(f"⏱️ Pesquisa: {(time.perf_counter() - inicio) * 1000:.0f} ms")
+        st.caption(f":material/timer: Pesquisa: {(time.perf_counter() - inicio) * 1000:.0f} ms")
 
         if not st.session_state.resultados:
             st.info("Nenhum POI encontrado com estes filtros.")
@@ -268,7 +279,8 @@ def pagina_pesquisa() -> None:
     if not resultados:
         return
     if st.session_state.detetados:
-        st.caption(f"🔎 Filtros detetados no texto: {st.session_state.detetados}")
+        st.caption(f":material/filter_alt: Filtros detetados no texto: "
+                   f"{st.session_state.detetados}")
 
     col_lista, col_mapa = st.columns([3, 2])
     with col_lista:
@@ -285,13 +297,13 @@ def na_cidade(cidade: str) -> str:
 
 def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
     subir_ao_topo(poi_id)
-    st.button("← Voltar", on_click=voltar)
+    st.button("Voltar", icon=":material/arrow_back:", on_click=voltar)
 
     poi = obter_poi(poi_id)
     if poi is None:
         st.error("POI não encontrado.")
         return
-        # Histórico (MongoDB): registar a visita uma vez por abertura, não a cada clique
+    # Histórico (MongoDB): registar a visita uma vez por abertura, não a cada clique
     if utilizador and st.session_state.ultima_visita != poi_id:
         st.session_state.ultima_visita = poi_id
         registar_visita(utilizador["id"], poi_id)
@@ -309,18 +321,18 @@ def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
         galeria_poi(poi)      # foto grande + outras fotos do sítio + créditos
     with col_info:
         if poi.get("morada"):
-            st.write(f"📍 {poi['morada']}")
+            st.write(f":material/location_on: {poi['morada']}")
         if poi.get("descricao"):
             st.write(poi["descricao"])
         if poi["origem"] == "qdrant":
-            st.caption("⚠️ Detalhes indisponíveis (POI não encontrado no MySQL).")
+            st.caption(":material/warning: Detalhes indisponíveis (POI não encontrado no MySQL).")
         botao_favorito(utilizador, poi_id)
     arredores_poi(poi)        # fotos tiradas ao lado (secção à parte)
 
     # Semelhantes na mesma cidade: lista e mapa lado a lado
     st.divider()
     st.subheader(f"Também {na_cidade(poi['cidade'])}")
-    st.caption(f"⏱️ Semelhantes: {tempo:.0f} ms")
+    st.caption(f":material/timer: Semelhantes: {tempo:.0f} ms")
     col_lista, col_mapa = st.columns([3, 2])
     with col_lista:
         for p in nesta_cidade:
@@ -338,7 +350,7 @@ def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
 
 
 def pagina_mapa() -> None:
-    st.title("🗺️ Mapa")
+    st.title("Mapa")
     st.caption("Todos os locais. Os pontos próximos juntam-se num círculo com o número "
                "de locais; aproxima o mapa ou clica no círculo para os separar.")
 
@@ -375,27 +387,28 @@ def pagina_mapa() -> None:
     with col_info:
         selecionado = next((p for p in pois if p["id"] == st.session_state.selecionado), None)
         if selecionado:
-            with st.container(border=True):
+            with st.container(border=True, key="cartao-mapa-selecionado"):
                 st.markdown(imagem_poi(selecionado, altura=160), unsafe_allow_html=True)
                 st.markdown(f"**{selecionado['nome']}**")
                 st.caption(linha_info(selecionado))
                 if selecionado.get("morada"):
-                    st.write(f"📍 {selecionado['morada']}")
+                    st.write(f":material/location_on: {selecionado['morada']}")
                 st.button("Ver detalhes", key=f"mapa-geral-{selecionado['id']}",
                           on_click=abrir_poi, args=(selecionado["id"],),
                           use_container_width=True)
         else:
-            st.info("Clica num ponto do mapa para veres o local aqui.")
+            st.info("Clica num ponto do mapa para veres o local aqui.",
+                    icon=":material/touch_app:")
 
 
 def pagina_para_ti(utilizador: dict | None) -> None:
-    st.title("✨ Para ti")
+    st.title("Para ti")
     if not utilizador:
         st.info("Entra na tua conta (na barra lateral) para veres recomendações personalizadas.")
         return
 
     favoritos = pois_favoritos(utilizador["id"])
-    with st.expander(f"❤️ Os teus favoritos ({len(favoritos)})"):
+    with st.expander(f"Os teus favoritos ({len(favoritos)})", icon=":material/favorite:"):
         if not favoritos:
             st.write("Ainda não tens favoritos.")
         for p in favoritos:
@@ -403,7 +416,8 @@ def pagina_para_ti(utilizador: dict | None) -> None:
                       key=f"lista-fav-{p['id']}", on_click=abrir_poi, args=(p["id"],))
 
     if not favoritos:
-        st.info("Guarda alguns locais com ❤️ para receberes recomendações.")
+        st.info("Guarda alguns locais nos favoritos para receberes recomendações.",
+                icon=":material/favorite:")
         return
 
     cidades, _ = opcoes_filtros()
@@ -425,15 +439,16 @@ def pagina_para_ti(utilizador: dict | None) -> None:
     with col_mapa:
         mapa_clicavel(recomendacoes, "mapa-para-ti")
 
+
 TIPOS_EVENTO = {
-    "favorito": "❤️ Guardaste nos favoritos",
-    "view": "👀 Visitaste",
+    "favorito": ":material/favorite: Guardaste nos favoritos",
+    "view": ":material/visibility: Visitaste",
 }
 
 
 def cartao_favorito(p: dict, utilizador: dict) -> None:
     """Cartão de um favorito: foto em cima, dados e botões em baixo."""
-    with st.container(border=True):
+    with st.container(border=True, key=f"cartao-favorito-{p['id']}"):
         st.markdown(imagem_poi(p, altura=150), unsafe_allow_html=True)
         st.markdown(f"**{p['nome']}**")
         st.caption(linha_info(p))
@@ -442,8 +457,8 @@ def cartao_favorito(p: dict, utilizador: dict) -> None:
         col_ver, col_remover = st.columns(2)
         col_ver.button("Ver detalhes", key=f"perfil-ver-{p['id']}", on_click=abrir_poi,
                        args=(p["id"],), use_container_width=True)
-        if col_remover.button("💔 Remover", key=f"perfil-rem-{p['id']}",
-                              use_container_width=True):
+        if col_remover.button("Remover", icon=":material/heart_minus:",
+                              key=f"perfil-rem-{p['id']}", use_container_width=True):
             erro = alternar_favorito(utilizador["id"], p["id"], guardar=False)
             if erro:
                 st.warning(erro)
@@ -452,7 +467,7 @@ def cartao_favorito(p: dict, utilizador: dict) -> None:
 
 
 def pagina_perfil(utilizador: dict | None) -> None:
-    st.title("👤 Perfil")
+    st.title("Perfil")
     if not utilizador:
         st.info("Entra na tua conta (na barra lateral) para veres o teu perfil.")
         return
@@ -466,7 +481,7 @@ def pagina_perfil(utilizador: dict | None) -> None:
         st.subheader(utilizador["nome"])
         st.caption(utilizador["email"])
         if utilizador.get("pais_origem"):
-            st.write(f"🌍 {utilizador['pais_origem']}")
+            st.write(f":material/public: {utilizador['pais_origem']}")
         if utilizador.get("data_registo"):
             st.caption(f"Membro desde {utilizador['data_registo']:%d/%m/%Y}")
     with col_numeros:
@@ -476,12 +491,14 @@ def pagina_perfil(utilizador: dict | None) -> None:
         m3.metric("Categoria preferida", resumo["categoria_top"] or "—")
 
     tab_fav, tab_hist, tab_aval = st.tabs(
-        [f"❤️ Favoritos ({resumo['total']})", "🕘 Histórico", "⭐ Avaliações"]
+        [f":material/favorite: Favoritos ({resumo['total']})", ":material/history: Histórico",
+         ":material/star: Avaliações"]
     )
 
     with tab_fav:
         if not favoritos:
-            st.info("Ainda não tens favoritos. Guarda locais com ❤️ na página de cada local.")
+            st.info("Ainda não tens favoritos. Guarda locais na página de cada local.",
+                    icon=":material/favorite:")
         else:
             cidades = sorted({p["cidade"] for p in favoritos})
             cidade = st.selectbox("Cidade", ["Todas"] + cidades, key="perfil_cidade")
@@ -490,19 +507,19 @@ def pagina_perfil(utilizador: dict | None) -> None:
             for i, p in enumerate(lista):
                 with colunas[i % 3]:
                     cartao_favorito(p, utilizador)
-            with st.expander("🗺️ Ver favoritos no mapa"):
+            with st.expander("Ver favoritos no mapa", icon=":material/map:"):
                 mapa_clicavel(lista, "mapa-perfil", altura=400)
 
     with tab_hist:
         eventos, com_mongo = historico(utilizador["id"])
         if not com_mongo:
-            st.caption("ℹ️ Por agora o histórico mostra os favoritos guardados (MySQL). "
-                       "As visitas aos locais aparecem quando o MongoDB estiver ligado.")
+            st.caption(":material/info: Por agora o histórico mostra os favoritos guardados "
+                       "(MySQL). As visitas aos locais aparecem quando o MongoDB estiver ligado.")
         if not eventos:
             st.write("Ainda não há atividade.")
         for i, e in enumerate(eventos):
             p = e["poi"]
-            with st.container(border=True):
+            with st.container(border=True, key=f"cartao-historico-{i}"):
                 col_foto, col_texto, col_botao = st.columns([1, 5, 2])
                 with col_foto:
                     st.markdown(imagem_poi(p, altura=60), unsafe_allow_html=True)
@@ -515,7 +532,9 @@ def pagina_perfil(utilizador: dict | None) -> None:
 
     with tab_aval:
         st.info("As tuas avaliações (estrelas e comentários) vão aparecer aqui quando "
-                "estiverem guardadas no MongoDB.")
+                "estiverem guardadas no MongoDB.", icon=":material/star:")
+
+
 # ---------- arranque ----------
 
 preparar_app()
