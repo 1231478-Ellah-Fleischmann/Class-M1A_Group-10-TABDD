@@ -1,3 +1,3 @@
 # Declaração de uso de ferramentas de IA
 
-O enunciado exige a declaração do uso de ferramentas de IA. O registo detalhado está em `AI_USAGE.md`, na raiz do repositório; deve ser copiado ou resumido aqui na versão final.
+Ao longo do projeto, o grupo utilizou ferramentas de IA generativa (como o Claude, da Anthropic) como apoio ao trabalho: para esclarecer conceitos, discutir alternativas de modelação, gerar rascunhos de código. As decisões de modelação e de arquitetura foram tomadas pelo grupo e ajustadas com base no feedback da professora. Todo o conteúdo gerado com IA foi revisto, adaptado e validado por nós: o código foi testado contra os servidores das bases de dados, os resultados foram conferidos (contagens, planos de execução e tempos) e os textos foram revistos e corrigidos. Os dados de utilizadores, favoritos, interações e reviews são sintéticos. Todos os membros conseguem explicar e justificar o trabalho apresentado.

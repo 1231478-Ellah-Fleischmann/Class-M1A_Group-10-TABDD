@@ -103,4 +103,4 @@ Testes e benchmarks do MongoDB:
 
 ## Declaração de uso de IA
 
-O enunciado exige a declaração do uso de ferramentas de IA. O registo está em [AI_USAGE.md](AI_USAGE.md) e é resumido em `docs/relatorio/08_uso_ia.md`.
+O enunciado exige a declaração do uso de ferramentas de IA. A declaração está em [docs/relatorio/08_uso_ia.md](docs/relatorio/08_uso_ia.md).
