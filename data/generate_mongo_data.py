@@ -31,7 +31,7 @@ from pymongo import UpdateOne
 
 from app.repositories.nosql.mongodb_repository import MongoDBRepository
 
-POIS_FILE = Path(__file__).parent / "sample" / "pois_teste_modelos.json"
+POIS_FILE = Path(__file__).parent / "pois.json"
 LOCATION_FILE = Path(__file__).parent / "pois.json"
 BATCH = 10_000
 
@@ -51,13 +51,44 @@ SEARCH_TEMPLATES = [
     "{cat} em {city}", "{cat} para visitar em {city}", "melhores {cat} perto do centro de {city}",
     "{cat} calmos para famílias", "{cat} com vista", "{cat} baratos em {city}", "{cat}",
 ]
-REVIEW_TEXTS = [
-    "Gostei muito, vale a pena a visita.", "Experiência agradável mas estava cheio de gente.",
-    "Excelente! Voltarei com certeza.", "Bonito, mas um pouco caro para o que oferece.",
-    "Atendimento simpático e espaço muito limpo.", "Não correspondeu às expectativas.",
-    "Ideal para ir com crianças.", "A vista é fantástica ao fim da tarde.",
-    "Bom local para fotografias.", "Recomendo visitar de manhã cedo para evitar filas.",
-]
+# Frases das reviews separadas pela nota, para o texto bater certo com as estrelas
+TEXTOS_POR_NOTA = {
+    5: ["Excelente! Voltarei com certeza.", "Superou as expectativas, recomendo a todos.",
+        "Um dos melhores sítios que visitei em Portugal.", "Simplesmente fantástico."],
+    4: ["Gostei muito, vale a pena a visita.", "Muito bom, só não dou 5 estrelas por causa das filas.",
+        "Boa experiência, recomendo.", "Agradável e bem cuidado."],
+    3: ["Razoável, nada de especial.", "Experiência agradável, mas estava cheio de gente.",
+        "Bonito, mas um pouco caro para o que oferece.", "Esperava um pouco mais, mas não é mau."],
+    2: ["Não correspondeu às expectativas.", "Mal organizado, não gostei muito.",
+        "Muito caro para o que oferece.", "Fraco, não voltaria."],
+    1: ["Péssima experiência, não recomendo.", "Uma desilusão completa.",
+        "Perdemos o nosso tempo, evitem.", "Mau atendimento e espaço descuidado."],
+}
+# Frases de cada categoria: "bom" junta-se às notas 4-5, "mau" às notas 1-2 (a nota 3 leva uma das duas)
+TEXTOS_POR_CATEGORIA = {
+    "museu": {"bom": ["A coleção está muito bem organizada.", "Os textos explicativos são muito claros."],
+              "mau": ["Metade das salas estava fechada.", "Pouca informação sobre as peças."]},
+    "monumento": {"bom": ["A história do sítio é impressionante.", "Está muito bem conservado."],
+                  "mau": ["Falta informação para os visitantes.", "Partes em obras e sem acesso."]},
+    "restaurante": {"bom": ["O peixe estava ótimo e o serviço foi rápido.", "Comida caseira e doses generosas."],
+                    "mau": ["A comida veio fria.", "Esperámos quase uma hora pelos pratos."]},
+    "parque": {"bom": ["Ótimo para passear e fazer piqueniques.", "Muito verde e bem tratado."],
+               "mau": ["Pouca sombra e caixotes do lixo cheios.", "Relva e caminhos mal cuidados."]},
+    "praia": {"bom": ["Areia limpa e água transparente.", "Boa para ir com crianças, tem nadador-salvador."],
+              "mau": ["Muito cheia e com lixo na areia.", "Difícil arranjar estacionamento."]},
+    "café": {"bom": ["O café é ótimo e os pastéis também.", "Ambiente acolhedor para ler um livro."],
+             "mau": ["Os bolos não estavam frescos.", "Serviço muito lento."]},
+    "igreja": {"bom": ["O interior é lindíssimo.", "Um sítio calmo, com muita história."],
+               "mau": ["Estava fechada no horário anunciado.", "Pouca informação sobre a igreja."]},
+    "atividade": {"bom": ["Os guias foram simpáticos e profissionais.", "Uma experiência diferente e divertida."],
+                  "mau": ["Mal organizado e começou muito atrasado.", "Caro para o tempo que dura."]},
+    "miradouro": {"bom": ["A vista ao pôr do sol é fantástica.", "Ótimo para fotografias."],
+                  "mau": ["Cheio de gente, mal se vê a paisagem.", "Difícil de lá chegar."]},
+    "mercado": {"bom": ["Produtos frescos e bancas variadas.", "Bom sítio para provar produtos locais."],
+                "mau": ["Muitas bancas fechadas.", "Preços pensados para turistas."]},
+    "bar": {"bom": ["Bons cocktails e boa música.", "Ambiente animado e empregados simpáticos."],
+            "mau": ["Bebidas caras e música demasiado alta.", "Serviço demorado."]},
+}
 REVIEW_TAGS = ["vista", "família", "caro", "barato", "cheio", "calmo", "acessível", "romântico"]
 
 
@@ -168,27 +199,47 @@ def make_interactions(
         yield batch
 
 
+def review_text(rating: int, category: str, rnd: random.Random) -> str:
+    """Texto coerente com a nota: uma frase geral da nota + (muitas vezes) uma frase da categoria."""
+    sentences = [rnd.choice(TEXTOS_POR_NOTA[rating])]
+    by_type = TEXTOS_POR_CATEGORIA.get(category)
+    if by_type and rnd.random() < 0.7:
+        if rating >= 4:
+            kind = "bom"
+        elif rating <= 2:
+            kind = "mau"
+        else:
+            kind = rnd.choice(["bom", "mau"])   # nota 3: às vezes uma coisa boa, às vezes uma má
+        sentences.append(rnd.choice(by_type[kind]))
+    return " ".join(sentences)
+
+
 def make_reviews(n: int, n_users: int, pois: list[dict], rnd: random.Random):
-    """Reviews com par (user_id, poi_id) único; devolve também os eventos 'review'."""
+    """Reviews com par (user_id, poi_id) único.
+    Cada POI tem uma 'qualidade' (média esperada) e as notas variam à volta dela,
+    para haver locais com média alta e outros com média baixa, como numa plataforma real."""
     now = datetime.now(timezone.utc)
+    quality = {p["id"]: rnd.uniform(2.8, 4.8) for p in pois}
+    category = {p["id"]: p["categoria"] for p in pois}
     pairs: set[tuple[int, int]] = set()
     n = min(n, n_users * len(pois))
     while len(pairs) < n:
         pairs.add((rnd.randint(1, n_users), rnd.choice(pois)["id"]))
     reviews = []
-    for uid, pid in pairs:
+    for uid, pid in sorted(pairs):   # ordenado: com a mesma semente, os dados saem sempre iguais
         created = now - timedelta(seconds=rnd.randint(0, 365 * 24 * 3600))
         replies = [
             {"user_id": rnd.randint(1, n_users), "text": "Obrigado pela dica!", "created_at": created + timedelta(days=1)}
             for _ in range(rnd.choice([0, 0, 0, 1, 2]))
         ]
+        rating = min(5, max(1, round(rnd.gauss(quality[pid], 0.9))))
         reviews.append(
             {
                 "user_id": uid,
                 "poi_id": pid,
-                "rating": rnd.randint(1, 5),
+                "rating": rating,
                 "title": None,
-                "text": " ".join(rnd.sample(REVIEW_TEXTS, rnd.randint(1, 3))),
+                "text": review_text(rating, category[pid], rnd),
                 "tags": rnd.sample(REVIEW_TAGS, rnd.randint(0, 2)),
                 "language": "pt",
                 "replies": replies,
