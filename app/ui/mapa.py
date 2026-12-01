@@ -8,18 +8,6 @@ from app.services.fotos_service import foto_principal
 from app.ui.visual import COR_OUTRA, CORES, ICONE_OUTRO, ICONES
 
 
-def legenda(categorias: list[str]) -> None:
-    """Legenda das categorias: ícone com a cor de cada uma."""
-    partes = []
-    for c in sorted(set(categorias)):
-        r, g, b = CORES.get(c, COR_OUTRA)
-        partes.append(
-            f'<span style="white-space:nowrap"><span class="icone" style="color:rgb({r},{g},{b});'
-            f'font-size:18px;vertical-align:-4px">{ICONES.get(c, ICONE_OUTRO)}</span> {c}</span>'
-        )
-    st.markdown(" &nbsp; ".join(partes), unsafe_allow_html=True)
-
-
 def _enquadrar(df: pd.DataFrame) -> pdk.ViewState:
     """Centra o mapa nos pontos e escolhe o zoom conforme a distância entre eles."""
     lat_min, lat_max = df["lat"].min(), df["lat"].max()
@@ -110,7 +98,7 @@ def mapa_pois(pois: list[dict], chave: str, destaque_id: int | None = None,
             # O pydeck troca {coluna} pelo valor da coluna (como texto, não como HTML)
             "html": "<div style='height:110px;border-radius:10px;margin-bottom:8px;display:flex;"
                     "align-items:center;justify-content:center;color:white;background:{fundo}'>"
-                    "<span class='icone' style='font-size:40px'>{icone}</span></div>"
+                    "<i class='fa-solid {icone}' style='font-size:34px'></i></div>"
                     "<b>{nome}</b><br/><span style='opacity:.75'>{categoria} · {cidade}</span>",
             "style": {
                 "backgroundColor": "white",
