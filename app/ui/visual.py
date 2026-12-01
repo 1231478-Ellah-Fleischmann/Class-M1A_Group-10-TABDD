@@ -199,6 +199,26 @@ h1, h2, h3 { letter-spacing: -0.01em; }
     align-items: center; justify-content: center; color: white; font-size: 10px;
 }
 
+/* ----- avaliações ----- */
+.estrelas { color: #F5A623; letter-spacing: 1px; white-space: nowrap; }
+.media { display: flex; align-items: center; gap: 1rem; background: white;
+         border: 1px solid #DCE6EA; border-radius: 16px; padding: 14px 18px; margin-bottom: 12px; }
+.media-valor { font-family: 'DM Serif Display', serif; font-size: 2.8rem; line-height: 1;
+               color: #1E2A32; }
+.media-texto { color: #5B6B75; font-size: .85rem; margin-top: 4px; }
+.comentario { background: white; border: 1px solid #DCE6EA; border-radius: 16px;
+              padding: 14px 16px; margin-bottom: 10px; }
+.comentario-topo { display: flex; align-items: center; gap: .7rem; margin-bottom: 6px; }
+.comentario-nome { font-weight: 600; font-size: .92rem; color: #1E2A32; }
+.comentario-data { color: #5B6B75; font-size: .78rem; }
+.comentario-texto { color: #33434C; font-size: .92rem; line-height: 1.5; }
+
+/* ----- distância (perto daqui) ----- */
+.distancia { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem;
+             font-weight: 600; color: COR_PRINCIPAL; background: rgba(14,110,126,.08);
+             padding: 2px 9px; border-radius: 999px; margin-left: 6px; }
+
+
 /* deixar a caixa dos pontos sair para fora do mapa, em vez de ficar cortada */
 .stDeckGlJsonChart div { overflow: visible !important; }
 """
@@ -326,12 +346,13 @@ def destaque_poi(poi: dict) -> str:
             f'{escape(poi["cidade"])}</div></div></div>')
 
 
-def texto_poi(poi: dict, info: str) -> str:
-    """Chip da categoria, nome, informação e morada de um POI (HTML)."""
+def texto_poi(poi: dict, info: str, extra: str = "") -> str:
+    """Chip da categoria, nome, informação e morada de um POI (HTML).
+    extra: HTML que fica ao lado do chip (ex.: a distância)."""
     morada = (f'<div class="poi-morada"><i class="fa-solid fa-location-dot" '
               f'style="color:{COR_PRINCIPAL};margin-right:6px"></i>{escape(poi["morada"])}</div>'
               if poi.get("morada") else "")
-    return (f'<div style="margin-top:8px">{chip_categoria(poi["categoria"])}'
+    return (f'<div style="margin-top:8px">{chip_categoria(poi["categoria"])}{extra}'
             f'<div class="poi-nome">{escape(poi["nome"])}</div>'
             f'<div class="poi-meta">{escape(info)}</div>{morada}</div>')
 
@@ -423,3 +444,49 @@ def arredores_poi(poi: dict) -> None:
             with coluna:
                 html(imagem(foto["url"], 110))
                 st.caption(credito(foto))
+
+
+
+# ---------- avaliações (MongoDB) ----------
+
+def estrelas(valor: float | None, tamanho: int = 14) -> str:
+    """Cinco estrelas: cheias, meia ou vazias, conforme o valor (0 a 5) (HTML)."""
+    valor = valor or 0
+    partes = []
+    for i in range(1, 6):
+        if valor >= i:
+            classe = "fa-solid fa-star"
+        elif valor >= i - 0.5:
+            classe = "fa-solid fa-star-half-stroke"
+        else:
+            classe = "fa-regular fa-star"
+        partes.append(f'<i class="{classe}"></i>')
+    return f'<span class="estrelas" style="font-size:{tamanho}px">{"".join(partes)}</span>'
+
+
+def media_avaliacoes(media: float | None, contagem: int) -> str:
+    """Média grande, estrelas e número de avaliações (HTML)."""
+    if not contagem:
+        return ('<div class="media"><div class="media-texto">Ainda ninguém avaliou este local. '
+                'Sê o primeiro!</div></div>')
+    texto = "1 avaliação" if contagem == 1 else f"{contagem} avaliações"
+    return (f'<div class="media"><div class="media-valor">{media:.1f}</div>'
+            f'<div>{estrelas(media, 20)}<div class="media-texto">{texto}</div></div></div>')
+
+
+def comentario(review: dict, autor: str, titulo: str | None = None) -> str:
+    """Cartão de um comentário: avatar, nome, estrelas, data e texto (HTML).
+    titulo: no Perfil mostra o nome do local em vez do nome do autor."""
+    nome = titulo or autor
+    return (f'<div class="comentario"><div class="comentario-topo">{avatar(autor, 34)}<div>'
+            f'<div class="comentario-nome">{escape(nome)}</div>'
+            f'<div>{estrelas(review.get("rating"), 12)} '
+            f'<span class="comentario-data">· {review["created_at"]:%d/%m/%Y}</span></div>'
+            f'</div></div><div class="comentario-texto">{escape(review["text"])}</div></div>')
+
+
+def distancia(metros: float) -> str:
+    """'350 m' ou '1,2 km', num chip (HTML)."""
+    texto = f"{metros:.0f} m" if metros < 1000 else f"{metros / 1000:.1f} km".replace(".", ",")
+    return (f'<span class="distancia"><i class="fa-solid fa-person-walking"></i>'
+            f'{texto}</span>')

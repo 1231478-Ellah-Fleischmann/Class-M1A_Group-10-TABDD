@@ -8,6 +8,7 @@ Sem MongoDB, a app mostra só os favoritos e não dá erro.
 
 import os
 from functools import lru_cache
+from datetime import datetime, timezone
 
 from pymongo.errors import PyMongoError
 
@@ -54,6 +55,12 @@ def registar_visita(user_id: int, poi_id: int) -> None:
     except PyMongoError as erro:
         print("Aviso: não foi possível registar a visita:", erro)
 
+def _sem_fuso(data: datetime) -> datetime:
+    """O MongoDB devolve datas com fuso (UTC) e o MySQL sem fuso.
+    Passa tudo a 'sem fuso' (em UTC) para se poderem ordenar juntas."""
+    if data.tzinfo is not None:
+        return data.astimezone(timezone.utc).replace(tzinfo=None)
+    return data
 
 def historico(user_id: int, limit: int = 30) -> tuple[list[dict], bool]:
     """Atividade mais recente primeiro: [{"tipo", "quando", "poi"}].
@@ -72,12 +79,12 @@ def historico(user_id: int, limit: int = 30) -> tuple[list[dict], bool]:
             for e in mongo.get_recent_interactions(user_id, limit=limit):
                 poi_id = (e.get("context") or {}).get("poi_id")
                 if poi_id is not None:
-                    eventos.append({"tipo": e["event_type"], "quando": e["timestamp"],
+                    eventos.append({"tipo": e["event_type"], "quando": _sem_fuso(e["timestamp"]),
                                     "poi_id": int(poi_id)})
         except PyMongoError as erro:
             print("Aviso: não foi possível ler o histórico do MongoDB:", erro)
 
-    # As duas bases dão datas sem fuso horário; para ordenar chega.
+    # Datas todas sem fuso (ver _sem_fuso), para se poderem ordenar juntas.
     eventos.sort(key=lambda e: e["quando"], reverse=True)
     eventos = eventos[:limit]
 

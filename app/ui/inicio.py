@@ -11,7 +11,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 
 from app.services.embeddings import get_model  # noqa: E402
-from app.services.localizacao_service import com_coordenadas  # noqa: E402
+from app.services.localizacao_service import com_coordenadas, coordenadas  # noqa: E402
 from app.services.perfil_service import (  # noqa: E402
     alternar_favorito,
     criar_conta,
@@ -22,6 +22,7 @@ from app.services.perfil_service import (  # noqa: E402
     resumo_favoritos,
 )
 from app.services.historico_service import historico, registar_visita  # noqa: E402
+from app.services.proximidade_service import pois_perto  # noqa: E402
 from app.services.reviews_service import (  # noqa: E402
     avaliacoes_do_utilizador,
     guardar_interesses,
@@ -51,11 +52,15 @@ from app.ui.visual import (  # noqa: E402
     capa,
     carregar_estilos,
     cartao_conta,
+    comentario,
     destaque_poi,
+    distancia,
+    estrelas,
     html,
     imagem_poi,
     legenda,
     marca,
+    media_avaliacoes,
     mosaico_categoria,
     numeros,
     outras_fotos_poi,
@@ -74,6 +79,9 @@ PAGINA_PERFIL = ":material/person: Perfil"
 # Página Explorar: POI cuja foto aparece na capa e POIs da secção "Imperdíveis"
 POI_CAPA = 14                    # Torre de Belém
 DESTAQUES = [449, 497, 24, 39]   # Torre dos Clérigos, Pena, Bom Jesus, Castelo de Guimarães
+
+# Página de um local: raio da secção "Perto daqui" (consulta geográfica no MongoDB)
+RAIO_PERTO_M = 2000
 
 # Memória entre cliques
 st.session_state.setdefault("utilizador", None)  # dicionário do utilizador com sessão
@@ -111,6 +119,14 @@ def opcoes_filtros() -> tuple[list[str], list[str]]:
 def locais_do_mapa() -> list[dict]:
     """Todos os POIs com coordenadas (guardados 10 minutos)."""
     return com_coordenadas(todos_os_pois())
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def nome_utilizador(user_id: int) -> str:
+    """Nome de quem escreveu uma avaliação (MySQL; guardado 10 minutos)."""
+    mysql_repo = get_mysql()
+    u = mysql_repo.obter_utilizador(user_id) if mysql_repo else None
+    return u["nome"] if u else f"Utilizador {user_id}"
 
 
 @st.cache_data(ttl=600, show_spinner=False)
@@ -199,7 +215,8 @@ def mostrar_poi(p: dict, chave: str) -> None:
             info = linha_info(p, com_categoria=False)
             if "score" in p:
                 info += f" · semelhança {p['score']:.3f}"
-            html(texto_poi(p, info))
+            perto = distancia(p["distancia_m"]) if "distancia_m" in p else ""
+            html(texto_poi(p, info, extra=perto))
             if p["origem"] == "qdrant":
                 st.caption(":material/warning: Detalhes indisponíveis "
                            "(POI não encontrado no MySQL).")
@@ -371,6 +388,90 @@ def na_cidade(cidade: str) -> str:
     return "no Porto" if cidade == "Porto" else f"em {cidade}"
 
 
+def formulario_avaliacao(poi_id: int, utilizador: dict | None) -> None:
+    """Estrelas e comentário do utilizador (cria ou atualiza a sua avaliação no MongoDB)."""
+    if not utilizador:
+        st.caption("Entra na tua conta para avaliar este local.")
+        return
+    minha, disponivel = review_do_utilizador(utilizador["id"], poi_id)
+    if not disponivel:
+        return
+    with st.container(border=True, key=f"cartao-avaliar-{poi_id}"):
+        st.markdown("**A tua avaliação**" if minha else "**Avalia este local**")
+        with st.form(f"avaliacao-poi-{poi_id}", border=False):
+            # st.feedback devolve 0 a 4 (posição da estrela), ou None se nada escolhido
+            nota = st.feedback("stars", key=f"estrelas-{poi_id}",
+                               default=minha["rating"] - 1 if minha and minha.get("rating")
+                               else None)
+            texto = st.text_area("Comentário", value=minha.get("text", "") if minha else "",
+                                 max_chars=5000, placeholder="Conta como foi a tua visita...")
+            if st.form_submit_button("Guardar avaliação", type="primary", icon=":material/send:"):
+                if nota is None:
+                    st.error("Escolhe de 1 a 5 estrelas.")
+                elif not texto.strip():
+                    st.error("Escreve um comentário antes de guardar.")
+                else:
+                    erro = guardar_review(utilizador["id"], poi_id, nota + 1, texto.strip())
+                    if erro:
+                        st.error(erro)
+                    else:
+                        st.rerun()
+
+
+def seccao_avaliacoes(poi_id: int, utilizador: dict | None) -> None:
+    """Página de um local: média, comentários recentes e formulário (MongoDB)."""
+    titulo_seccao("Avaliações", "classificações e comentários dos visitantes")
+    resumo, disponivel = resumo_avaliacoes_poi(poi_id)
+    if not disponivel:
+        st.info("As avaliações aparecem quando o MongoDB estiver ligado.",
+                icon=":material/cloud_off:")
+        return
+    resumo = resumo or {}
+    media = resumo.get("rating_summary") or {}
+
+    col_resumo, col_comentarios = st.columns([2, 3], gap="large")
+    with col_resumo:
+        html(media_avaliacoes(media.get("average"), media.get("count", 0)))
+        formulario_avaliacao(poi_id, utilizador)
+    with col_comentarios:
+        # Os 5 comentários mais recentes vêm do próprio documento do POI (padrão Subset):
+        # uma só leitura, sem consultar a coleção reviews.
+        recentes = resumo.get("recent_reviews", [])
+        if not recentes:
+            st.caption("Ainda não há comentários para este local.")
+        for r in recentes:
+            html(comentario(r, nome_utilizador(r["user_id"])))
+        total = resumo.get("review_count", 0)
+        if total > len(recentes):
+            with st.expander(f"Ver todos os comentários ({total})", icon=":material/forum:"):
+                # Os mais antigos só existem na coleção reviews
+                todos, _ = reviews_do_poi(poi_id, limit=50)
+                for r in todos[len(recentes):]:
+                    html(comentario(r, nome_utilizador(r["user_id"])))
+
+
+def seccao_perto(poi: dict) -> None:
+    """Página de um local: outros locais a menos de RAIO_PERTO_M metros (MongoDB, $near)."""
+    coords = coordenadas([poi["id"]]).get(poi["id"])
+    if not coords:
+        return
+    inicio = time.perf_counter()
+    perto, disponivel = pois_perto(*coords, raio_m=RAIO_PERTO_M, limite=6, excluir_id=poi["id"])
+    tempo = (time.perf_counter() - inicio) * 1000
+    if not disponivel:
+        return
+    titulo_seccao("Perto daqui", f"até {RAIO_PERTO_M / 1000:.0f} km a pé · {tempo:.0f} ms")
+    if not perto:
+        st.caption(f"Não há outros locais a menos de {RAIO_PERTO_M / 1000:.0f} km.")
+        return
+    col_lista, col_mapa = st.columns([3, 2])
+    with col_lista:
+        for p in perto:          # já vêm ordenados do mais perto para o mais longe
+            mostrar_poi(p, "perto")
+    with col_mapa:
+        mapa_clicavel([poi] + perto, "mapa-perto", destaque_id=poi["id"], altura=420)
+
+
 def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
     subir_ao_topo(poi_id)
     st.button("Voltar", icon=":material/arrow_back:", on_click=voltar)
@@ -406,58 +507,8 @@ def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
         outras_fotos_poi(poi)
         arredores_poi(poi)    # fotos tiradas ao lado (secção à parte)
 
-    titulo_seccao("Avaliações", "Classificações e comentários dos visitantes")
-    resumo, mongo_disponivel = resumo_avaliacoes_poi(poi_id)
-    if mongo_disponivel and resumo:
-        rating_summary = resumo.get("rating_summary", {})
-        if rating_summary.get("count", 0):
-            st.caption(
-                f"Média: {rating_summary['average']:.2f}/5 "
-                f"({rating_summary['count']} avaliações)"
-            )
-    if utilizador:
-        minha_review, review_disponivel = review_do_utilizador(utilizador["id"], poi_id)
-        if review_disponivel:
-            with st.form(f"avaliacao-poi-{poi_id}"):
-                rating = st.select_slider(
-                    "A tua classificação",
-                    options=[1, 2, 3, 4, 5],
-                    value=min(max(minha_review.get("rating", 5), 1), 5)
-                    if minha_review else 5,
-                    format_func=lambda value: f"{value} estrela" if value == 1
-                    else f"{value} estrelas",
-                )
-                text = st.text_area(
-                    "Comentário",
-                    value=minha_review.get("text", "") if minha_review else "",
-                    max_chars=5000,
-                )
-                if st.form_submit_button("Guardar avaliação"):
-                    if not text.strip():
-                        st.error("Escreve um comentário antes de guardar.")
-                    else:
-                        erro = guardar_review(utilizador["id"], poi_id, rating, text.strip())
-                        if erro:
-                            st.error(erro)
-                        else:
-                            st.success("Avaliação guardada.")
-                            st.rerun()
-        else:
-            st.info("As avaliações ficam disponíveis quando o MongoDB estiver ligado.")
-    else:
-        st.info("Entra na tua conta para avaliar este local.")
-
-    reviews, reviews_disponiveis = reviews_do_poi(poi_id)
-    if reviews_disponiveis:
-        if not reviews:
-            st.caption("Ainda não há comentários para este local.")
-        for review in reviews:
-            estrelas = review.get("rating")
-            classificacao = f"{estrelas}/5 ⭐" if estrelas else "Sem classificação"
-            st.markdown(f"**{classificacao}** · {review['created_at']:%d/%m/%Y}")
-            st.write(review["text"])
-    elif mongo_disponivel:
-        st.caption("Não foi possível carregar os comentários neste momento.")
+    seccao_avaliacoes(poi_id, utilizador)   # MongoDB: média, comentários e formulário
+    seccao_perto(poi)                       # MongoDB: consulta geográfica ($near)
 
     # Semelhantes na mesma cidade: lista e mapa lado a lado
     titulo_seccao(f"Também {na_cidade(poi['cidade'])}", f"semelhantes · {tempo:.0f} ms")
@@ -569,10 +620,10 @@ def pagina_para_ti(utilizador: dict | None) -> None:
 
 
 TIPOS_EVENTO = {
-    "favorito": "❤️ Guardaste nos favoritos",
-    "view": "👀 Visitaste",
-    "review": "⭐ Avaliaste",
-    "rating": "⭐ Avaliaste",
+    "favorito": ":material/favorite: Guardaste nos favoritos",
+    "view": ":material/visibility: Visitaste",
+    "review": ":material/star: Avaliaste",
+    "rating": ":material/star: Avaliaste",
 }
 
 
@@ -619,7 +670,7 @@ def pagina_perfil(utilizador: dict | None) -> None:
                  "Categoria preferida"),
             ]))
 
-    with st.expander("⚙️ Preferências para recomendações"):
+    with st.expander("Preferências para recomendações", icon=":material/tune:"):
         if not perfil_disponivel:
             st.caption("Liga o MongoDB para guardar as tuas categorias de interesse.")
         else:
@@ -696,13 +747,24 @@ def pagina_perfil(utilizador: dict | None) -> None:
             )
             for i, avaliacao in enumerate(avaliacoes):
                 poi = detalhes.get(avaliacao["poi_id"])
-                nome = poi["nome"] if poi else f"POI {avaliacao['poi_id']}"
                 with st.container(border=True, key=f"cartao-avaliacao-{i}"):
-                    st.markdown(
-                        f"**{nome}** · {avaliacao.get('rating', '—')}/5 ⭐"
-                    )
-                    st.caption(f"Avaliado a {avaliacao['created_at']:%d/%m/%Y}")
-                    st.write(avaliacao["text"])
+                    col_foto, col_texto, col_botao = st.columns([1, 5, 2],
+                                                                vertical_alignment="center")
+                    with col_foto:
+                        if poi:
+                            html(imagem_poi(poi, altura=80))
+                    with col_texto:
+                        nome = poi["nome"] if poi else f"POI {avaliacao['poi_id']}"
+                        st.markdown(f"**{nome}**")
+                        html(estrelas(avaliacao.get("rating")))
+                        st.caption(f"Avaliado a {avaliacao['created_at']:%d/%m/%Y}")
+                        st.write(avaliacao["text"])
+                    with col_botao:
+                        st.button("Abrir", key=f"aval-{i}-{avaliacao['poi_id']}",
+                                  on_click=abrir_poi, args=(avaliacao["poi_id"],),
+                                  use_container_width=True)
+
+
 # ---------- arranque ----------
 
 preparar_app()
