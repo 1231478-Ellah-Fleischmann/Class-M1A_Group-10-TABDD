@@ -2,8 +2,9 @@
 Gera dados sintéticos para o MongoDB (perfis, histórico de atividade e reviews).
 
     python -m data.generate_mongo_data --reset                       # valores por omissão
-    python -m data.generate_mongo_data --reset --users 5000 --interactions 300000
+    python -m data.generate_mongo_data --reset --users 2000 --interactions 300000
     python -m data.generate_mongo_data --database smart_tourism_bench   # base separada (benchmarks)
+    python -m data.generate_mongo_data --sync-pois                  # só sincroniza localizações e resumos
 
 Decisões para os dados serem realistas (e úteis para a análise de índices):
 - user_id de 1 a --users: têm de corresponder aos utilizador.id carregados no MySQL;
@@ -26,9 +27,12 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from uuid import UUID
 
+from pymongo import UpdateOne
+
 from app.repositories.nosql.mongodb_repository import MongoDBRepository
 
 POIS_FILE = Path(__file__).parent / "sample" / "pois_teste_modelos.json"
+LOCATION_FILE = Path(__file__).parent / "pois.json"
 BATCH = 10_000
 
 # distribuição dos tipos de evento (as reviews são geradas à parte)
@@ -60,6 +64,40 @@ REVIEW_TAGS = ["vista", "família", "caro", "barato", "cheio", "calmo", "acessí
 def load_pois() -> list[dict]:
     with open(POIS_FILE, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_poi_locations() -> list[dict]:
+    with open(LOCATION_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def sync_poi_locations(repo: MongoDBRepository, pois: list[dict]) -> int:
+    now = datetime.now(timezone.utc)
+    updates = [
+        UpdateOne(
+            {"poi_id": poi["id"]},
+            {
+                "$set": {
+                    "location": {
+                        "type": "Point",
+                        "coordinates": [float(poi["longitude"]), float(poi["latitude"])],
+                    },
+                    "updated_at": now,
+                },
+                "$setOnInsert": {
+                    "poi_id": poi["id"],
+                    "rating_summary": {"average": None, "count": 0},
+                    "review_count": 0,
+                    "recent_reviews": [],
+                },
+            },
+            upsert=True,
+        )
+        for poi in pois
+    ]
+    if updates:
+        repo._pois.bulk_write(updates, ordered=False)
+    return len(updates)
 
 
 def make_profiles(n_users: int, categories: list[str], rnd: random.Random) -> list[dict]:
@@ -148,6 +186,7 @@ def make_reviews(n: int, n_users: int, pois: list[dict], rnd: random.Random):
             {
                 "user_id": uid,
                 "poi_id": pid,
+                "rating": rnd.randint(1, 5),
                 "title": None,
                 "text": " ".join(rnd.sample(REVIEW_TEXTS, rnd.randint(1, 3))),
                 "tags": rnd.sample(REVIEW_TAGS, rnd.randint(0, 2)),
@@ -174,26 +213,50 @@ def insert_batches(coll, batches, label: str) -> int:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--users", type=int, default=5_000)
+    parser.add_argument("--users", type=int, default=2_000)
     parser.add_argument("--interactions", type=int, default=300_000)
     parser.add_argument("--reviews", type=int, default=20_000)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--database", help="base de dados de destino (por omissão MONGODB_DATABASE)")
     parser.add_argument("--reset", action="store_true", help="apaga e recria as collections antes de carregar")
+    parser.add_argument(
+        "--sync-pois",
+        action="store_true",
+        help="sincroniza localizações e resumos sem apagar perfis, eventos ou reviews",
+    )
     args = parser.parse_args()
 
     rnd = random.Random(args.seed)
     pois = load_pois()
+    poi_locations = load_poi_locations()
     categories = sorted({p["categoria"] for p in pois})
+
+    if args.sync_pois:
+        with MongoDBRepository(database_name=args.database, create_indexes=False) as repo:
+            repo.ensure_schema_validation()
+            synced = sync_poi_locations(repo, poi_locations)
+            repo.ensure_indexes()
+            repo.refresh_poi_review_summaries(repo.get_poi_ids_with_location())
+            print(
+                f"Sincronizadas {synced:,} localizações e resumos; "
+                "perfis, eventos e reviews foram preservados."
+            )
+        return
 
     with MongoDBRepository(database_name=args.database, create_indexes=False) as repo:
         print(f"Base de dados: {repo.db.name}")
         if args.reset:
-            for coll in (repo._profiles, repo._interactions, repo._reviews):
+            for coll in (repo._profiles, repo._interactions, repo._reviews, repo._pois):
                 coll.drop()
-        elif repo._interactions.estimated_document_count() > 0:
+        elif any(
+            coll.estimated_document_count() > 0
+            for coll in (repo._profiles, repo._interactions, repo._reviews)
+        ):
             raise SystemExit("As collections já têm dados. Usar --reset para recriar.")
         repo.ensure_schema_validation()
+
+        location_count = sync_poi_locations(repo, poi_locations)
+        print(f"Localizações GeoJSON carregadas: {location_count:,}")
 
         print(f"A gerar dados para {args.users:,} utilizadores e {len(pois)} POIs...")
         profiles = make_profiles(args.users, categories, rnd)
@@ -202,6 +265,7 @@ def main() -> None:
 
         reviews = make_reviews(args.reviews, args.users, pois, rnd)
         insert_batches(repo._reviews, [reviews[i:i + BATCH] for i in range(0, len(reviews), BATCH)], "reviews")
+        repo.refresh_poi_review_summaries(list({review["poi_id"] for review in reviews}))
         review_events = [
             {
                 "event_id": str(UUID(int=rnd.getrandbits(128), version=4)),

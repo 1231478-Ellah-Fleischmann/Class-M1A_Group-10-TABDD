@@ -21,11 +21,11 @@ Os ratings e comentários dos POIs ficam no MongoDB, no documento do POI (padrã
 
 ### 1.2 Funcionalidades que integram várias bases
 
-**1. Pesquisa em linguagem natural.** O Qdrant devolve os POIs semanticamente mais próximos do texto (com filtro por cidade e categoria). O MySQL fornece os dados estruturados desses POIs (nome, descrição) e o MongoDB o rating médio. O MongoDB regista também a pesquisa no histórico do utilizador.
+**1. Pesquisa em linguagem natural.** O Qdrant devolve os POIs semanticamente mais próximos do texto (com filtro por cidade e categoria). O MySQL fornece os dados estruturados desses POIs (nome, descrição) e o MongoDB regista a pesquisa no histórico. O resumo dos ratings é apresentado na página de detalhe do POI.
 
-**2. Página de detalhe do POI.** O MySQL fornece os dados base. O MongoDB fornece o rating médio e os comentários mais recentes. O Qdrant devolve "locais semelhantes" a partir do vetor do próprio POI. O MongoDB regista a visualização.
+**2. Página de detalhe do POI.** O MySQL fornece os dados estruturados. O MongoDB fornece localização, rating médio e comentários mais recentes. O Qdrant devolve "locais semelhantes" a partir do vetor do próprio POI. O MongoDB regista a visualização.
 
-**3. Recomendações personalizadas.** O MongoDB fornece as preferências, o histórico e os ratings do utilizador. O MySQL fornece os favoritos. O Qdrant procura POIs semelhantes aos que o utilizador valorizou. O MySQL exclui o que já viu e devolve os detalhes.
+**3. Recomendações personalizadas.** O MongoDB fornece as preferências, ratings e POIs já vistos. O MySQL fornece os favoritos e os detalhes. O Qdrant procura POIs semelhantes aos que o utilizador valorizou e exclui os que já viu.
 
 ## 2. Distribuição da informação pelas bases
 
@@ -90,7 +90,7 @@ A tabela que mais cresce é `favorito`. O acesso faz-se sempre por `utilizador_i
 
 #### Consistência
 
-O InnoDB garante transações ACID dentro do MySQL. Entre bases não há transações distribuídas: ao apagar um POI, a aplicação remove também o documento no MongoDB (ratings e comentários) e o vetor no Qdrant.
+O InnoDB garante transações ACID dentro do MySQL. Entre bases não há transações distribuídas: ao apagar um POI, a aplicação remove também os dados MongoDB (localização, ratings e comentários) e o vetor no Qdrant.
 
 #### Manutenção
 
@@ -98,35 +98,41 @@ O esquema está versionado em `sql/schema.sql`, as regras de integridade estão 
 
 ### 3.2 MongoDB
 
-**O que guarda.** Dados flexíveis relacionados com os utilizadores, nomeadamente as suas preferências de viagem e o histórico de atividade na plataforma. O MongoDB guarda informação que pode variar de utilizador para utilizador e que não necessita de relações rígidas, complementando os dados estruturados armazenados no MySQL.
+**O que guarda.** Preferências e histórico dos utilizadores, ratings e comentários de POIs, e localizações GeoJSON. Ratings/comentários completos ficam em `reviews`; `pois` guarda localização, resumo das classificações e as cinco reviews mais recentes. MySQL mantém os dados estruturados e os favoritos.
 
-**Como está organizada.** Duas coleções: `user_profiles` e `user_interactions`.
+**Como está organizada.** Quatro coleções:
 
 - `user_profiles`: guarda as preferências de cada utilizador, incluindo interesses, estilo de viagem, orçamento e atividades preferidas.
 - `user_interactions`: guarda o histórico de atividade, como pesquisas e visualizações de POIs, incluindo o tipo de evento, a data e um objeto `context` com informação adicional que depende da interação.
+- `reviews`: guarda rating (1–5), texto completo, respostas e datas; um utilizador pode avaliar cada POI uma vez.
+- `pois`: guarda localização GeoJSON, resumo dos ratings e subset das cinco reviews mais recentes.
 
 **Relações.**
 
 - Cada documento de `user_profiles` está associado a um utilizador do MySQL através do campo `user_id`.
 - Cada documento de `user_interactions` também referencia um utilizador através de `user_id`.
 - Quando uma interação envolve um POI, o campo `context` pode guardar o respetivo `poi_id`, que corresponde ao identificador do POI no MySQL e no Qdrant.
+- `reviews.user_id` e `reviews.poi_id` referenciam os ids MySQL; `pois.poi_id` é único e os dados derivados da review são mantidos pelo repositório.
+- As coordenadas usam GeoJSON `Point` (`[longitude, latitude]`) e são pesquisáveis com o índice `2dsphere`.
 - Estas referências são lógicas: o MongoDB não impõe chaves estrangeiras nem integridade referencial entre bases de dados.
 
 **Operações principais.**
 
-- Leituras: consultar as preferências de um utilizador e recuperar as suas interações mais recentes.
-- Escritas: criar ou atualizar preferências e registar novas pesquisas ou visualizações.
+- Leituras: consultar preferências, histórico, reviews, ratings e POIs próximos.
+- Escritas: criar/atualizar preferências, registar eventos, guardar reviews e sincronizar localizações.
 - Atualizações: modificar os interesses, o estilo de viagem, o orçamento ou as atividades preferidas de um utilizador.
 
 #### Decisões de modelação e justificação
 
 | Decisão | Justificação |
 |---|---|
-| Separação em `user_profiles` e `user_interactions` | As preferências são atualizadas ocasionalmente, enquanto o histórico recebe novos eventos frequentemente. A separação permite gerir cada tipo de informação de forma independente. |
+| Collections separadas por função | Perfis, eventos, histórico de reviews e localização/resumos têm padrões de acesso e crescimento diferentes. |
 | Arrays em `user_profiles` | Permitem guardar vários interesses e atividades preferidas diretamente no documento, sem criar coleções adicionais. |
 | Campo `context` em `user_interactions` | Permite guardar informação variável conforme o tipo de evento, sem obrigar todos os documentos a terem exatamente os mesmos campos. |
 | Referência através de `user_id` | Permite associar os documentos ao utilizador existente no MySQL sem duplicar os seus dados pessoais. |
-| Referência a POIs através de `poi_id` | Permite relacionar as interações com os POIs do MySQL e do Qdrant, mantendo o MySQL como fonte de verdade dos dados estruturados. |
+| Referência a POIs através de `poi_id` | Relaciona interações/reviews com os ids canónicos; os dados estruturados continuam no MySQL. |
+| Subset de reviews no documento `pois` | A página do POI lê média e cinco comentários recentes sem percorrer todo o histórico de `reviews`. |
+| GeoJSON e índice `2dsphere` | Suporta consultas de proximidade com coordenadas no formato nativo do MongoDB. |
 | Identificadores `user_id` do tipo Long | Mantêm a compatibilidade com os identificadores `BIGINT` utilizados no MySQL. |
 
 #### Desempenho
@@ -134,6 +140,8 @@ O esquema está versionado em `sql/schema.sql`, as regras de integridade estão 
 - Índice único em `user_profiles(user_id)`, para localizar rapidamente as preferências de um utilizador e garantir que existe apenas um perfil por utilizador.
 - Índice único em `user_interactions(event_id)`, para evitar o registo duplicado do mesmo evento.
 - Índice composto em `user_interactions(user_id, timestamp DESC)`, para consultar eficientemente o histórico recente de um utilizador.
+- Índice único `reviews(user_id, poi_id)` para impedir avaliações duplicadas e índice `reviews(poi_id, created_at DESC)` para ler reviews recentes.
+- Índice único `pois(poi_id)` e índice geoespacial `pois(location, 2dsphere)`.
 - A utilização destes índices reduz a quantidade de documentos examinados nas consultas mais frequentes, embora introduza algum custo adicional nas operações de escrita e no armazenamento.
 
 #### Escalabilidade
@@ -142,11 +150,11 @@ A coleção `user_interactions` deverá crescer mais rapidamente, uma vez que ca
 
 #### Consistência
 
-O MongoDB mantém a consistência das operações dentro da própria base de dados, mas não existem transações distribuídas com o MySQL ou o Qdrant. Os campos `user_id` e `poi_id` são referências lógicas, pelo que a aplicação é responsável por garantir que correspondem a registos existentes nas restantes bases. O MySQL continua a ser a fonte de verdade dos dados dos utilizadores e dos POIs.
+Não existem transações distribuídas entre MongoDB, MySQL e Qdrant. Favoritos e dados estruturados são fonte de verdade no MySQL; ratings, reviews e coordenadas são fonte de verdade no MongoDB. Os ids são referências lógicas, pelo que os serviços coordenam a limpeza de dados apagados e a atualização dos resumos.
 
 #### Manutenção
 
-A utilização de duas coleções com responsabilidades distintas facilita a manutenção e a evolução do modelo. A estrutura flexível permite introduzir novos campos nas preferências ou novos tipos de interação sem alterações complexas. Os índices devem ser revistos à medida que os padrões de consulta e o volume de dados evoluem.
+A separação por responsabilidades facilita a manutenção e a evolução do modelo. A estrutura flexível permite introduzir novas preferências e eventos; os índices devem ser revistos à medida que os padrões de consulta e o volume evoluem.
 
 ### 3.3 Base de dados vetorial (Qdrant)
 
@@ -227,11 +235,11 @@ A aplicação é um backend em Python organizado em camadas:
 
 Diagramas de sequência em [`arquitetura.md`](arquitetura.md).
 
-**1. Pesquisa em linguagem natural.** O serviço converte a pergunta num vetor (prefixo `query:`), e o Qdrant devolve os `poi_id` mais próximos, com filtro opcional por cidade e categoria. O MySQL devolve os dados estruturados desses POIs numa só consulta (`WHERE id IN (...)`) e o MongoDB o rating médio. O MongoDB regista a pesquisa no histórico. A ordem final é a do Qdrant (semelhança).
+**1. Pesquisa em linguagem natural.** O serviço converte a pergunta num vetor (prefixo `query:`), e o Qdrant devolve os `poi_id` mais próximos, com filtro opcional por cidade e categoria. O MySQL devolve os dados estruturados desses POIs numa só consulta (`WHERE id IN (...)`). O MongoDB regista a pesquisa no histórico; o resumo dos ratings é consultado na página do POI. A ordem final é a do Qdrant (semelhança).
 
-**2. Página do POI.** O MySQL devolve os dados do POI. O MongoDB devolve o rating médio e os comentários mais recentes, guardados no documento do POI (padrão Subset). O Qdrant faz duas recomendações a partir do vetor guardado do próprio POI: uma filtrada pela cidade ("nesta cidade") e outra que a exclui ("noutros destinos"). Fizemos dois blocos porque, numa só lista, a categoria pesava mais do que a cidade e os resultados misturavam destinos. O MongoDB regista a visualização.
+**2. Página do POI.** O MySQL devolve os dados estruturados do POI. O MongoDB devolve coordenadas, resumo do rating e comentários recentes do documento do POI (padrão Subset), enquanto `reviews` guarda o histórico completo. O Qdrant faz duas recomendações a partir do vetor do próprio POI. O MongoDB regista a visualização.
 
-**3. Recomendações personalizadas.** O MongoDB fornece os interesses do perfil, os POIs já vistos e os ratings do utilizador; o MySQL fornece os favoritos. Favoritos e ratings ≥ 4 são exemplos positivos e ratings ≤ 2 são negativos. O Qdrant recomenda POIs próximos dos positivos e afastados dos negativos (estratégia `best_score`), excluindo os já vistos. Sem positivos (utilizador novo), usa-se a pesquisa semântica com os interesses como texto; como o modelo é multilingue, interesses em inglês encontram POIs descritos em português. O MySQL devolve os detalhes.
+**3. Recomendações personalizadas.** O MongoDB fornece os interesses, ratings e POIs já vistos; o MySQL fornece os favoritos. Favoritos e ratings ≥ 4 são positivos e ratings ≤ 2 são negativos. O Qdrant recomenda POIs próximos dos positivos e afastados dos negativos, excluindo os já vistos. Sem positivos (cold start), usam-se os interesses como texto de pesquisa semântica. O MySQL devolve os detalhes.
 
 ### 4.3 Justificação das escolhas
 

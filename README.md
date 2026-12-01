@@ -68,13 +68,17 @@ docs/relatorio/     Relatório final (um ficheiro .md por secção, gerado em Wo
    python -m data.carregar_mysql
    ```
    Para confirmar que o MySQL está bem: `python -m app.repositories.mysql.teste_mysql_repository` (deve dar só `OK`).
-6. Carregar os dados do MongoDB (perfis, histórico e reviews sintéticos):
+6. Carregar os dados sintéticos e coordenadas no MongoDB numa base vazia:
    ```
    python -m data.generate_mongo_data
    ```
-   (`--reset` recria as collections; `--database <nome>` carrega noutra base)
+   Por omissão, gera 2 000 perfis, 300 000 eventos e 20 000 reviews, alinhados com os utilizadores do MySQL. Para adicionar/sincronizar coordenadas e resumos sem apagar dados existentes no Atlas:
+   ```
+   python -m data.generate_mongo_data --sync-pois
+   ```
+   `--reset` apaga e recria as collections; usa-o apenas numa base de desenvolvimento/testes. `--database <nome>` seleciona uma base diferente.
 7. Indexar os POIs no Qdrant: `python -m app.services.poi_indexing --recriar --maior`
-8. Arrancar a aplicação: a definir
+8. Arrancar a aplicação: `streamlit run app/ui/inicio.py`
 
 **Análise de índices (MySQL):**
 ```
@@ -86,9 +90,10 @@ Os resultados ficam em `benchmarks/resultados/indices_mysql.csv` e o gráfico em
 Testes e benchmarks do MongoDB:
 
 - Ligação: `python scripts/check_mongodb_connection.py`
-- Testes de integração (usam uma base `<MONGODB_DATABASE>_test` que é apagada no fim):
+- Testes de integração (removem os documentos da base no fim, sem apagar a base; define `MONGODB_TEST_DATABASE` para uma base temporária com permissões de escrita):
   `python -m unittest tests.test_mongodb_repository -v`
 - Análise de índices: `python -m benchmarks.mongodb_indices --database smart_tourism_bench`
+- Explicação detalhada das alterações e do fluxo NoSQL: [guia de implementação](docs/parte1/guia_implementacao_nosql.md).
 
 ## Fluxo de trabalho
 

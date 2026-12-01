@@ -1,12 +1,10 @@
-"""Serviço do utilizador: conta e favoritos (MySQL), recomendações personalizadas (Qdrant).
-
-Mais tarde (MongoDB): categorias preferidas (cold start) e avaliações
-(>=4 estrelas como positivos, <=2 como negativos).
-"""
+"""Serviço do utilizador: conta/favoritos (MySQL), perfil/histórico (MongoDB) e Qdrant."""
 from collections import Counter
 import mysql.connector
+from pymongo.errors import PyMongoError
 from qdrant_client.models import RecommendStrategy
 
+from app.services.historico_service import get_mongo
 from app.services.pois_service import _juntar_detalhes, get_mysql
 from app.services.recommendations import personalized_pois
 
@@ -79,13 +77,31 @@ def alternar_favorito(user_id: int, poi_id: int, guardar: bool) -> str | None:
 
 
 def recomendacoes_para(user_id: int, limit: int = 8, cidade: str | None = None) -> list[dict]:
-    """Tipo B: POIs parecidos com os favoritos (BEST_SCORE), opcionalmente numa cidade."""
+    """Recomenda com favoritos, ratings, interesses e histórico do MongoDB."""
     favoritos = obter_favoritos(user_id)
-    if not favoritos:
-        return []
+    avaliacoes: dict[int, int] = {}
+    vistos: list[int] = []
+    interesses: list[str] = []
+    mongo = get_mongo()
+    if mongo:
+        try:
+            profile = mongo.get_profile(user_id)
+            if profile:
+                interesses = profile.get("interests", [])
+            avaliacoes = {
+                review["poi_id"]: review["rating"]
+                for review in mongo.get_reviews_by_user(user_id)
+                if isinstance(review.get("rating"), int)
+            }
+            vistos = mongo.get_recently_viewed_poi_ids(user_id)
+        except PyMongoError as erro:
+            print("Aviso: não foi possível obter dados Mongo para recomendações:", erro)
+
     resultados = personalized_pois(
         favoritos=favoritos,
-        avaliacoes={},  # avaliações do MongoDB: quando a Francisca as tiver
+        avaliacoes=avaliacoes,
+        vistos=vistos,
+        categorias_preferidas=interesses,
         limit=limit,
         cidade=cidade,
         estrategia=RecommendStrategy.BEST_SCORE,

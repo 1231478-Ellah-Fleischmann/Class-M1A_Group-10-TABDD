@@ -1,13 +1,13 @@
 """
-Repositório MongoDB: preferências, histórico de atividade e reviews dos utilizadores.
+Repositório MongoDB: perfis, histórico, avaliações, reviews e localização dos POIs.
 
 Collections:
 - user_profiles      um documento por utilizador (preferências)
 - user_interactions  um documento por evento (pesquisa, visualização, ...), só acrescenta
-- reviews            texto das reviews de POIs, com respostas embutidas
+- reviews            avaliações e texto completo, com respostas embutidas
+- pois               GeoJSON, resumo de ratings e subconjunto de reviews recentes
 
 user_id e poi_id são referências lógicas aos ids do MySQL (utilizador.id e poi.id).
-O valor numérico do rating (1 a 5) fica só no MySQL (tabela rating).
 """
 
 import os
@@ -18,13 +18,14 @@ from uuid import uuid4
 from bson import ObjectId
 from bson.errors import InvalidId
 from dotenv import load_dotenv
-from pymongo import ASCENDING, DESCENDING, MongoClient
+from pymongo import ASCENDING, DESCENDING, MongoClient, UpdateOne
 from pymongo.collection import Collection
 from pymongo.errors import CollectionInvalid
 
 from app.repositories.nosql.mongodb_schemas import (
     EVENT_TYPES,
     MAX_REPLIES,
+    POIS_SCHEMA,
     REVIEWS_SCHEMA,
     USER_INTERACTIONS_SCHEMA,
     USER_PROFILES_SCHEMA,
@@ -33,6 +34,7 @@ from app.repositories.nosql.mongodb_schemas import (
 PROFILES = "user_profiles"
 INTERACTIONS = "user_interactions"
 REVIEWS = "reviews"
+POIS = "pois"
 
 # Nome dos índices (usados também nos benchmarks com hint())
 IX_INTERACTIONS_USER_TS = "user_id_1_timestamp_-1"
@@ -75,6 +77,7 @@ class MongoDBRepository:
         self._profiles: Collection = self.db[PROFILES]
         self._interactions: Collection = self.db[INTERACTIONS]
         self._reviews: Collection = self.db[REVIEWS]
+        self._pois: Collection = self.db[POIS]
 
         if create_indexes:
             self.ensure_indexes()
@@ -97,13 +100,15 @@ class MongoDBRepository:
             name=IX_INTERACTIONS_TYPE_TS,
         )
 
-        # um utilizador escreve no máximo uma review por POI (tal como o rating no MySQL);
+        # um utilizador escreve no máximo uma review por POI;
         # este índice serve também a consulta "reviews de um utilizador"
         self._reviews.create_index(
             [("user_id", ASCENDING), ("poi_id", ASCENDING)], unique=True
         )
         # reviews de um POI, das mais recentes para as mais antigas
         self._reviews.create_index([("poi_id", ASCENDING), ("created_at", DESCENDING)])
+        self._pois.create_index([("poi_id", ASCENDING)], unique=True)
+        self._pois.create_index([("location", "2dsphere")])
 
     def ensure_schema_validation(self) -> None:
         """Aplica os validadores $jsonSchema às collections (cria-as se não existirem)."""
@@ -111,6 +116,7 @@ class MongoDBRepository:
             (PROFILES, USER_PROFILES_SCHEMA),
             (INTERACTIONS, USER_INTERACTIONS_SCHEMA),
             (REVIEWS, REVIEWS_SCHEMA),
+            (POIS, POIS_SCHEMA),
         ):
             try:
                 self.db.create_collection(name, validator={"$jsonSchema": schema})
@@ -295,6 +301,219 @@ class MongoDBRepository:
         ]
         return {d["_id"]: d["n"] for d in self._interactions.aggregate(pipeline)}
 
+    # ---------------------------------------------------------- POIs / GeoJSON
+
+    def upsert_poi_location(self, poi_id: int, longitude: float, latitude: float) -> None:
+        """Guarda a localização GeoJSON de um POI, preservando o resumo de avaliações."""
+        if not -180 <= longitude <= 180 or not -90 <= latitude <= 90:
+            raise ValueError("longitude/latitude fora dos limites válidos.")
+        now = _utcnow()
+        self._pois.update_one(
+            {"poi_id": poi_id},
+            {
+                "$set": {
+                    "location": {
+                        "type": "Point",
+                        "coordinates": [float(longitude), float(latitude)],
+                    },
+                    "updated_at": now,
+                },
+                "$setOnInsert": {
+                    "poi_id": poi_id,
+                    "rating_summary": {"average": None, "count": 0},
+                    "review_count": 0,
+                    "recent_reviews": [],
+                },
+            },
+            upsert=True,
+        )
+
+    def get_poi_ids_with_location(self) -> list[int]:
+        """Ids dos POIs com coordenadas GeoJSON."""
+        return [
+            doc["poi_id"]
+            for doc in self._pois.find(
+                {"location": {"$exists": True}}, {"_id": 0, "poi_id": 1}
+            )
+        ]
+
+    def get_poi_coordinates(self, poi_ids: list[int]) -> dict[int, tuple[float, float]]:
+        """Devolve {poi_id: (latitude, longitude)} para os POIs encontrados."""
+        if not poi_ids:
+            return {}
+        docs = self._pois.find(
+            {"poi_id": {"$in": poi_ids}, "location.type": "Point"},
+            {"_id": 0, "poi_id": 1, "location.coordinates": 1},
+        )
+        return {
+            doc["poi_id"]: (
+                float(doc["location"]["coordinates"][1]),
+                float(doc["location"]["coordinates"][0]),
+            )
+            for doc in docs
+        }
+
+    def find_pois_nearby(
+        self, longitude: float, latitude: float, max_distance_m: int = 5_000, limit: int = 20
+    ) -> list[dict[str, Any]]:
+        """Procura POIs próximos usando o índice GeoJSON 2dsphere."""
+        if not -180 <= longitude <= 180 or not -90 <= latitude <= 90:
+            raise ValueError("longitude/latitude fora dos limites válidos.")
+        if max_distance_m < 0 or limit < 1:
+            raise ValueError("max_distance_m tem de ser >= 0 e limit tem de ser >= 1.")
+        cursor = self._pois.find(
+            {
+                "location": {
+                    "$near": {
+                        "$geometry": {
+                            "type": "Point",
+                            "coordinates": [float(longitude), float(latitude)],
+                        },
+                        "$maxDistance": max_distance_m,
+                    }
+                }
+            },
+            {"_id": 0, "poi_id": 1, "location": 1},
+        ).limit(limit)
+        return list(cursor)
+
+    def get_poi_review_summary(self, poi_id: int) -> dict[str, Any] | None:
+        """Resumo materializado e subconjunto recente embutido no documento do POI."""
+        doc = self._pois.find_one(
+            {"poi_id": poi_id},
+            {"_id": 0, "rating_summary": 1, "review_count": 1, "recent_reviews": 1},
+        )
+        return doc
+
+    def _refresh_poi_review_summary(self, poi_id: int) -> None:
+        ratings = list(
+            self._reviews.aggregate(
+                [
+                    {"$match": {"poi_id": poi_id, "rating": {"$type": "number"}}},
+                    {
+                        "$group": {
+                            "_id": None,
+                            "average": {"$avg": "$rating"},
+                            "count": {"$sum": 1},
+                        }
+                    },
+                ]
+            )
+        )
+        summary = (
+            {"average": round(float(ratings[0]["average"]), 2), "count": ratings[0]["count"]}
+            if ratings
+            else {"average": None, "count": 0}
+        )
+        recent = list(
+            self._reviews.find(
+                {"poi_id": poi_id},
+                {"_id": 1, "user_id": 1, "rating": 1, "text": 1, "created_at": 1},
+            )
+            .sort("created_at", DESCENDING)
+            .limit(5)
+        )
+        recent_reviews = [
+            {
+                "review_id": str(doc["_id"]),
+                "user_id": doc["user_id"],
+                **({"rating": doc["rating"]} if "rating" in doc else {}),
+                "text": doc["text"][:280],
+                "created_at": doc["created_at"],
+            }
+            for doc in recent
+        ]
+        self._pois.update_one(
+            {"poi_id": poi_id},
+            {
+                "$set": {
+                    "rating_summary": summary,
+                    "review_count": self._reviews.count_documents({"poi_id": poi_id}),
+                    "recent_reviews": recent_reviews,
+                    "updated_at": _utcnow(),
+                },
+                "$setOnInsert": {"poi_id": poi_id},
+            },
+            upsert=True,
+        )
+
+    def refresh_poi_review_summaries(self, poi_ids: list[int]) -> int:
+        """Reconstrói os resumos de vários POIs em lote, incluindo reviews antigas sem rating."""
+        if not poi_ids:
+            return 0
+        match = {"poi_id": {"$in": poi_ids}}
+        summaries = {
+            doc["_id"]: doc
+            for doc in self._reviews.aggregate(
+                [
+                    {"$match": match},
+                    {
+                        "$group": {
+                            "_id": "$poi_id",
+                            "review_count": {"$sum": 1},
+                            "average": {"$avg": "$rating"},
+                            "rating_count": {
+                                "$sum": {"$cond": [{"$isNumber": "$rating"}, 1, 0]}
+                            },
+                        }
+                    },
+                ]
+            )
+        }
+        recent_by_poi = {
+            doc["_id"]: doc["recent_reviews"]
+            for doc in self._reviews.aggregate(
+                [
+                    {"$match": match},
+                    {"$sort": {"created_at": DESCENDING}},
+                    {
+                        "$group": {
+                            "_id": "$poi_id",
+                            "recent_reviews": {
+                                "$push": {
+                                    "review_id": {"$toString": "$_id"},
+                                    "user_id": "$user_id",
+                                    "rating": "$rating",
+                                    "text": {"$substrCP": ["$text", 0, 280]},
+                                    "created_at": "$created_at",
+                                }
+                            },
+                        }
+                    },
+                    {
+                        "$project": {
+                            "recent_reviews": {"$slice": ["$recent_reviews", 5]}
+                        }
+                    },
+                ]
+            )
+        }
+        now = _utcnow()
+        updates = []
+        for poi_id in poi_ids:
+            summary = summaries.get(poi_id, {})
+            average = summary.get("average")
+            updates.append(
+                UpdateOne(
+                    {"poi_id": poi_id},
+                    {
+                        "$set": {
+                            "rating_summary": {
+                                "average": round(float(average), 2) if average is not None else None,
+                                "count": summary.get("rating_count", 0),
+                            },
+                            "review_count": summary.get("review_count", 0),
+                            "recent_reviews": recent_by_poi.get(poi_id, []),
+                            "updated_at": now,
+                        },
+                        "$setOnInsert": {"poi_id": poi_id},
+                    },
+                    upsert=True,
+                )
+            )
+        self._pois.bulk_write(updates, ordered=False)
+        return len(updates)
+
     # ---------------------------------------------------------------- reviews
 
     def create_review(
@@ -302,6 +521,7 @@ class MongoDBRepository:
         user_id: int,
         poi_id: int,
         text: str,
+        rating: int,
         title: str | None = None,
         tags: list[str] | None = None,
         language: str = "pt",
@@ -309,12 +529,14 @@ class MongoDBRepository:
         """
         Cria a review de um utilizador para um POI e devolve o seu id.
         Lança pymongo.errors.DuplicateKeyError se o utilizador já tiver review desse POI.
-        O valor do rating (1 a 5) é guardado no MySQL; aqui fica só o texto.
         """
+        if type(rating) is not int or not 1 <= rating <= 5:
+            raise ValueError("rating tem de ser um número inteiro entre 1 e 5.")
         now = _utcnow()
         doc = {
             "user_id": user_id,
             "poi_id": poi_id,
+            "rating": rating,
             "title": title,
             "text": text,
             "tags": tags or [],
@@ -325,6 +547,7 @@ class MongoDBRepository:
             "updated_at": now,
         }
         review_id = self._reviews.insert_one(doc).inserted_id
+        self._refresh_poi_review_summary(poi_id)
         self.record_interaction(user_id, "review", {"poi_id": poi_id, "review_id": str(review_id)})
         return str(review_id)
 
@@ -363,6 +586,7 @@ class MongoDBRepository:
         text: str | None = None,
         title: str | None = None,
         tags: list[str] | None = None,
+        rating: int | None = None,
     ) -> bool:
         """Só o autor pode editar (o filtro inclui user_id). Devolve False se não encontrou."""
         changes: dict[str, Any] = {"updated_at": _utcnow()}
@@ -372,14 +596,27 @@ class MongoDBRepository:
             changes["title"] = title
         if tags is not None:
             changes["tags"] = tags
+        if rating is not None:
+            if type(rating) is not int or not 1 <= rating <= 5:
+                raise ValueError("rating tem de ser um número inteiro entre 1 e 5.")
+            changes["rating"] = rating
         result = self._reviews.update_one(
             {"_id": _to_object_id(review_id), "user_id": user_id}, {"$set": changes}
         )
+        if result.matched_count == 1:
+            review = self._reviews.find_one({"_id": _to_object_id(review_id)}, {"poi_id": 1})
+            if review:
+                self._refresh_poi_review_summary(review["poi_id"])
         return result.matched_count == 1
 
     def delete_review(self, review_id: str | ObjectId, user_id: int) -> bool:
-        """Só o autor pode apagar. O rating correspondente no MySQL é gerido pelo serviço."""
+        """Só o autor pode apagar; o resumo materializado do POI é recalculado."""
+        review = self._reviews.find_one(
+            {"_id": _to_object_id(review_id), "user_id": user_id}, {"poi_id": 1}
+        )
         result = self._reviews.delete_one({"_id": _to_object_id(review_id), "user_id": user_id})
+        if result.deleted_count == 1 and review:
+            self._refresh_poi_review_summary(review["poi_id"])
         return result.deleted_count == 1
 
     def add_reply(self, review_id: str | ObjectId, user_id: int, text: str) -> bool:
@@ -410,18 +647,24 @@ class MongoDBRepository:
         Apaga tudo o que o MongoDB guarda de um utilizador.
         Chamado pelo serviço quando o utilizador é apagado no MySQL (não há FK entre bases).
         """
-        return {
+        poi_ids = self._reviews.distinct("poi_id", {"user_id": user_id})
+        result = {
             "profiles": self._profiles.delete_many({"user_id": user_id}).deleted_count,
             "interactions": self._interactions.delete_many({"user_id": user_id}).deleted_count,
             "reviews": self._reviews.delete_many({"user_id": user_id}).deleted_count,
         }
+        for poi_id in poi_ids:
+            self._refresh_poi_review_summary(poi_id)
+        return result
 
     def delete_poi_data(self, poi_id: int) -> int:
         """
         Apaga as reviews de um POI removido do MySQL.
         As interações antigas mantêm-se (são registo histórico); a aplicação ignora POIs inexistentes.
         """
-        return self._reviews.delete_many({"poi_id": poi_id}).deleted_count
+        deleted = self._reviews.delete_many({"poi_id": poi_id}).deleted_count
+        self._pois.delete_one({"poi_id": poi_id})
+        return deleted
 
     # ------------------------------------------------------------------ outros
 

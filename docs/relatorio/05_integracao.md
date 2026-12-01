@@ -4,16 +4,32 @@
 
 ## Arquitetura da aplicação
 
-(diagrama de componentes — exportar para `img/` como PNG)
+O frontend Streamlit chama serviços Python; estes coordenam as consultas e escritas, sem ligação direta entre as bases.
+
+| Sistema | Fonte de verdade / papel |
+|---|---|
+| MySQL | Utilizadores e contas, destinos, categorias, dados estruturados dos POIs e favoritos |
+| MongoDB Atlas | Preferências e histórico; ratings e reviews; coordenadas GeoJSON; resumo e subset das reviews recentes por POI |
+| Qdrant | Embeddings e payload de pesquisa; dados derivados que podem ser reconstruídos |
+
+O identificador `poi.id` (MySQL) é reutilizado como `poi_id` no MongoDB e como id do ponto no Qdrant. `user_id` liga o perfil/interações/reviews do MongoDB à conta MySQL.
 
 ## Funcionalidades que integram várias bases
 
-1. 
-2. 
-3. 
+1. **Pesquisa semântica:** o texto é convertido num embedding; Qdrant devolve ids de POIs, MySQL devolve os detalhes estruturados e MongoDB regista a pesquisa do utilizador. O resumo das avaliações é consultado na página de detalhe.
+2. **Página de POI:** MySQL fornece nome, destino, categoria e descrição; MongoDB fornece localização, média/contagem de ratings e as reviews recentes. A collection `reviews` mantém cada rating e o comentário completo. Qdrant fornece locais semanticamente semelhantes.
+3. **Recomendações:** favoritos vêm do MySQL; interesses, avaliações e visitas anteriores vêm do MongoDB; Qdrant recomenda POIs com base em exemplos positivos/negativos e exclui locais já vistos. Se não houver favoritos ou ratings, os interesses servem para o cold start.
+4. **Mapa e proximidade:** o mapa obtém coordenadas GeoJSON de MongoDB e detalhes de apresentação do MySQL; o repositório também disponibiliza pesquisa por proximidade com o índice `2dsphere`. O dataset local só é usado como fallback quando MongoDB não está disponível.
+5. **Perfil:** MySQL fornece a conta/favoritos; MongoDB fornece interesses editáveis, histórico e avaliações escritas pelo utilizador.
 
-Para cada uma: fluxo passo a passo, bases envolvidas e justificação.
+O padrão Subset guarda a média/contagem e no máximo cinco reviews recentes no documento MongoDB do POI. O histórico integral continua em `reviews`; assim, a página pode apresentar o resumo sem carregar todos os comentários.
 
 ## Consistência entre bases
 
-(como a aplicação mantém os dados coerentes sem transações distribuídas)
+Não existem transações distribuídas entre MySQL, MongoDB e Qdrant. Cada conjunto de dados tem uma fonte de verdade, e os serviços coordenam atualizações:
+
+- Favoritos e dados estruturados são mantidos no MySQL; ratings, texto das reviews e coordenadas são mantidos no MongoDB.
+- Criar/editar/apagar uma review atualiza `reviews` e recalcula `rating_summary`, `review_count` e `recent_reviews` em `pois`. Como são documentos MongoDB distintos, uma falha entre as escritas pode deixar o resumo temporariamente desatualizado; o histórico completo em `reviews` é a fonte de verdade.
+- Apagar um utilizador remove perfil, interações e reviews MongoDB; os resumos dos POIs afetados são recalculados.
+- Apagar um POI remove o documento MongoDB e as reviews associadas e também o vetor Qdrant. Os eventos históricos permanecem para auditoria, mas os POIs removidos deixam de aparecer na aplicação.
+- Se Qdrant perder/ficar com dados antigos, os vetores são derivados e podem ser reconstruídos a partir dos POIs do MySQL.

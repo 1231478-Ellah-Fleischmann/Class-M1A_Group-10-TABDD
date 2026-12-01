@@ -12,7 +12,7 @@ EVENT_TYPES = (
     "view",             # abriu a página de um POI           context: {poi_id, source?}
     "favorite_add",     # adicionou aos favoritos (MySQL)    context: {poi_id}
     "favorite_remove",  # removeu dos favoritos (MySQL)      context: {poi_id}
-    "rating",           # avaliou um POI (MySQL)             context: {poi_id, value}
+    "rating",           # avaliou um POI                    context: {poi_id, value}
     "review",           # escreveu uma review                context: {poi_id, review_id}
     "profile_update",   # alterou as preferências            context: {}
 )
@@ -59,10 +59,14 @@ USER_INTERACTIONS_SCHEMA = {
 
 REVIEWS_SCHEMA = {
     "bsonType": "object",
-    "required": ["user_id", "poi_id", "text", "created_at", "updated_at", "replies", "reply_count"],
+    "required": [
+        "user_id", "poi_id", "rating", "text", "created_at", "updated_at",
+        "replies", "reply_count",
+    ],
     "properties": {
         "user_id": _INT_POSITIVE,
         "poi_id": _INT_POSITIVE,
+        "rating": {"bsonType": ["int", "long"], "minimum": 1, "maximum": 5},
         "title": _STRING_OR_NULL,
         "text": {"bsonType": "string", "minLength": 1, "maxLength": 5000},
         "tags": _STRING_ARRAY,
@@ -82,6 +86,52 @@ REVIEWS_SCHEMA = {
         },
         "reply_count": {**_INT, "minimum": 0, "maximum": MAX_REPLIES},
         "created_at": {"bsonType": "date"},
+        "updated_at": {"bsonType": "date"},
+    },
+}
+
+POIS_SCHEMA = {
+    "bsonType": "object",
+    "required": ["poi_id"],
+    "properties": {
+        "poi_id": _INT_POSITIVE,
+        "location": {
+            "bsonType": "object",
+            "required": ["type", "coordinates"],
+            "properties": {
+                "type": {"enum": ["Point"]},
+                "coordinates": {
+                    "bsonType": "array",
+                    "items": {"bsonType": "double"},
+                    "minItems": 2,
+                    "maxItems": 2,
+                },
+            },
+        },
+        "rating_summary": {
+            "bsonType": "object",
+            "required": ["average", "count"],
+            "properties": {
+                "average": {"bsonType": ["double", "int", "long", "null"]},
+                "count": {**_INT, "minimum": 0},
+            },
+        },
+        "review_count": {**_INT, "minimum": 0},
+        "recent_reviews": {
+            "bsonType": "array",
+            "maxItems": 5,
+            "items": {
+                "bsonType": "object",
+                "required": ["review_id", "user_id", "text", "created_at"],
+                "properties": {
+                    "review_id": {"bsonType": "string"},
+                    "user_id": _INT_POSITIVE,
+                    "rating": {"bsonType": ["int", "long"], "minimum": 1, "maximum": 5},
+                    "text": {"bsonType": "string"},
+                    "created_at": {"bsonType": "date"},
+                },
+            },
+        },
         "updated_at": {"bsonType": "date"},
     },
 }

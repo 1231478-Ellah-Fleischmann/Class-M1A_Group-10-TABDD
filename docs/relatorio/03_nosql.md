@@ -4,17 +4,18 @@
 
 ## Modelo e decisões
 
-**O que guarda.** Informação semiestruturada dos utilizadores: preferências, histórico de atividade e texto das reviews dos POIs. São dados com campos variáveis, que crescem continuamente (o histórico) e que são lidos quase sempre "por dono" (o utilizador ou o POI), sem junções.
+**O que guarda.** Perfis, histórico de atividade, ratings e reviews dos POIs, além de localização GeoJSON e resumos por POI. O histórico cresce continuamente; os documentos são consultados por utilizador ou por POI.
 
-O valor numérico do rating (1 a 5) e os favoritos ficam exclusivamente no MySQL. São relações simples utilizador–POI que beneficiam das chaves estrangeiras, das restrições `UNIQUE`/`CHECK` e do `AVG()`. Assim evita-se duplicar a mesma relação em duas bases.
+Os favoritos e os dados estruturados dos POIs ficam no MySQL. Ratings, comentários e coordenadas têm como fonte de verdade o MongoDB, de acordo com o feedback da professora. A descrição do POI continua no MySQL e é também usada para gerar embeddings.
 
-**Como está organizada.** Três collections:
+**Como está organizada.** Quatro collections:
 
 - `user_profiles`: um documento por utilizador, com as preferências.
 - `user_interactions`: um documento por evento (pesquisa, visualização, favorito, rating, review, ...). Só recebe inserções.
-- `reviews`: texto das reviews, com as respostas embutidas.
+- `reviews`: rating, texto completo e respostas embutidas.
+- `pois`: localização GeoJSON, resumo dos ratings e subset das cinco reviews mais recentes.
 
-<!-- TODO: exportar o diagrama de docs/parte1/nosql_cm.md (secção 2.1, já com a collection reviews)
+<!-- TODO: exportar o diagrama de docs/parte1/nosql_cm.md (secção 2.1, com as quatro collections)
      no https://mermaid.live para img/nosql_cm_img.svg e descomentar a linha seguinte. -->
 <!-- ![Diagrama de collections do MongoDB](img/nosql_cm_img.svg) -->
 
@@ -44,6 +45,7 @@ O valor numérico do rating (1 a 5) e os favoritos ficam exclusivamente no MySQL
 | Campo | Tipo | Descrição |
 |---|---|---|
 | `user_id`, `poi_id` | Long | Autor e POI (par único) |
+| `rating` | Inteiro 1–5 | Classificação dada pelo autor |
 | `title`, `text` | String | Título opcional e texto (1 a 5000 caracteres) |
 | `tags` | Array de Strings | Etiquetas livres |
 | `language` | String | Idioma |
@@ -51,33 +53,39 @@ O valor numérico do rating (1 a 5) e os favoritos ficam exclusivamente no MySQL
 | `reply_count` | Int | Número de respostas (impõe o limite) |
 | `created_at` / `updated_at` | Date | Criação e última edição |
 
-**Relações.** `user_id` e `poi_id` são referências lógicas aos ids do MySQL, não chaves estrangeiras. Um utilizador tem no máximo um perfil, muitos eventos e muitas reviews, e um POI tem muitas reviews. As respostas pertencem à review e ficam embutidas nela.
+**Estrutura de `pois`:** `poi_id` único; `location` como GeoJSON `Point` (`[longitude, latitude]`); `rating_summary` com média e número de ratings; `review_count`; `recent_reviews`, no máximo cinco resumos com autor, rating, texto truncado e data.
+
+**Relações.** `user_id` e `poi_id` são referências lógicas aos ids canónicos do MySQL, não chaves estrangeiras. Um utilizador tem no máximo um perfil e uma review por POI. A collection `reviews` guarda o histórico completo; `pois` mantém o subset recente e a localização.
 
 **Operações principais.**
 
 - Leituras: perfil; histórico paginado e filtrável por tipo; POIs já vistos; pesquisas recentes; reviews de um POI ou de um utilizador; agregações de popularidade (POIs mais vistos, pesquisas mais frequentes).
-- Escritas: criar e atualizar perfis (upsert, `$addToSet`/`$pull` nos interesses); registar eventos; criar, editar e apagar reviews (só o autor); responder a reviews.
+- Escritas: criar e atualizar perfis (upsert); registar eventos; criar, editar e apagar reviews (só o autor), recalculando o resumo do POI; atualizar localização GeoJSON.
+- Geoespacial: pesquisa de POIs próximos com índice `2dsphere`.
 
 **Decisões de modelação e justificação**
 
 | Decisão | Justificação |
 |---|---|
-| Três collections separadas | Ciclos de vida e padrões de acesso diferentes: perfis pequenos e atualizados; histórico enorme e só com inserções; reviews lidas por POI |
+| Quatro collections separadas | Ciclos de vida diferentes: perfis pequenos; histórico só de inserções; reviews completas; documentos de POI otimizados para geolocalização e leituras rápidas |
 | Um documento por evento (e não um array no perfil) | O histórico cresce sem limite; um array no perfil aproximar-se-ia dos 16 MB do BSON e cada evento reescreveria o perfil |
 | `context` com conteúdo variável | Polymorphic pattern: campos comuns e indexados no topo, campos específicos do tipo em `context` |
 | Respostas embutidas na review, com limite de 50 | São sempre lidas com a review; o limite evita documentos a crescer sem controlo |
 | `interests` com os nomes das categorias do MySQL | O mesmo vocabulário do payload do Qdrant, para o cold start das recomendações funcionar sem tradução |
-| Texto da review no MongoDB, estrelas no MySQL | O texto é semiestruturado e de tamanho variável; o valor numérico precisa do `AVG` e das restrições do relacional |
+| Ratings e texto juntos em `reviews` | São lidos e escritos juntos; o índice único garante uma avaliação por utilizador/POI e o resumo é pré-calculado em `pois` |
+| Subset de cinco reviews em `pois` | Evita consultar todo o histórico para apresentar a página do POI, mantendo o texto completo em `reviews` |
+| Coordenadas GeoJSON em `pois` | Ativa consultas geoespaciais com `2dsphere`; longitude vem antes da latitude |
 | `event_id` UUID gerado pela aplicação | Permite reenviar um evento sem o duplicar (índice único) |
 | Validação `$jsonSchema` | Garante os campos de que a aplicação depende, sem perder a flexibilidade em `context` |
 
 **Schema Design Patterns**
 
 - **Embedding:** arrays de interesses e de atividades, documento `context`, respostas das reviews.
-- **Referencing:** `user_id` e `poi_id` para os dados do MySQL.
+- **Referencing:** `user_id` e `poi_id` usam os ids canónicos do MySQL.
 - **Polymorphic:** vários tipos de evento na mesma collection.
 - **Bounded array:** limite de 50 respostas por review.
-- **Considerados e não adotados:** histórico embutido no perfil, Bucket pattern, time series collection, índice TTL, Extended reference e Computed pattern. A justificação está em `docs/parte1/nosql_cm.md`, secção 3.2.
+- **Subset:** cinco reviews recentes e resumo de ratings no documento do POI.
+- **Considerados e não adotados:** histórico embutido no perfil, Bucket pattern, time series collection, índice TTL e Extended reference. A justificação está em `docs/parte1/nosql_cm.md`, secção 3.2.
 
 **Desempenho — índices**
 
@@ -89,12 +97,14 @@ O valor numérico do rating (1 a 5) e os favoritos ficam exclusivamente no MySQL
 | `user_interactions` | `{event_type: 1, timestamp: -1}` | POIs populares, pesquisas frequentes |
 | `reviews` | `{user_id: 1, poi_id: 1}` único | uma review por utilizador e POI; reviews de um utilizador |
 | `reviews` | `{poi_id: 1, created_at: -1}` | reviews de um POI, mais recentes primeiro |
+| `pois` | `{poi_id: 1}` único | leitura/upsert do documento do POI |
+| `pois` | `{location: "2dsphere"}` | pesquisa de locais próximos |
 
 Os índices compostos seguem a regra ESR (Equality, Sort, Range), para que a ordenação seja feita pelo índice. A paginação usa um cursor sobre a data (`before`) em vez de `skip()`, para continuar a usar o índice em páginas avançadas. A análise com medições está no capítulo de índices.
 
 **Escalabilidade.** `user_interactions` é a collection que mais cresce. Em caso de sharding, `user_id` seria a chave natural, porque o histórico de um utilizador ficaria num só shard. A separação das collections permite tratar cada uma de forma diferente.
 
-**Consistência.** Não há transações distribuídas entre MySQL, MongoDB e Qdrant, e cada informação tem uma única fonte de verdade. Quando um utilizador ou um POI é apagado no MySQL, o serviço chama `delete_user_data` ou `delete_poi_data` no MongoDB. Os eventos antigos de POIs apagados ficam como registo histórico.
+**Consistência.** Não há transações distribuídas entre MySQL, MongoDB e Qdrant. Favoritos e dados estruturados são fonte de verdade no MySQL; ratings, reviews e coordenadas são fonte de verdade no MongoDB. Ao apagar utilizadores/POIs, os serviços limpam as referências Mongo correspondentes; eventos antigos de POIs apagados ficam como registo histórico. Alterações a reviews recalculam o resumo e o subset recente em `pois`.
 
 **Manutenção.** Novos tipos de evento ou novas preferências não exigem migrações. Os validadores impedem a entrada de dados inválidos.
 
@@ -102,9 +112,10 @@ Os índices compostos seguem a regra ESR (Equality, Sort, Range), para que a ord
 
 - `app/repositories/nosql/mongodb_repository.py`: classe `MongoDBRepository` (PyMongo), com todas as operações.
 - `app/repositories/nosql/mongodb_schemas.py`: validadores `$jsonSchema` e lista de tipos de evento.
-- `data/generate_mongo_data.py`: gerador de dados sintéticos (5 000 perfis, 320 000 eventos e 20 000 reviews por omissão).
+- `app/services/localizacao_service.py`: leitura de coordenadas MongoDB (com fallback local para o dataset).
+- `data/generate_mongo_data.py`: gerador de dados sintéticos (2 000 perfis, 320 000 eventos e 20 000 reviews por omissão); também carrega localizações GeoJSON.
 - `benchmarks/mongodb_indices.py`: cenário de análise de índices.
-- `tests/test_mongodb_repository.py`: 15 testes de integração, numa base de dados de teste própria.
+- `tests/test_mongodb_repository.py`: 18 testes de integração, numa base de dados de teste própria.
 
 A ligação usa as variáveis `MONGODB_URI` e `MONGODB_DATABASE` (ver `.env.example`).
 
@@ -118,6 +129,8 @@ A ligação usa as variáveis `MONGODB_URI` e `MONGODB_DATABASE` (ver `.env.exam
 | `most_viewed_pois`, `top_searches`, `get_recent_searches` | popularidade e pesquisas |
 | `create_review`, `update_review`, `delete_review`, `add_reply` | gestão das reviews |
 | `get_reviews_for_poi`, `get_reviews_by_user`, `get_user_review_for_poi`, `count_reviews_for_poi` | consulta das reviews |
+| `upsert_poi_location`, `get_poi_coordinates`, `get_poi_ids_with_location`, `find_pois_nearby` | localização e pesquisa geoespacial |
+| `get_poi_review_summary` | média, contagem e subset recente |
 | `delete_user_data`, `delete_poi_data` | consistência entre bases |
 | `ensure_indexes`, `ensure_schema_validation` | configuração |
 
@@ -157,7 +170,17 @@ interactions.aggregate([
 # 6. Reviews de um POI
 reviews.find({"poi_id": 42}).sort("created_at", -1).limit(10)
 
-# 7. Responder a uma review (só se houver espaço)
+# 7. POIs próximos (GeoJSON [longitude, latitude], distância em metros)
+pois.find({
+    "location": {
+        "$near": {
+            "$geometry": {"type": "Point", "coordinates": [-8.61, 41.15]},
+            "$maxDistance": 5000,
+        }
+    }
+})
+
+# 8. Responder a uma review (só se houver espaço)
 reviews.update_one(
     {"_id": review_id, "reply_count": {"$lt": 50}},
     {"$push": {"replies": {"user_id": 7, "text": "...", "created_at": agora}},
@@ -167,15 +190,17 @@ reviews.update_one(
 
 ## Integração com as outras bases de dados
 
-- **Pesquisa em linguagem natural:** o Qdrant devolve os POIs semelhantes, o MySQL os detalhes e o rating médio, e o MongoDB regista a pesquisa e sugere as pesquisas recentes.
-- **Página de um POI:** o MySQL dá os dados e o rating médio, o Qdrant os semelhantes, o MongoDB as reviews (juntas com as estrelas de cada autor, vindas do MySQL) e o registo da visualização.
-- **Recomendações personalizadas:** o MongoDB dá os interesses e os POIs já vistos, o MySQL os favoritos e ratings, e o Qdrant gera as recomendações. No cold start usam-se os interesses e os POIs mais vistos da semana.
-- **Perfil e atividade:** o MongoDB dá o perfil, o histórico e as reviews; o MySQL os dados de conta, os favoritos e os nomes dos POIs referidos no histórico.
+- **Pesquisa em linguagem natural:** o Qdrant devolve os POIs semelhantes, o MySQL os dados estruturados e o MongoDB regista a pesquisa. O resumo de ratings é consultado na página do POI.
+- **Página de um POI:** o MySQL fornece os dados estruturados, o MongoDB as coordenadas, ratings e reviews recentes, e o Qdrant os locais semelhantes.
+- **Recomendações personalizadas:** o MongoDB dá interesses, ratings e POIs já vistos; o MySQL fornece favoritos; o Qdrant gera recomendações. Sem ratings/favoritos, os interesses permitem cold start.
+- **Perfil e atividade:** o MongoDB dá o perfil, o histórico e as reviews; o MySQL os dados de conta, favoritos e nomes dos POIs referidos no histórico.
+
+Ao alterar uma review, o repositório recalcula o resumo e as cinco reviews recentes embutidas no documento do POI.
 
 ## Justificação da escolha do MongoDB
 
 Foram comparados o MongoDB e o Amazon DynamoDB. O MongoDB foi escolhido por três razões:
 
-- o modelo documental com validação opcional adapta-se aos dados semiestruturados;
+- o modelo documental com validação opcional adapta-se aos dados semiestruturados, e o índice `2dsphere` suporta pesquisas por proximidade;
 - as consultas necessárias (histórico ordenado, agregações de popularidade, filtros sobre qualquer campo) são feitas no servidor com índices compostos, enquanto no DynamoDB exigiriam desenhar uma tabela por padrão de acesso ou processar os dados na aplicação;
 - funciona localmente e no Atlas gratuito, com o PyMongo.

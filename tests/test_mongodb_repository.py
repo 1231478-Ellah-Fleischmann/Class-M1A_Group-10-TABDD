@@ -1,8 +1,9 @@
 """
 Testes de integração do repositório MongoDB.
 
-Correm contra o servidor indicado em MONGODB_URI, mas numa base de dados própria
-(<MONGODB_DATABASE>_test), que é apagada no fim. Os dados reais não são tocados.
+Correm contra o servidor indicado em MONGODB_URI, numa base própria
+(<MONGODB_TEST_DATABASE>, ou <MONGODB_DATABASE>_test por omissão. Os documentos de teste
+são removidos no fim; a base não é apagada.
 
     python -m unittest tests.test_mongodb_repository -v
 """
@@ -17,7 +18,9 @@ from pymongo.errors import DuplicateKeyError, WriteError
 from app.repositories.nosql.mongodb_repository import MAX_REPLIES, MongoDBRepository
 
 load_dotenv()
-TEST_DB = (os.getenv("MONGODB_DATABASE") or "smart_tourism") + "_test"
+TEST_DB = os.getenv("MONGODB_TEST_DATABASE") or (
+    (os.getenv("MONGODB_DATABASE") or "smart_tourism") + "_test"
+)
 
 
 @unittest.skipUnless(os.getenv("MONGODB_URI"), "MONGODB_URI não definida")
@@ -25,17 +28,27 @@ class MongoDBRepositoryTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.repo = MongoDBRepository(database_name=TEST_DB, create_indexes=False)
-        cls.repo._client.drop_database(TEST_DB)
         cls.repo.ensure_schema_validation()
         cls.repo.ensure_indexes()
 
     @classmethod
     def tearDownClass(cls):
-        cls.repo._client.drop_database(TEST_DB)
+        for coll in (
+            cls.repo._profiles,
+            cls.repo._interactions,
+            cls.repo._reviews,
+            cls.repo._pois,
+        ):
+            coll.delete_many({})
         cls.repo.close()
 
     def setUp(self):
-        for coll in (self.repo._profiles, self.repo._interactions, self.repo._reviews):
+        for coll in (
+            self.repo._profiles,
+            self.repo._interactions,
+            self.repo._reviews,
+            self.repo._pois,
+        ):
             coll.delete_many({})
 
     # ---------------------------------------------------------------- perfis
@@ -131,7 +144,9 @@ class MongoDBRepositoryTest(unittest.TestCase):
     # ---------------------------------------------------------------- reviews
 
     def test_review_crud(self):
-        rid = self.repo.create_review(30, 42, "Vista fantástica!", title="Top", tags=["vista"])
+        rid = self.repo.create_review(
+            30, 42, "Vista fantástica!", rating=5, title="Top", tags=["vista"]
+        )
         review = self.repo.get_review(rid)
         self.assertEqual(review["text"], "Vista fantástica!")
         self.assertEqual(review["review_id"], rid)
@@ -139,22 +154,25 @@ class MongoDBRepositoryTest(unittest.TestCase):
         self.assertEqual(self.repo.get_recent_interactions(30)[0]["event_type"], "review")
 
         self.assertFalse(self.repo.update_review(rid, user_id=31, text="hack"))  # não é o autor
-        self.assertTrue(self.repo.update_review(rid, user_id=30, text="Vista incrível!"))
+        self.assertTrue(
+            self.repo.update_review(rid, user_id=30, text="Vista incrível!", rating=4)
+        )
         self.assertEqual(self.repo.get_review(rid)["text"], "Vista incrível!")
+        self.assertEqual(self.repo.get_review(rid)["rating"], 4)
 
         self.assertFalse(self.repo.delete_review(rid, user_id=31))
         self.assertTrue(self.repo.delete_review(rid, user_id=30))
         self.assertIsNone(self.repo.get_review(rid))
 
     def test_one_review_per_user_per_poi(self):
-        self.repo.create_review(32, 42, "Bom")
+        self.repo.create_review(32, 42, "Bom", rating=4)
         with self.assertRaises(DuplicateKeyError):
-            self.repo.create_review(32, 42, "Outra vez")
+            self.repo.create_review(32, 42, "Outra vez", rating=2)
 
     def test_reviews_for_poi_sorted_and_paginated(self):
         for user in range(40, 45):
-            self.repo.create_review(user, 50, f"review de {user}")
-        self.repo.create_review(40, 51, "outro POI")
+            self.repo.create_review(user, 50, f"review de {user}", rating=3)
+        self.repo.create_review(40, 51, "outro POI", rating=5)
 
         page1 = self.repo.get_reviews_for_poi(50, limit=3)
         page2 = self.repo.get_reviews_for_poi(50, limit=3, before=page1[-1]["created_at"])
@@ -163,8 +181,56 @@ class MongoDBRepositoryTest(unittest.TestCase):
         self.assertEqual(len(self.repo.get_reviews_by_user(40)), 2)
         self.assertEqual(self.repo.get_user_review_for_poi(41, 50)["text"], "review de 41")
 
+    def test_poi_rating_summary_recent_subset_and_geojson(self):
+        review_ids = []
+        for user, rating in zip(range(100, 106), [1, 2, 3, 4, 5, 5]):
+            review_ids.append(
+                self.repo.create_review(user, 200, f"review de {user}", rating=rating)
+            )
+
+        summary = self.repo.get_poi_review_summary(200)
+        self.assertEqual(summary["rating_summary"], {"average": 3.33, "count": 6})
+        self.assertEqual(summary["review_count"], 6)
+        self.assertEqual(len(summary["recent_reviews"]), 5)
+
+        self.assertTrue(self.repo.update_review(review_ids[0], 100, rating=5))
+        summary = self.repo.get_poi_review_summary(200)
+        self.assertEqual(summary["rating_summary"], {"average": 4.0, "count": 6})
+
+        self.assertTrue(self.repo.delete_review(review_ids[0], 100))
+        summary = self.repo.get_poi_review_summary(200)
+        self.assertEqual(summary["rating_summary"], {"average": 3.8, "count": 5})
+        self.assertEqual(summary["review_count"], 5)
+
+        self.repo.upsert_poi_location(200, -8.61, 41.15)
+        self.assertEqual(self.repo.get_poi_coordinates([200]), {200: (41.15, -8.61)})
+        self.assertEqual(self.repo.find_pois_nearby(-8.61, 41.15)[0]["poi_id"], 200)
+        self.assertEqual(self.repo.get_poi_review_summary(200)["rating_summary"], summary["rating_summary"])
+
+    def test_invalid_review_rating(self):
+        with self.assertRaises(ValueError):
+            self.repo.create_review(110, 210, "inválida", rating=0)
+
+    def test_batch_refreshes_poi_review_summaries(self):
+        self.repo.create_review(111, 211, "texto um", rating=5)
+        self.repo.create_review(112, 211, "texto dois", rating=3)
+        self.repo._pois.update_one(
+            {"poi_id": 211},
+            {"$set": {"rating_summary": {"average": 1.0, "count": 99}}},
+        )
+
+        self.assertEqual(self.repo.refresh_poi_review_summaries([211, 212]), 2)
+        self.assertEqual(
+            self.repo.get_poi_review_summary(211)["rating_summary"],
+            {"average": 4.0, "count": 2},
+        )
+        self.assertEqual(
+            self.repo.get_poi_review_summary(212)["rating_summary"],
+            {"average": None, "count": 0},
+        )
+
     def test_replies_are_capped(self):
-        rid = self.repo.create_review(60, 70, "texto")
+        rid = self.repo.create_review(60, 70, "texto", rating=4)
         self.assertTrue(self.repo.add_reply(rid, 61, "concordo"))
         self.repo._reviews.update_one({}, {"$set": {"reply_count": MAX_REPLIES}})
         self.assertFalse(self.repo.add_reply(rid, 62, "já não cabe"))
@@ -179,8 +245,8 @@ class MongoDBRepositoryTest(unittest.TestCase):
     def test_delete_user_and_poi_data(self):
         self.repo.save_profile(80, ["museu"])
         self.repo.record_view(80, 90)
-        self.repo.create_review(80, 90, "texto")
-        self.repo.create_review(81, 90, "texto")
+        self.repo.create_review(80, 90, "texto", rating=4)
+        self.repo.create_review(81, 90, "texto", rating=5)
 
         self.assertEqual(self.repo.delete_user_data(80), {"profiles": 1, "interactions": 2, "reviews": 1})
         self.assertEqual(self.repo.delete_poi_data(90), 1)

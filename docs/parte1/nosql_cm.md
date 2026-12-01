@@ -12,17 +12,20 @@ Assim, o MongoDB será utilizado para armazenar:
 
 - os perfis de preferências dos utilizadores;
 - o histórico de interações (pesquisas, visualizações, ...);
-- o texto das reviews dos POIs e as respetivas respostas.
+- ratings e o texto completo das reviews dos POIs, com as respetivas respostas;
+- localização GeoJSON dos POIs, com índice geoespacial;
+- um resumo dos ratings e as cinco reviews mais recentes no documento do POI (padrão Subset).
 
-O **valor numérico** do rating (1 a 5) e os **favoritos** permanecem no MySQL, nas tabelas `rating` e `favorito`: são relações simples utilizador–POI que beneficiam das chaves estrangeiras, das restrições `UNIQUE`/`CHECK` e do `AVG()` do modelo relacional. Esta decisão evita manter a mesma relação em duas bases de dados.
+Os **favoritos** permanecem no MySQL, onde beneficiam de chaves estrangeiras e de uma chave composta única. O MySQL também continua a guardar os dados estruturados e a descrição textual do POI. Ratings, comentários e coordenadas têm como fonte de verdade o MongoDB, de acordo com o feedback da professora.
 
 ## 2. Organização dos dados
 
-Para organizar a informação, serão utilizadas três collections:
+Para organizar a informação, são utilizadas quatro collections:
 
 - `user_profiles`: perfis e preferências dos utilizadores (um documento por utilizador).
 - `user_interactions`: histórico de atividade (um documento por evento, só acrescenta).
-- `reviews`: texto das reviews dos POIs, com as respostas embutidas.
+- `reviews`: ratings e texto completo das reviews, com as respostas embutidas.
+- `pois`: localização GeoJSON, resumo dos ratings e subconjunto das reviews recentes.
 
 ### 2.1. Diagrama de collections
 
@@ -54,6 +57,7 @@ classDiagram
         ObjectId _id PK
         Long user_id
         Long poi_id
+        Int rating
         String title
         String text
         Array~String~ tags
@@ -62,6 +66,14 @@ classDiagram
         Int reply_count
         Date created_at
         Date updated_at
+    }
+
+    class pois {
+        Long poi_id UK
+        GeoJSON location
+        Object rating_summary
+        Int review_count
+        Array~ReviewSummary~ recent_reviews
     }
 
     class Reply {
@@ -73,12 +85,14 @@ classDiagram
     user_profiles --> user_interactions : user_id
     user_profiles --> reviews : user_id
     reviews *-- Reply : embutido (máx. 50)
+    pois "1" <-- "*" reviews : poi_id lógico
 
     note for user_interactions "context varia com event_type:\nsearch → query, result_poi_ids\nview → poi_id, source"
-    note for reviews "UNIQUE (user_id, poi_id)\nrating 1–5 fica no MySQL"
+    note for reviews "UNIQUE (user_id, poi_id)\nrating 1–5 e texto completo"
+    note for pois "location: GeoJSON Point\nrating_summary + 5 reviews recentes"
 ```
 
-`user_id` e `poi_id` são referências lógicas aos identificadores `BIGINT` de `utilizador.id` e `poi.id` no MySQL. O MongoDB não impõe chaves estrangeiras nem integridade referencial entre collections ou entre bases de dados; essa responsabilidade é da aplicação (secção 6.4).
+`user_id` e `poi_id` são referências lógicas aos identificadores `BIGINT` de `utilizador.id` e `poi.id` no MySQL. A collection `pois` mantém no MongoDB a localização e os dados derivados de ratings/reviews; os restantes dados estruturados do POI continuam no MySQL. O MongoDB não impõe chaves estrangeiras nem integridade referencial entre collections ou entre bases de dados; essa responsabilidade é da aplicação (secção 6.4).
 
 ### 2.2. Perfis dos utilizadores — `user_profiles`
 
@@ -151,7 +165,7 @@ Exemplo:
 
 O histórico é organizado em documentos independentes (um por evento), o que permite acrescentar eventos sem modificar registos anteriores e evita que o documento do utilizador cresça sem limite.
 
-Os eventos `favorite_*` e `rating` **não** são a fonte de verdade (essa é o MySQL): são apenas o registo de que a ação aconteceu e quando, para mostrar o histórico de atividade num único sítio.
+Os eventos `favorite_*` são apenas o registo temporal da ação; a fonte de verdade dos favoritos é o MySQL. Ratings têm como fonte de verdade a collection `reviews` e o evento `rating` regista a atividade para o histórico.
 
 ### 2.4. Reviews — `reviews`
 
@@ -162,6 +176,7 @@ Esta collection guarda o texto das reviews que os utilizadores escrevem sobre os
 | `_id` | ObjectId | Identificador da review |
 | `user_id` | Inteiro de 64 bits | Autor (referência lógica a `utilizador.id`) |
 | `poi_id` | Inteiro de 64 bits | POI avaliado (referência lógica a `poi.id`) |
+| `rating` | Inteiro entre 1 e 5 | Classificação numérica do autor |
 | `title` | String / null | Título opcional |
 | `text` | String | Texto da review (1 a 5000 caracteres) |
 | `tags` | Array de Strings | Etiquetas livres (`vista`, `família`, ...) |
@@ -176,6 +191,7 @@ Exemplo:
 {
     "user_id": 7,
     "poi_id": 42,
+    "rating": 5,
     "title": "Vista incrível",
     "text": "A vista é fantástica ao fim da tarde. Recomendo ir cedo para evitar filas.",
     "tags": ["vista", "cheio"],
@@ -189,7 +205,7 @@ Exemplo:
 }
 ```
 
-Cada utilizador escreve no máximo uma review por POI (índice único `(user_id, poi_id)`), tal como só pode ter um rating por POI no MySQL (`uq_rating_utilizador_poi`). Para mostrar as estrelas ao lado do texto, a aplicação junta a review com o rating do MySQL pelo par `(user_id, poi_id)`.
+Cada utilizador escreve no máximo uma review por POI (índice único `(user_id, poi_id)`). O texto completo e o rating ficam juntos em `reviews`; `pois` mantém uma média, uma contagem e até cinco reviews recentes para leitura rápida na página do POI.
 
 ### 2.5. Relações entre os dados
 
@@ -208,13 +224,15 @@ Cada utilizador escreve no máximo uma review por POI (índice único `(user_id,
 - documento `context` em `user_interactions`;
 - array `replies` em `reviews` — as respostas só são mostradas junto da review.
 
-**Referencing.** `user_id` e `poi_id` referenciam os registos do MySQL, sem duplicar os seus dados (nome, morada, coordenadas, ...). Os dados mudam no MySQL e o MongoDB nunca fica desatualizado.
+**Referencing e GeoJSON.** `user_id` e `poi_id` mantêm referências lógicas aos ids canónicos do MySQL. Os dados estruturados do POI continuam no MySQL, mas as coordenadas são guardadas na collection `pois` como GeoJSON, conforme a decisão após o feedback.
 
 **Polymorphic pattern.** Todos os eventos partilham os mesmos campos de topo (`user_id`, `event_type`, `timestamp`), que são os indexados, e diferem apenas no `context`. Uma só collection guarda tipos de evento diferentes sem precisar de uma tabela por tipo.
 
 **Bounded array (limite ao embedding).** As respostas a uma review são embutidas, mas limitadas a 50 (`reply_count` no filtro do `update` e `maxItems` no validador). Sem limite, um documento muito popular poderia crescer até aos 16 MB do BSON.
 
-**Separação de collections por ciclo de vida.** Os perfis são poucos e atualizados; o histórico é muito grande e só recebe inserções; as reviews são lidas por POI. Cada collection tem os índices adequados ao seu padrão de acesso.
+**Subset pattern.** A collection `reviews` guarda o histórico completo; o documento correspondente em `pois` mantém a média, a contagem e até cinco reviews recentes com texto resumido. A página do POI lê o resumo sem ter de percorrer o histórico inteiro.
+
+**Separação de collections por ciclo de vida.** Os perfis são poucos e atualizados; o histórico é muito grande e só recebe inserções; as reviews são consultadas por POI/utilizador; a collection `pois` serve a localização e a apresentação rápida do resumo. Cada collection tem os índices adequados ao seu padrão de acesso.
 
 ### 3.2. Padrões considerados e não adotados
 
@@ -225,7 +243,7 @@ Cada utilizador escreve no máximo uma review por POI (índice único `(user_id,
 | Time series collection | Collection otimizada para séries temporais | Não suporta índices únicos (`event_id`) e as atualizações/remoções são limitadas; o volume do projeto não o exige |
 | Índice TTL em `timestamp` | Apagar automaticamente eventos com mais de N meses | O histórico completo é usado nas recomendações; fica como opção se o volume crescer |
 | Extended reference (copiar nome do POI para o evento/review) | Evitar ir ao MySQL para mostrar o nome | Duplicação que fica desatualizada se o nome mudar; a aplicação já vai ao MySQL buscar os dados do POI |
-| Computed pattern (contar reviews por POI no documento do POI) | Contador pré-calculado | Os POIs vivem no MySQL; a contagem com o índice `(poi_id, created_at)` é barata |
+| Subset limitado a cinco reviews recentes | Evita carregar a collection inteira na página do POI | O texto completo permanece em `reviews`; `pois` é atualizado após cada criação, edição ou remoção |
 
 ### 3.3. Validação de esquema
 
@@ -255,6 +273,8 @@ A comunicação entre a aplicação Python e o MongoDB é feita através da bibl
 | Reviews | criar / editar / apagar (só o autor) | `create_review`, `update_review`, `delete_review` |
 | Reviews | listar por POI (paginado) ou por utilizador | `get_reviews_for_poi`, `get_reviews_by_user` |
 | Reviews | responder | `add_reply` |
+| POIs | guardar coordenadas GeoJSON / consultar coordenadas | `upsert_poi_location`, `get_poi_coordinates`, `get_poi_ids_with_location` |
+| POIs | pesquisa por proximidade / ler resumo das reviews | `find_pois_nearby`, `get_poi_review_summary` |
 | Consistência | apagar dados de um utilizador / de um POI | `delete_user_data`, `delete_poi_data` |
 
 Exemplos das consultas principais:
@@ -282,6 +302,16 @@ reviews.update_one(
     {"_id": review_id, "reply_count": {"$lt": 50}},
     {"$push": {"replies": {...}}, "$inc": {"reply_count": 1}},
 )
+
+# POIs até 5 km, ordenados por proximidade (índice 2dsphere)
+pois.find({
+    "location": {
+        "$near": {
+            "$geometry": {"type": "Point", "coordinates": [-8.61, 41.15]},
+            "$maxDistance": 5000,
+        }
+    }
+})
 ```
 
 A paginação é feita por cursor (`before`) e não com `skip()`: o `skip(n)` obriga o servidor a percorrer e descartar `n` entradas, enquanto o filtro `timestamp < before` continua a usar o índice diretamente.
@@ -298,6 +328,8 @@ Os índices foram definidos a partir das consultas da secção 4, não à priori
 | `user_interactions` | `{event_type: 1, timestamp: -1}` | eventos de um tipo num intervalo (POIs populares, pesquisas frequentes) |
 | `reviews` | `{user_id: 1, poi_id: 1}` único | uma review por utilizador e POI; reviews de um utilizador |
 | `reviews` | `{poi_id: 1, created_at: -1}` | reviews de um POI, mais recentes primeiro |
+| `pois` | `{poi_id: 1}` único | localizar o documento de POI |
+| `pois` | `{location: "2dsphere"}` | pesquisa geoespacial por proximidade |
 
 Nos índices compostos foi seguida a regra **ESR (Equality, Sort, Range)**: primeiro o campo filtrado por igualdade (`user_id`, `event_type`, `poi_id`), depois o campo de ordenação/intervalo (`timestamp`, `created_at`). Assim o MongoDB lê as entradas já pela ordem pedida e pára ao fim de `limit` entradas, sem etapa `SORT` em memória.
 
@@ -313,23 +345,24 @@ O MongoDB é integrado com o MySQL e o Qdrant através da camada de serviços Py
 
 ### 6.1. Pesquisa em linguagem natural
 
-O Qdrant devolve os `poi_id` semanticamente mais próximos da pesquisa, o MySQL fornece os detalhes e o rating médio, e o MongoDB regista o evento `search` (com a query e os primeiros resultados). As pesquisas recentes do utilizador (`get_recent_searches`) podem ser sugeridas na caixa de pesquisa.
+O Qdrant devolve os `poi_id` semanticamente mais próximos da pesquisa; o MySQL fornece os dados estruturados; o MongoDB regista o evento `search` com a query e os primeiros resultados. O resumo do rating é lido na página de detalhe do POI.
 
 ### 6.2. Página de um POI
 
-O MySQL fornece os dados do POI e o rating médio; o Qdrant os locais semelhantes; o MongoDB as reviews mais recentes (juntas com o rating de cada autor, do MySQL) e regista o evento `view`.
+O MySQL fornece os dados estruturados do POI; o MongoDB fornece as coordenadas, o resumo do rating e as reviews recentes; a collection `reviews` mantém o texto completo e o rating de cada autor. O Qdrant devolve locais semelhantes e o MongoDB regista o evento `view`.
 
 ### 6.3. Recomendações personalizadas
 
-O MongoDB fornece os interesses do perfil e os POIs já vistos; o MySQL os favoritos e ratings (positivos e negativos); o Qdrant gera as recomendações. Sem historial (cold start), usam-se os `interests` do perfil e os POIs mais vistos da semana (`most_viewed_pois`).
+O MongoDB fornece os interesses do perfil, ratings e POIs já vistos; o MySQL fornece os favoritos; o Qdrant gera as recomendações. Ratings ≥ 4 são positivos, ratings ≤ 2 são negativos. Sem favoritos ou ratings, os interesses do perfil permitem recomendações de cold start.
 
 ### 6.4. Consistência entre bases
 
 Não existem transações distribuídas entre MySQL, MongoDB e Qdrant. Cada informação tem uma única fonte de verdade e a aplicação mantém as referências coerentes:
 
 - ao apagar um utilizador no MySQL, o serviço chama `delete_user_data(user_id)`;
-- ao apagar um POI, o serviço chama `delete_poi_data(poi_id)` (reviews) e remove o vetor do Qdrant; os eventos antigos ficam como registo histórico e a aplicação ignora POIs inexistentes;
-- ao criar uma review, o rating é escrito no MySQL e o texto no MongoDB; se a segunda escrita falhar, o serviço desfaz a primeira (compensação).
+- ao apagar um utilizador, o serviço chama `delete_user_data(user_id)` e recalcula os resumos dos POIs afetados;
+- ao apagar um POI, o serviço chama `delete_poi_data(poi_id)` e remove o vetor do Qdrant; os eventos antigos ficam como registo histórico;
+- ao criar, editar ou apagar uma review, a operação altera `reviews` e recalcula o resumo e o subconjunto recente em `pois`, dentro do MongoDB.
 
 ## 7. Justificação da escolha do MongoDB
 
@@ -356,4 +389,4 @@ A escolha do MongoDB foi motivada pela adequação do modelo documental aos dado
 
 ## 8. Conclusão
 
-O MongoDB guarda a informação dos utilizadores que é semiestruturada, que cresce continuamente e que é lida por dono: perfis, histórico e reviews. Os padrões Embedding, Referencing e Polymorphic, com os limites ao crescimento dos documentos e a validação de esquema, equilibram flexibilidade e eficiência. Através do backend Python, estes dados alimentam a pesquisa, a página do POI e as recomendações, em conjunto com o MySQL e o Qdrant.
+O MongoDB guarda perfis, histórico, ratings e reviews semiestruturadas, bem como localizações GeoJSON e resumos de POIs. Os padrões Embedding, Referencing, Polymorphic e Subset, com limites ao crescimento dos documentos e validação de esquema, equilibram flexibilidade e eficiência. Através do backend Python, estes dados alimentam a pesquisa, a página do POI, a pesquisa geoespacial e as recomendações, em conjunto com o MySQL e o Qdrant.

@@ -22,7 +22,17 @@ from app.services.perfil_service import (  # noqa: E402
     resumo_favoritos,
 )
 from app.services.historico_service import historico, registar_visita  # noqa: E402
+from app.services.reviews_service import (  # noqa: E402
+    avaliacoes_do_utilizador,
+    guardar_interesses,
+    guardar_review,
+    preferencia_interesses,
+    resumo_avaliacoes_poi,
+    review_do_utilizador,
+    reviews_do_poi,
+)
 from app.services.pois_service import (  # noqa: E402
+    get_mysql,
     interpretar_pesquisa,
     listar_filtros,
     obter_poi,
@@ -315,6 +325,61 @@ def pagina_poi(poi_id: int, utilizador: dict | None) -> None:
         if poi["origem"] == "qdrant":
             st.caption("⚠️ Detalhes indisponíveis (POI não encontrado no MySQL).")
         botao_favorito(utilizador, poi_id)
+
+    st.divider()
+    st.subheader("⭐ Avaliações")
+    resumo, mongo_disponivel = resumo_avaliacoes_poi(poi_id)
+    if mongo_disponivel and resumo:
+        rating_summary = resumo.get("rating_summary", {})
+        if rating_summary.get("count", 0):
+            st.caption(
+                f"Média: {rating_summary['average']:.2f}/5 "
+                f"({rating_summary['count']} avaliações)"
+            )
+    if utilizador:
+        minha_review, review_disponivel = review_do_utilizador(utilizador["id"], poi_id)
+        if review_disponivel:
+            with st.form(f"avaliacao-poi-{poi_id}"):
+                rating = st.select_slider(
+                    "A tua classificação",
+                    options=[1, 2, 3, 4, 5],
+                    value=min(max(minha_review.get("rating", 5), 1), 5)
+                    if minha_review else 5,
+                    format_func=lambda value: f"{value} estrela" if value == 1
+                    else f"{value} estrelas",
+                )
+                text = st.text_area(
+                    "Comentário",
+                    value=minha_review.get("text", "") if minha_review else "",
+                    max_chars=5000,
+                )
+                if st.form_submit_button("Guardar avaliação"):
+                    if not text.strip():
+                        st.error("Escreve um comentário antes de guardar.")
+                    else:
+                        erro = guardar_review(utilizador["id"], poi_id, rating, text.strip())
+                        if erro:
+                            st.error(erro)
+                        else:
+                            st.success("Avaliação guardada.")
+                            st.rerun()
+        else:
+            st.info("As avaliações ficam disponíveis quando o MongoDB estiver ligado.")
+    else:
+        st.info("Entra na tua conta para avaliar este local.")
+
+    reviews, reviews_disponiveis = reviews_do_poi(poi_id)
+    if reviews_disponiveis:
+        if not reviews:
+            st.caption("Ainda não há comentários para este local.")
+        for review in reviews:
+            estrelas = review.get("rating")
+            classificacao = f"{estrelas}/5 ⭐" if estrelas else "Sem classificação"
+            st.markdown(f"**{classificacao}** · {review['created_at']:%d/%m/%Y}")
+            st.write(review["text"])
+    elif mongo_disponivel:
+        st.caption("Não foi possível carregar os comentários neste momento.")
+
     arredores_poi(poi)        # fotos tiradas ao lado (secção à parte)
 
     # Semelhantes na mesma cidade: lista e mapa lado a lado
@@ -402,10 +467,6 @@ def pagina_para_ti(utilizador: dict | None) -> None:
             st.button(f"{p['nome']} · {p['categoria']} · {p['cidade']}",
                       key=f"lista-fav-{p['id']}", on_click=abrir_poi, args=(p["id"],))
 
-    if not favoritos:
-        st.info("Guarda alguns locais com ❤️ para receberes recomendações.")
-        return
-
     cidades, _ = opcoes_filtros()
     cidade = st.selectbox("Para onde vais a seguir?", ["Qualquer cidade"] + cidades,
                           key="cidade_para_ti")
@@ -414,7 +475,7 @@ def pagina_para_ti(utilizador: dict | None) -> None:
             utilizador["id"], cidade=None if cidade == "Qualquer cidade" else cidade
         )
 
-    st.subheader("Recomendados com base nos teus favoritos")
+    st.subheader("Recomendações personalizadas")
     if not recomendacoes:
         st.info("Não encontrámos recomendações para esta cidade.")
         return
@@ -428,6 +489,8 @@ def pagina_para_ti(utilizador: dict | None) -> None:
 TIPOS_EVENTO = {
     "favorito": "❤️ Guardaste nos favoritos",
     "view": "👀 Visitaste",
+    "review": "⭐ Avaliaste",
+    "rating": "⭐ Avaliaste",
 }
 
 
@@ -459,6 +522,7 @@ def pagina_perfil(utilizador: dict | None) -> None:
 
     favoritos = pois_favoritos(utilizador["id"])
     resumo = resumo_favoritos(favoritos)
+    perfil_mongo, perfil_disponivel = preferencia_interesses(utilizador["id"])
 
     # Cabeçalho: dados da conta (MySQL) e números
     col_conta, col_numeros = st.columns([2, 3])
@@ -474,6 +538,25 @@ def pagina_perfil(utilizador: dict | None) -> None:
         m1.metric("Favoritos", resumo["total"])
         m2.metric("Cidades", resumo["cidades"])
         m3.metric("Categoria preferida", resumo["categoria_top"] or "—")
+
+    with st.expander("⚙️ Preferências para recomendações"):
+        if not perfil_disponivel:
+            st.caption("Liga o MongoDB para guardar as tuas categorias de interesse.")
+        else:
+            _, categorias = listar_filtros()
+            with st.form("preferencias-perfil"):
+                interesses = st.multiselect(
+                    "Categorias de interesse",
+                    options=categorias,
+                    default=(perfil_mongo or {}).get("interests", []),
+                )
+                if st.form_submit_button("Guardar preferências"):
+                    erro = guardar_interesses(utilizador["id"], interesses)
+                    if erro:
+                        st.error(erro)
+                    else:
+                        st.success("Preferências guardadas.")
+                        st.rerun()
 
     tab_fav, tab_hist, tab_aval = st.tabs(
         [f"❤️ Favoritos ({resumo['total']})", "🕘 Histórico", "⭐ Avaliações"]
@@ -514,8 +597,25 @@ def pagina_perfil(utilizador: dict | None) -> None:
                               args=(p["id"],), use_container_width=True)
 
     with tab_aval:
-        st.info("As tuas avaliações (estrelas e comentários) vão aparecer aqui quando "
-                "estiverem guardadas no MongoDB.")
+        avaliacoes, disponivel = avaliacoes_do_utilizador(utilizador["id"])
+        if not disponivel:
+            st.info("Liga o MongoDB para veres as tuas avaliações.")
+        elif not avaliacoes:
+            st.info("Ainda não avaliaste nenhum local.")
+        else:
+            mysql_repo = get_mysql()
+            detalhes = (
+                {p["id"]: p for p in mysql_repo.obter_pois_por_ids(
+                    list({r["poi_id"] for r in avaliacoes})
+                )}
+                if mysql_repo else {}
+            )
+            for avaliacao in avaliacoes:
+                poi = detalhes.get(avaliacao["poi_id"])
+                nome = poi["nome"] if poi else f"POI {avaliacao['poi_id']}"
+                st.markdown(f"**{nome}** · {avaliacao.get('rating', '—')}/5 ⭐")
+                st.caption(f"Avaliado a {avaliacao['created_at']:%d/%m/%Y}")
+                st.write(avaliacao["text"])
 # ---------- arranque ----------
 
 preparar_app()
