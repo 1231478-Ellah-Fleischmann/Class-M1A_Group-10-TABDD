@@ -71,10 +71,12 @@ for poi in pois:
 
 # 4. Utilizadores
 paises = ["Portugal", "Espanha", "França", "Brasil", "Reino Unido", "Alemanha"]
-utilizadores = [(f"Utilizador {i}", f"utilizador{i}@exemplo.pt", random.choice(paises))
+# Ids explícitos (1 a NUM_UTILIZADORES), como nos POIs: o DELETE não faz o AUTO_INCREMENT
+# voltar a 1, e o MongoDB (perfis, interações, reviews) usa os user_id de 1 a 2000.
+utilizadores = [(i, f"Utilizador {i}", f"utilizador{i}@exemplo.pt", random.choice(paises))
                 for i in range(1, NUM_UTILIZADORES + 1)]
 cursor.executemany(
-    "INSERT INTO utilizador (nome, email, pais_origem) VALUES (%s, %s, %s)", utilizadores
+    "INSERT INTO utilizador (id, nome, email, pais_origem) VALUES (%s, %s, %s, %s)", utilizadores
 )
 cursor.execute("SELECT id FROM utilizador")
 ids_utilizadores = [linha[0] for linha in cursor.fetchall()]
