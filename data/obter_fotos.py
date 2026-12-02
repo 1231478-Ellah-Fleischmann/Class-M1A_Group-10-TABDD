@@ -8,6 +8,9 @@ Correr a partir da raiz do repositório:
     python -m data.obter_fotos --lugares-sem-foto   (volta a procurar só monumentos, museus,
                                                      igrejas, praias, parques, miradouros e
                                                      mercados sem foto; para sozinho aos 15 min)
+    python -m data.obter_fotos --principais         (põe primeiro a foto principal do artigo
+                                                     da Wikipédia; pode ser repetido)
+    python -m data.obter_fotos --ilustrativas       (fotos ilustrativas por tema e categoria)                                                 
 """
 
 import html
@@ -263,6 +266,184 @@ def lugares_sem_foto(pois: list[dict], fotos: dict) -> None:
         time.sleep(1)
     guardar(fotos)
 
+# ---------- foto principal da Wikipédia + fotos ilustrativas ----------
+
+FICHEIRO_ILUSTRATIVAS = Path("data/fotos_ilustrativas.json")
+
+# Artigos da Wikipédia que não são do sítio, apesar de o nome bater certo (vistos à mão):
+# 7 Praia de Matosinhos, 14 Torre de Belém, 412 Gulbenkian, 419 Jardim da Estrela,
+# 464 Parque de São Roque, 471 Praia dos Ingleses, 472 Praia da Luz (Porto), 475 Mercado de Santa Catarina
+WIKIPEDIA_ERRADA = {7, 14, 412, 419, 464, 471, 472, 475}
+
+
+def _e_fotografia(foto: dict) -> bool:
+    """Só fotografias: nada de mapas, logótipos, bandeiras ou brasões (normalmente .svg/.png)."""
+    titulo = _sem_acentos(_titulo_da_pagina(foto["pagina"]))
+    proibidas = ("logo", "mapa", "map", "localizacao", "bandeira", "brasao", "coat of arms")
+    return titulo.endswith((".jpg", ".jpeg")) and not any(p in titulo for p in proibidas)
+
+# Sítios sem foto própria (ex.: um passeio de barco) recebem uma foto ILUSTRATIVA do tema.
+# Cada tema: palavras do nome do POI (sem acentos) e a pesquisa na Wikimedia Commons.
+# Ganha o primeiro tema com uma palavra em comum com o nome; senão, a foto da categoria.
+TEMAS = [
+    ("moliceiro", ["moliceiro"], "Moliceiro boat Aveiro"),
+    ("rabelo", ["pontes", "rabelo"], "Rabelo boats Douro Porto"),
+    ("vela", ["vela", "veleiro"], "Sailboat Tagus Lisbon"),
+    ("golfinhos", ["golfinhos"], "Dolphins jumping sea"),
+    ("caiaque", ["caiaque", "kayak", "canoa"], "Sea kayaking"),
+    ("paddle", ["paddle"], "Stand up paddle board"),
+    ("surf", ["surf"], "Surfing wave Ericeira"),
+    ("barco", ["barco", "ferry", "cruzeiro", "maritimo", "travessia"], "Boat trip Ria Formosa"),
+    ("balao", ["balao"], "Hot air balloon"),
+    ("eletrico", ["eletrico"], "Tram Lisbon"),
+    ("funicular", ["funicular", "elevador", "teleferico"], "Funicular Portugal"),
+    ("tuk-tuk", ["tuk"], "Tuk-tuk Lisbon street"),
+    ("bicicleta", ["bicicleta", "bicicletas", "buga", "ecopista"], "Cycling path Portugal"),
+    ("vinho", ["vinho", "vinhos", "adega", "wine"], "Wine tasting Portugal"),
+    ("fado", ["fado"], "Fado singer Lisbon"),
+    ("arte urbana", ["street", "urbana"], "Street art mural Lisbon"),
+    ("azulejos", ["azulejos"], "Azulejos Porto"),
+    ("culinaria", ["culinaria", "workshop"], "Portuguese cooking"),
+    ("pastelaria", ["ovos", "docaria", "confeitaria", "pastelaria", "pasteis", "queijadas",
+                    "padaria"], "Pastel de nata"),
+    ("gelado", ["gelataria"], "Gelato shop display"),
+    ("ceramica", ["ceramica", "atelier"], "Portuguese ceramics"),
+    ("aves", ["aves"], "Flamingos Ria Formosa"),
+    ("estrelas", ["estrelas"], "Milky Way night sky"),
+    ("caminhada", ["pedestre", "trilho", "caminhada", "percurso", "rota"], "Hiking trail Portugal"),
+    ("teatro", ["teatro", "cultural", "concerto"], "Theatre auditorium red seats"),
+    ("bacalhau", ["bacalhau"], "Bacalhau dish"),
+    ("peixe", ["marisqueira", "pescador", "batel", "peixe"], "Grilled sardines Portugal"),
+    ("cocktails", ["cocktail", "lounge", "skybar", "rooftop"], "Cocktail bar"),
+    ("pub", ["pub"], "Irish pub interior"),
+    ("pizza", ["pizzeria", "pizza"], "Pizza margherita"),
+]
+TEMAS_CATEGORIA = {
+    "restaurante": "Restaurant table Portuguese food",
+    "café": "Espresso coffee cup café Portugal",
+    "bar": "Bar Bairro Alto Lisbon night",
+    "atividade": "Tourists guided tour Portugal",
+    "museu": "Museum exhibition hall Portugal",
+    "monumento": "Monument Portugal historic",
+    "igreja": "Church interior Portugal",
+    "praia": "Beach Algarve",
+    "parque": "Jardim da Estrela Lisboa",
+    "miradouro": "Miradouro Santa Luzia Lisboa",
+    "mercado": "Mercado do Bolhão Porto",
+}
+
+def _candidatas(pesquisa: str, n: int = 8) -> list[dict]:
+    """Até n fotos da Commons para a pesquisa: primeiro as 'Quality images'
+    (fotos avaliadas pela comunidade), depois as outras."""
+    vistas, lista = set(), []
+    for filtro in (' incategory:"Quality_images"', ""):
+        dados = _api(COMMONS, {"action": "query", "generator": "search", "gsrnamespace": 6,
+                               "gsrsearch": f"{pesquisa} filetype:bitmap{filtro}",
+                               "gsrlimit": 10, "prop": "imageinfo",
+                               "iiprop": "url|extmetadata|mime", "iiurlwidth": LARGURA})
+        paginas = sorted(dados.get("query", {}).get("pages", {}).values(),
+                         key=lambda p: p.get("index", 99))
+        for p in paginas:
+            if ("imageinfo" in p and p["title"] not in vistas
+                    and p["imageinfo"][0].get("mime") in ("image/jpeg", "image/png")):
+                vistas.add(p["title"])
+                lista.append(_foto(p))
+    return lista[:n]
+
+
+def foto_ilustrativa(pesquisa: str) -> dict | None:
+    """A primeira candidata (de preferência uma 'Quality image')."""
+    fotos = _candidatas(pesquisa, 1)
+    return fotos[0] if fotos else None
+
+
+def _pesquisa_do_tema(nome: str) -> str | None:
+    for tema, _, pesquisa in TEMAS:
+        if tema == nome:
+            return pesquisa
+    return TEMAS_CATEGORIA.get(nome)
+
+
+def candidatas(nomes: list[str]) -> None:
+    """Mostra até 8 fotos possíveis para cada tema (ou categoria), numeradas."""
+    for nome in nomes:
+        pesquisa = _pesquisa_do_tema(nome)
+        if not pesquisa:
+            print(f"\nTema desconhecido: {nome}")
+            continue
+        print(f"\n{nome} ({pesquisa}):")
+        for i, foto in enumerate(_candidatas(pesquisa), start=1):
+            print(f"  {i}. {_titulo_da_pagina(foto['pagina'])}")
+        time.sleep(0.5)
+
+
+def usar(nome: str, numero: int) -> None:
+    """Escolhe a candidata número 'numero' para o tema e grava em fotos_ilustrativas.json."""
+    pesquisa = _pesquisa_do_tema(nome)
+    if not pesquisa:
+        print(f"Tema desconhecido: {nome}")
+        return
+    foto = _candidatas(pesquisa)[numero - 1]
+    dados = carregar(FICHEIRO_ILUSTRATIVAS, {"temas": [], "categorias": {}})
+    if nome in TEMAS_CATEGORIA:
+        dados["categorias"][nome] = foto
+    else:
+        for tema in dados["temas"]:
+            if tema["tema"] == nome:
+                tema["foto"] = foto
+    with open(FICHEIRO_ILUSTRATIVAS, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=1)
+    print(f"{nome}: {_titulo_da_pagina(foto['pagina'])}")
+
+
+def ilustrativas() -> None:
+    """Vai buscar uma foto por tema e por categoria e grava data/fotos_ilustrativas.json."""
+    resultado = {"temas": [], "categorias": {}}
+    for tema, palavras, pesquisa in TEMAS:
+        foto = foto_ilustrativa(pesquisa)
+        resultado["temas"].append({"tema": tema, "palavras": palavras, "foto": foto})
+        print(f"  tema {tema}: {_titulo_da_pagina(foto['pagina']) if foto else 'SEM FOTO'}")
+        time.sleep(0.5)
+    for categoria, pesquisa in TEMAS_CATEGORIA.items():
+        foto = foto_ilustrativa(pesquisa)
+        resultado["categorias"][categoria] = foto
+        print(f"  categoria {categoria}: {_titulo_da_pagina(foto['pagina']) if foto else 'SEM FOTO'}")
+        time.sleep(0.5)
+    with open(FICHEIRO_ILUSTRATIVAS, "w", encoding="utf-8") as f:
+        json.dump(resultado, f, ensure_ascii=False, indent=1)
+    print(f"\nGravado em {FICHEIRO_ILUSTRATIVAS}.")
+
+
+def principais(pois: list[dict], fotos: dict) -> None:
+    """Põe em primeiro lugar a imagem principal do artigo da Wikipédia de cada sítio
+    (escolhida pelos editores, por isso quase sempre mostra o próprio sítio).
+    As outras fotos (e as dos arredores) ficam. Pode ser interrompido e repetido."""
+    pendentes = [p for p in pois if p["id"] not in WIKIPEDIA_ERRADA
+                 and not any(f.get("tipo") == "wikipedia" for f in fotos.get(str(p["id"]), []))]
+    print(f"{len(pendentes)} POIs por procurar na Wikipédia.\n")
+    for i, poi in enumerate(pendentes, start=1):
+        criterio = _criterio(poi["nome"], poi["cidade"])
+        if poi["categoria"] not in LUGARES:
+            # Restaurantes, cafés, bares e atividades: o artigo tem de ter TODAS as palavras
+            # do nome (ex.: 'Café do Teatro' não pode ficar com a foto de um teatro).
+            criterio = ({w for w in _palavras(poi["nome"]) - LIGACAO - _palavras(poi["cidade"])
+                         if len(w) >= 3}, True)
+        try:
+            principal = foto_wikipedia(poi["nome"], poi["cidade"], criterio)
+        except Exception as erro:
+            print(f"  erro em {poi['nome']}: {erro}")
+            continue
+        if principal and not _e_fotografia(principal):
+            principal = None
+        if principal:
+            outras = [f for f in fotos.get(str(poi["id"]), []) if f["url"] != principal["url"]]
+            fotos[str(poi["id"])] = [{**principal, "tipo": "wikipedia"}] + outras
+        print(f"[{i}/{len(pendentes)}] {poi['nome']} ({poi['cidade']}): "
+              f"{'foto da Wikipédia' if principal else '-'}")
+        if i % 25 == 0:
+            guardar(fotos)
+        time.sleep(0.5)
+    guardar(fotos)
 
 def main() -> None:
     pois = carregar(FICHEIRO_POIS, [])
@@ -272,7 +453,19 @@ def main() -> None:
     elif "--lugares-sem-foto" in sys.argv:
         lugares_sem_foto(pois, fotos)
     elif "--perto" in sys.argv:
-        perto(pois, fotos)    
+        perto(pois, fotos)
+    elif "--principais" in sys.argv:
+        principais(pois, fotos)
+    elif "--ilustrativas" in sys.argv:
+        ilustrativas()
+        return  
+    elif "--candidatas" in sys.argv:
+        candidatas(sys.argv[sys.argv.index("--candidatas") + 1:])
+        return
+    elif "--usar" in sys.argv:
+        i = sys.argv.index("--usar")
+        usar(sys.argv[i + 1], int(sys.argv[i + 2]))
+        return  
     else:
         print("Indica --rever ou --lugares-sem-foto (ver o topo do ficheiro).")
         return

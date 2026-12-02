@@ -425,7 +425,11 @@ def outras_fotos_poi(poi: dict) -> None:
     """Página do POI: créditos da foto da capa e as outras fotos do sítio."""
     fotos = fotos_do_sitio(poi)
     if not fotos:
-        st.caption("Ainda não temos fotografias deste local.")
+        foto = foto_principal(poi)    # foto ilustrativa (tema ou categoria)
+        if foto:
+            st.caption("Imagem ilustrativa (não é do próprio local) · " + credito(foto))
+        else:
+            st.caption("Ainda não temos fotografias deste local.")
         return
     st.caption(credito(fotos[0]))      # créditos da foto que está na capa
     if len(fotos) > 1:

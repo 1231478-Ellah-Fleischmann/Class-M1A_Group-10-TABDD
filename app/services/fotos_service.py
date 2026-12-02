@@ -2,11 +2,11 @@
 
 Só guardamos a ligação e os créditos de cada foto, nunca a imagem.
 Cada foto tem um 'tipo':
+- "wikipedia": a imagem principal do artigo da Wikipédia do sítio (a melhor; vem primeiro);
 - "local" (ou sem tipo): o nome do sítio aparece no nome da fotografia;
-- "zona": foi tirada ao lado do sítio, mas não sabemos se o mostra.
-Na app, só as fotos "local" aparecem como foto do sítio, e só as que têm
-mais palavras do nome do sítio (ex.: na "Praia de Matosinhos", uma foto do
-"Bom Jesus de Matosinhos" só tem 1 palavra em comum, por isso fica de fora).
+- "zona": foi tirada ao lado do sítio, mas não sabemos se o mostra (secção "Nos arredores").
+Os sítios sem foto própria (ex.: um passeio de barco) mostram uma foto ILUSTRATIVA do
+tema ou da categoria (data/fotos_ilustrativas.json), assinalada como tal na app.
 """
 
 import json
@@ -16,19 +16,31 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import unquote
 
-FICHEIRO_FOTOS = Path(__file__).resolve().parents[2] / "data" / "fotos.json"
+PASTA_DADOS = Path(__file__).resolve().parents[2] / "data"
+FICHEIRO_FOTOS = PASTA_DADOS / "fotos.json"
+FICHEIRO_ILUSTRATIVAS = PASTA_DADOS / "fotos_ilustrativas.json"
 
 # Palavras que não contam na comparação dos nomes
 LIGACAO = {"de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "na", "no", "em", "ao"}
 
 
+def _ler(caminho: Path, vazio):
+    if not caminho.exists():
+        return vazio
+    with open(caminho, encoding="utf-8") as f:
+        return json.load(f)
+
+
 @lru_cache(maxsize=1)
 def _todas() -> dict:
-    """Lê o ficheiro uma vez e guarda-o em memória."""
-    if not FICHEIRO_FOTOS.exists():
-        return {}
-    with open(FICHEIRO_FOTOS, encoding="utf-8") as f:
-        return json.load(f)
+    """Lê o ficheiro das fotos uma vez e guarda-o em memória."""
+    return _ler(FICHEIRO_FOTOS, {})
+
+
+@lru_cache(maxsize=1)
+def _ilustrativas() -> dict:
+    """Fotos ilustrativas por tema e por categoria (lidas uma vez)."""
+    return _ler(FICHEIRO_ILUSTRATIVAS, {"temas": [], "categorias": {}})
 
 
 def _palavras(texto: str) -> set[str]:
@@ -44,14 +56,17 @@ def _titulo(foto: dict) -> str:
 
 
 def fotos_do_sitio(poi: dict) -> list[dict]:
-    """Fotos do próprio sítio: só as que mais se parecem com o nome do POI."""
-    fotos = [f for f in _todas().get(str(poi["id"]), []) if f.get("tipo", "local") == "local"]
-    if not fotos:
-        return []
-    nome = _palavras(poi["nome"])
-    pontos = [len(nome & _palavras(_titulo(f))) for f in fotos]
-    melhor = max(pontos)
-    return [f for f, p in zip(fotos, pontos) if p == melhor]
+    """Fotos do próprio sítio: primeiro a da Wikipédia; depois as que mais se parecem
+    com o nome do POI."""
+    todas = _todas().get(str(poi["id"]), [])
+    wikipedia = [f for f in todas if f.get("tipo") == "wikipedia"]
+    locais = [f for f in todas if f.get("tipo", "local") == "local"]
+    if locais:
+        nome = _palavras(poi["nome"])
+        pontos = [len(nome & _palavras(_titulo(f))) for f in locais]
+        melhor = max(pontos)
+        locais = [f for f, p in zip(locais, pontos) if p == melhor]
+    return wikipedia + locais
 
 
 def fotos_arredores(poi: dict) -> list[dict]:
@@ -59,7 +74,19 @@ def fotos_arredores(poi: dict) -> list[dict]:
     return [f for f in _todas().get(str(poi["id"]), []) if f.get("tipo") == "zona"]
 
 
+def foto_ilustrativa(poi: dict) -> dict | None:
+    """Foto do tema (o primeiro cujas palavras aparecem no nome) ou, senão, da categoria.
+    Vem marcada com "ilustrativa": True (não mostra o próprio sítio)."""
+    dados = _ilustrativas()
+    nome = _palavras(poi["nome"])
+    for tema in dados.get("temas", []):
+        if tema.get("foto") and nome & set(tema["palavras"]):
+            return {**tema["foto"], "ilustrativa": True}
+    foto = dados.get("categorias", {}).get(poi["categoria"])
+    return {**foto, "ilustrativa": True} if foto else None
+
+
 def foto_principal(poi: dict) -> dict | None:
-    """A melhor foto do sítio, ou None se não houver."""
+    """A melhor foto do sítio; se não houver, uma foto ilustrativa; ou None."""
     fotos = fotos_do_sitio(poi)
-    return fotos[0] if fotos else None
+    return fotos[0] if fotos else foto_ilustrativa(poi)

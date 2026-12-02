@@ -1,0 +1,470 @@
+{
+ "temas": [
+  {
+   "tema": "moliceiro",
+   "palavras": [
+    "moliceiro"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Canal_in_Aveiro_12.jpg/960px-Canal_in_Aveiro_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "John Samuel",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Canal_in_Aveiro_12.jpg"
+   }
+  },
+  {
+   "tema": "rabelo",
+   "palavras": [
+    "pontes",
+    "rabelo"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Rabelo_boats_and_Ribeira_seen_from_Cais_de_Gaia%2C_20250605_1623_9879.jpg/960px-Rabelo_boats_and_Ribeira_seen_from_Cais_de_Gaia%2C_20250605_1623_9879.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Jakub Hałun",
+    "licenca": "CC BY 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Rabelo_boats_and_Ribeira_seen_from_Cais_de_Gaia,_20250605_1623_9879.jpg"
+   }
+  },
+  {
+   "tema": "vela",
+   "palavras": [
+    "vela",
+    "veleiro"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Sailboats_in_the_Tagus_river.jpg/960px-Sailboats_in_the_Tagus_river.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Stolitsa740",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Sailboats_in_the_Tagus_river.jpg"
+   }
+  },
+  {
+   "tema": "golfinhos",
+   "palavras": [
+    "golfinhos"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Jumping_dolphin.jpg/960px-Jumping_dolphin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Karlbrix",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Jumping_dolphin.jpg"
+   }
+  },
+  {
+   "tema": "caiaque",
+   "palavras": [
+    "caiaque",
+    "kayak",
+    "canoa"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/2016-08_Kayak_Grandes_Bergeronnes_Saint_Lawrence_River_01.jpg/960px-2016-08_Kayak_Grandes_Bergeronnes_Saint_Lawrence_River_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "0x010C",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:2016-08_Kayak_Grandes_Bergeronnes_Saint_Lawrence_River_01.jpg"
+   }
+  },
+  {
+   "tema": "paddle",
+   "palavras": [
+    "paddle"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Paddleboard_yoga.jpg/960px-Paddleboard_yoga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "kallerna",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Paddleboard_yoga.jpg"
+   }
+  },
+  {
+   "tema": "surf",
+   "palavras": [
+    "surf"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Ribeira_d%27Ilhas.jpg/960px-Ribeira_d%27Ilhas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Henriquehsantos",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Ribeira_d%27Ilhas.jpg"
+   }
+  },
+  {
+   "tema": "barco",
+   "palavras": [
+    "barco",
+    "ferry",
+    "cruzeiro",
+    "maritimo",
+    "travessia"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Isla_de_Tavira_%28Portugal%29_%2821936971556%29_%282%29.jpg/960px-Isla_de_Tavira_%28Portugal%29_%2821936971556%29_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Jose A.",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Isla_de_Tavira_(Portugal)_(21936971556)_(2).jpg"
+   }
+  },
+  {
+   "tema": "balao",
+   "palavras": [
+    "balao"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Hot-air_balloon_in_Tambov_-_02.jpg/960px-Hot-air_balloon_in_Tambov_-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Alexander Novikov",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Hot-air_balloon_in_Tambov_-_02.jpg"
+   }
+  },
+  {
+   "tema": "eletrico",
+   "palavras": [
+    "eletrico"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Tram_28_Lisbon_Portuguese.jpg/960px-Tram_28_Lisbon_Portuguese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Ввласенко",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Tram_28_Lisbon_Portuguese.jpg"
+   }
+  },
+  {
+   "tema": "funicular",
+   "palavras": [
+    "funicular",
+    "elevador",
+    "teleferico"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Elevador_da_Gl%C3%B3ria%2C_Lisbon%2C_20250604_1603_9346.jpg/960px-Elevador_da_Gl%C3%B3ria%2C_Lisbon%2C_20250604_1603_9346.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Jakub Hałun",
+    "licenca": "CC BY 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Elevador_da_Gl%C3%B3ria,_Lisbon,_20250604_1603_9346.jpg"
+   }
+  },
+  {
+   "tema": "tuk-tuk",
+   "palavras": [
+    "tuk"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Tuk_Tuk_in_city_centre_Lisbon_-_Portugal_%2854433616634%29.jpg/960px-Tuk_Tuk_in_city_centre_Lisbon_-_Portugal_%2854433616634%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "bvi4092",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Tuk_Tuk_in_city_centre_Lisbon_-_Portugal_(54433616634).jpg"
+   }
+  },
+  {
+   "tema": "bicicleta",
+   "palavras": [
+    "bicicleta",
+    "bicicletas",
+    "buga",
+    "ecopista"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Gabriel_riding_a_balance_bike_on_a_cycle_path%2C_Pra%C3%A7a_de_Londres%2C_Lisbon%2C_Portugal_julesvernex2.jpg/960px-Gabriel_riding_a_balance_bike_on_a_cycle_path%2C_Pra%C3%A7a_de_Londres%2C_Lisbon%2C_Portugal_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Jules Verne Times Two",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Gabriel_riding_a_balance_bike_on_a_cycle_path,_Pra%C3%A7a_de_Londres,_Lisbon,_Portugal_julesvernex2.jpg"
+   }
+  },
+  {
+   "tema": "vinho",
+   "palavras": [
+    "vinho",
+    "vinhos",
+    "adega",
+    "wine"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/At_the_port_wine_tasting%2C_Lamego_Portugal_%2854177154370%29.jpg/960px-At_the_port_wine_tasting%2C_Lamego_Portugal_%2854177154370%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "londonexpat",
+    "licenca": "CC BY-SA 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:At_the_port_wine_tasting,_Lamego_Portugal_(54177154370).jpg"
+   }
+  },
+  {
+   "tema": "fado",
+   "palavras": [
+    "fado"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Lula-Pena-2017.jpg/960px-Lula-Pena-2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Colibrette44",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Lula-Pena-2017.jpg"
+   }
+  },
+  {
+   "tema": "arte urbana",
+   "palavras": [
+    "street",
+    "urbana"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Mural_of_Fernando_Pessoa_%28S%C3%A9rgio_Odeith%2C_2015%29%2C_Torel_Garden%2C_Lisbon%2C_Portugal_julesvernex2.jpg/960px-Mural_of_Fernando_Pessoa_%28S%C3%A9rgio_Odeith%2C_2015%29%2C_Torel_Garden%2C_Lisbon%2C_Portugal_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Jules Verne Times Two",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Mural_of_Fernando_Pessoa_(S%C3%A9rgio_Odeith,_2015),_Torel_Garden,_Lisbon,_Portugal_julesvernex2.jpg"
+   }
+  },
+  {
+   "tema": "azulejos",
+   "palavras": [
+    "azulejos"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Azulejo_facade_of_the_Capela_das_Almas_in_Porto_%284%29.jpg/960px-Azulejo_facade_of_the_Capela_das_Almas_in_Porto_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Krzysztof Golik",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Azulejo_facade_of_the_Capela_das_Almas_in_Porto_(4).jpg"
+   }
+  },
+  {
+   "tema": "culinaria",
+   "palavras": [
+    "culinaria",
+    "workshop"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Grandmother_preparing_food_inside_traditional_kitchen_%28edited%29.jpg/960px-Grandmother_preparing_food_inside_traditional_kitchen_%28edited%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Original:  Mithun Kunwar\nDerivative work:  Radomianin",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Grandmother_preparing_food_inside_traditional_kitchen_(edited).jpg"
+   }
+  },
+  {
+   "tema": "pastelaria",
+   "palavras": [
+    "ovos",
+    "docaria",
+    "confeitaria",
+    "pastelaria",
+    "pasteis",
+    "queijadas",
+    "padaria"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Funchal_%28Madeira%2C_Portugal%29%2C_Rua_Dr._Fern%C3%A3o_de_Ornelas%2C_Nata_7_-_Fern%C3%A3o_Ornelas_--_2025_--_1205.jpg/960px-Funchal_%28Madeira%2C_Portugal%29%2C_Rua_Dr._Fern%C3%A3o_de_Ornelas%2C_Nata_7_-_Fern%C3%A3o_Ornelas_--_2025_--_1205.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Dietmar Rabich",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Funchal_(Madeira,_Portugal),_Rua_Dr._Fern%C3%A3o_de_Ornelas,_Nata_7_-_Fern%C3%A3o_Ornelas_--_2025_--_1205.jpg"
+   }
+  },
+  {
+   "tema": "gelado",
+   "palavras": [
+    "gelataria"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Sicilian_ice_cream_parlor.jpg/960px-Sicilian_ice_cream_parlor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Kat Phillips",
+    "licenca": "CC BY 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Sicilian_ice_cream_parlor.jpg"
+   }
+  },
+  {
+   "tema": "ceramica",
+   "palavras": [
+    "ceramica",
+    "atelier"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Vase%2C_1825%2C_faience_-_F%C3%A1brica_de_Viana_do_Castelo_-_Museu_Nacional_de_Soares_dos_Reis_-_Porto%2C_Portugal_-_DSC00380.jpg/960px-Vase%2C_1825%2C_faience_-_F%C3%A1brica_de_Viana_do_Castelo_-_Museu_Nacional_de_Soares_dos_Reis_-_Porto%2C_Portugal_-_DSC00380.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Daderot",
+    "licenca": "Public domain",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Vase,_1825,_faience_-_F%C3%A1brica_de_Viana_do_Castelo_-_Museu_Nacional_de_Soares_dos_Reis_-_Porto,_Portugal_-_DSC00380.jpg"
+   }
+  },
+  {
+   "tema": "aves",
+   "palavras": [
+    "aves"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Flamingos_flying_over_the_Ria_Formosa%2C_in_early_morning.jpg/960px-Flamingos_flying_over_the_Ria_Formosa%2C_in_early_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "José António Correia Photography",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Flamingos_flying_over_the_Ria_Formosa,_in_early_morning.jpg"
+   }
+  },
+  {
+   "tema": "estrelas",
+   "palavras": [
+    "estrelas"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/036_Milky_Way_during_Perseids_seen_from_Oeschinensee_with_water_reflections_Photo_by_Giles_Laurent.jpg/960px-036_Milky_Way_during_Perseids_seen_from_Oeschinensee_with_water_reflections_Photo_by_Giles_Laurent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Giles Laurent",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:036_Milky_Way_during_Perseids_seen_from_Oeschinensee_with_water_reflections_Photo_by_Giles_Laurent.jpg"
+   }
+  },
+  {
+   "tema": "caminhada",
+   "palavras": [
+    "pedestre",
+    "trilho",
+    "caminhada",
+    "percurso",
+    "rota"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Hiking_trail%2C_Parque_Florestal_de_Monsanto%2C_Lisbon%2C_Portugal_julesvernex2.jpg/960px-Hiking_trail%2C_Parque_Florestal_de_Monsanto%2C_Lisbon%2C_Portugal_julesvernex2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Jules Verne Times Two",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Hiking_trail,_Parque_Florestal_de_Monsanto,_Lisbon,_Portugal_julesvernex2.jpg"
+   }
+  },
+  {
+   "tema": "teatro",
+   "palavras": [
+    "teatro",
+    "cultural",
+    "concerto"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Auditorium_at_Maxim_in_May_2024.jpg/960px-Auditorium_at_Maxim_in_May_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "JIP",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Auditorium_at_Maxim_in_May_2024.jpg"
+   }
+  },
+  {
+   "tema": "bacalhau",
+   "palavras": [
+    "bacalhau"
+   ],
+   "foto": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Bacalhau_%C3%A0_minhota_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "autor": "User:Adriao",
+    "licenca": "CC BY-SA 2.5",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Bacalhau_%C3%A0_minhota_edited.jpg"
+   }
+  },
+  {
+   "tema": "peixe",
+   "palavras": [
+    "marisqueira",
+    "pescador",
+    "batel",
+    "peixe"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sardines_04_beach_Torre_del_Mar.JPG/960px-Sardines_04_beach_Torre_del_Mar.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "gildemax",
+    "licenca": "CC BY-SA 2.5",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Sardines_04_beach_Torre_del_Mar.JPG"
+   }
+  },
+  {
+   "tema": "cocktails",
+   "palavras": [
+    "cocktail",
+    "lounge",
+    "skybar",
+    "rooftop"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Freiburg_im_Breisgau%2C_Bar_%22Schwarzer_Kater%22_--_2025_--_8112.jpg/960px-Freiburg_im_Breisgau%2C_Bar_%22Schwarzer_Kater%22_--_2025_--_8112.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Dietmar Rabich",
+    "licenca": "CC BY-SA 4.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Freiburg_im_Breisgau,_Bar_%22Schwarzer_Kater%22_--_2025_--_8112.jpg"
+   }
+  },
+  {
+   "tema": "pub",
+   "palavras": [
+    "pub"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/County_Clare_-_Ballyvaghan_-_Monk%27s_Seafood_Pub_%5E_Restaurant_Interior_-_Pub_-_geograph.org.uk_-_4010110.jpg/960px-County_Clare_-_Ballyvaghan_-_Monk%27s_Seafood_Pub_%5E_Restaurant_Interior_-_Pub_-_geograph.org.uk_-_4010110.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Suzanne Mischyshyn",
+    "licenca": "CC BY-SA 2.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:County_Clare_-_Ballyvaghan_-_Monk%27s_Seafood_Pub_%5E_Restaurant_Interior_-_Pub_-_geograph.org.uk_-_4010110.jpg"
+   }
+  },
+  {
+   "tema": "pizza",
+   "palavras": [
+    "pizzeria",
+    "pizza"
+   ],
+   "foto": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Margherita_Originale.JPG/960px-Margherita_Originale.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "autor": "Mario56",
+    "licenca": "CC BY-SA 3.0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG"
+   }
+  }
+ ],
+ "categorias": {
+  "restaurante": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/20200206_O_Forcado_6231_%2849658150653%29.jpg/960px-20200206_O_Forcado_6231_%2849658150653%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Ray Swi-hymn from Sijhih-Taipei, Taiwan",
+   "licenca": "CC BY-SA 2.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:20200206_O_Forcado_6231_(49658150653).jpg"
+  },
+  "café": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Caf%C3%A9_Delta.jpg/960px-Caf%C3%A9_Delta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "{{{1}}}",
+   "licenca": "CC BY 2.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Delta.jpg"
+  },
+  "bar": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Bairro_Alto_at_night_%283901646298%29.jpg/960px-Bairro_Alto_at_night_%283901646298%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Bernt Rostad from Oslo, Norway",
+   "licenca": "CC BY 2.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Bairro_Alto_at_night_(3901646298).jpg"
+  },
+  "atividade": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Tour_Group.jpeg/960px-Tour_Group.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Michael Coghlan from Adelaide, Australia",
+   "licenca": "CC BY-SA 2.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Tour_Group.jpeg"
+  },
+  "museu": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Explanation_of_second_exhibition_hall_at_Carris_Museum_in_Lisbon%2C_Portugal_%2855121332851%29.jpg/960px-Explanation_of_second_exhibition_hall_at_Carris_Museum_in_Lisbon%2C_Portugal_%2855121332851%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Philip Mallis from Melbourne",
+   "licenca": "CC BY-SA 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Explanation_of_second_exhibition_hall_at_Carris_Museum_in_Lisbon,_Portugal_(55121332851).jpg"
+  },
+  "monumento": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Convento_Cristo_December_2008-8.jpg/960px-Convento_Cristo_December_2008-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Alvesgaspar",
+   "licenca": "CC BY-SA 3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Convento_Cristo_December_2008-8.jpg"
+  },
+  "igreja": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Iglesia_de_San_Jos%C3%A9%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-30%2C_DD_55-57_HDR.jpg/960px-Iglesia_de_San_Jos%C3%A9%2C_Ponta_Delgada%2C_isla_de_San_Miguel%2C_Azores%2C_Portugal%2C_2020-07-30%2C_DD_55-57_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Diego Delso",
+   "licenca": "CC BY-SA 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Jos%C3%A9,_Ponta_Delgada,_isla_de_San_Miguel,_Azores,_Portugal,_2020-07-30,_DD_55-57_HDR.jpg"
+  },
+  "praia": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Praia_da_Marinha-Algarve-Portugal.jpg/960px-Praia_da_Marinha-Algarve-Portugal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Tobi 87",
+   "licenca": "CC BY-SA 3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_da_Marinha-Algarve-Portugal.jpg"
+  },
+  "parque": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Jardim_da_Estrela_-_Lisboa_-_Portugal_%2815227514472%29.jpg/960px-Jardim_da_Estrela_-_Lisboa_-_Portugal_%2815227514472%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Vitor Oliveira from Torres Vedras, PORTUGAL",
+   "licenca": "CC BY-SA 2.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jardim_da_Estrela_-_Lisboa_-_Portugal_(15227514472).jpg"
+  },
+  "miradouro": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Vistas_de_Lisboa_desde_el_Mirador_de_Santa_Luzia%2C_Portugal%2C_2012-05-12%2C_DD_01.JPG/960px-Vistas_de_Lisboa_desde_el_Mirador_de_Santa_Luzia%2C_Portugal%2C_2012-05-12%2C_DD_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Diego Delso",
+   "licenca": "CC BY-SA 3.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Vistas_de_Lisboa_desde_el_Mirador_de_Santa_Luzia,_Portugal,_2012-05-12,_DD_01.JPG"
+  },
+  "mercado": {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Mercado_do_Bolh%C3%A3o_a_Porto_%28Portugal%29.jpg/960px-Mercado_do_Bolh%C3%A3o_a_Porto_%28Portugal%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Brunnaiz",
+   "licenca": "CC BY-SA 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mercado_do_Bolh%C3%A3o_a_Porto_(Portugal).jpg"
+  }
+ }
+}
