@@ -147,11 +147,11 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 /* ----- elementos clicáveis: o botão fica invisível por cima do bloco todo ----- */
 [class*="st-key-clicavel"] { position: relative; }
 [class*="st-key-clicavel"] [data-testid="stElementContainer"]:has([data-testid="stButton"]) {
-    position: absolute; inset: 0; z-index: 3; margin: 0;
+    position: absolute; inset: 0; z-index: 3; margin: 0; width: 100% !important;
 }
 [class*="st-key-clicavel"] [data-testid="stButton"],
 [class*="st-key-clicavel"] [data-testid="stButton"] button {
-    width: 100%; height: 100%; opacity: 0; cursor: pointer;
+    width: 100% !important; height: 100%; opacity: 0; cursor: pointer;
 }
 
 /* ----- mosaico das categorias ----- */
