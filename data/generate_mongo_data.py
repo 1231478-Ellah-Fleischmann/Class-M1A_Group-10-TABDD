@@ -219,7 +219,7 @@ def make_reviews(n: int, n_users: int, pois: list[dict], rnd: random.Random):
     Cada POI tem uma 'qualidade' (média esperada) e as notas variam à volta dela,
     para haver locais com média alta e outros com média baixa, como numa plataforma real."""
     now = datetime.now(timezone.utc)
-    quality = {p["id"]: rnd.uniform(2.8, 4.8) for p in pois}
+    quality = {p["id"]: rnd.uniform(3.4, 4.9) for p in pois}   # como em sites reais: a maioria 4-5★
     category = {p["id"]: p["categoria"] for p in pois}
     pairs: set[tuple[int, int]] = set()
     n = min(n, n_users * len(pois))
@@ -232,7 +232,7 @@ def make_reviews(n: int, n_users: int, pois: list[dict], rnd: random.Random):
             {"user_id": rnd.randint(1, n_users), "text": "Obrigado pela dica!", "created_at": created + timedelta(days=1)}
             for _ in range(rnd.choice([0, 0, 0, 1, 2]))
         ]
-        rating = min(5, max(1, round(rnd.gauss(quality[pid], 0.9))))
+        rating = min(5, max(1, round(rnd.gauss(quality[pid], 0.8))))
         reviews.append(
             {
                 "user_id": uid,

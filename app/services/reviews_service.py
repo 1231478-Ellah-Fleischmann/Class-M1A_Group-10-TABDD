@@ -79,6 +79,17 @@ def resumo_avaliacoes_poi(poi_id: int) -> tuple[dict[str, Any] | None, bool]:
         print("Aviso: não foi possível ler o resumo de avaliações do MongoDB:", erro)
         return None, False
 
+def melhores_avaliados(min_avaliacoes: int = 20, limite: int = 20) -> tuple[list[dict[str, Any]], bool]:
+    """POIs com melhor média de avaliações: [{"poi_id", "rating_summary"}], da melhor para a pior."""
+    mongo = get_mongo()
+    if not mongo:
+        return [], False
+    try:
+        return mongo.get_top_rated_pois(min_reviews=min_avaliacoes, limit=limite), True
+    except PyMongoError as erro:
+        print("Aviso: não foi possível ler os locais mais bem avaliados do MongoDB:", erro)
+        return [], False
+
 
 def preferencia_interesses(user_id: int) -> tuple[dict[str, Any] | None, bool]:
     mongo = get_mongo()

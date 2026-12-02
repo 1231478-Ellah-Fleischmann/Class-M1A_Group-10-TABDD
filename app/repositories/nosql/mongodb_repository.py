@@ -385,6 +385,19 @@ class MongoDBRepository:
         )
         return doc
 
+    def get_top_rated_pois(self, min_reviews: int = 20, limit: int = 20) -> list[dict[str, Any]]:
+        """POIs com melhor média, lida do resumo materializado em cada POI (padrão Subset):
+        consulta só a coleção pois (585 documentos), sem agregar a coleção reviews."""
+        cursor = (
+            self._pois.find(
+                {"rating_summary.count": {"$gte": min_reviews}},
+                {"_id": 0, "poi_id": 1, "rating_summary": 1},
+            )
+            .sort([("rating_summary.average", DESCENDING), ("rating_summary.count", DESCENDING)])
+            .limit(limit)
+        )
+        return list(cursor)
+
     def _refresh_poi_review_summary(self, poi_id: int) -> None:
         ratings = list(
             self._reviews.aggregate(
