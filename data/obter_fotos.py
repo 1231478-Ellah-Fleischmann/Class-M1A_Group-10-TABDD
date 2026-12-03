@@ -445,6 +445,168 @@ def principais(pois: list[dict], fotos: dict) -> None:
         time.sleep(0.5)
     guardar(fotos)
 
+# Várias fotos ilustrativas por categoria e para os temas mais comuns, para dois locais
+# parecidos (ex.: dois restaurantes) não ficarem com a mesma foto.
+# Cada pesquisa dá até 2 fotos (de preferência 'Quality images'). As que não prestarem
+# tiram-se na página "Rever fotos" (streamlit run app/ui/rever_fotos.py).
+VARIEDADE = {
+    "restaurante": [
+        "Bacalhau à Brás", "Bacalhau com natas", "Bacalhau à Gomes de Sá", "Pastéis de bacalhau",
+        "Grilled sardines Portugal", "Cataplana", "Francesinha", "Caldo verde",
+        "Arroz de marisco", "Arroz de pato", "Polvo à lagareiro", "Cozido à portuguesa",
+        "Leitão da Bairrada", "Bifana", "Prego no pão", "Carne de porco à alentejana",
+        "Açorda", "Feijoada portuguesa", "Tripas à moda do Porto", "Chanfana",
+        "Amêijoas à Bulhão Pato", "Lulas grelhadas", "Dourada grelhada", "Espetada madeirense",
+        "Bitoque", "Frango piri-piri", "Peixinhos da horta", "Migas alentejanas",
+        "Queijo da Serra", "Presunto", "Chouriço assado", "Arroz doce", "Pudim flan",
+        "Tasca Lisboa", "Restaurant terrace Portugal", "Portuguese restaurant interior",
+        "Grilled fish Portugal", "Seafood platter Portugal", "Portuguese wine dinner",
+        "Petiscos",
+    ],
+    "café": [
+        "Pastel de nata", "Bica espresso", "Galão café", "Bola de Berlim",
+        "Queijadas de Sintra", "Travesseiros de Sintra", "Ovos moles", "Pão de ló",
+        "Bolo de arroz", "Pastel de Tentúgal", "Torta de Azeitão", "Bolo rei", "Pão de Deus",
+        "Tosta mista", "Croissant coffee", "Cappuccino cup", "Pastelaria Portugal",
+        "Café esplanada Lisboa", "Coffee shop interior", "Pastéis de feijão",
+        "Coffee beans", "Cake display bakery",
+    ],
+    "bar": [
+        "Ginjinha", "Port wine glass", "Vinho verde glass", "Cocktail glass", "Mojito",
+        "Caipirinha", "Gin tonic", "Sangria", "Craft beer glass", "Beer glass bar",
+        "Wine bar", "Rooftop bar Lisbon", "Bar counter", "Bartender cocktail",
+        "Whisky glass", "Licor Beirão", "Cocktail bar interior", "Beer tap", "Wine glasses",
+        "Bairro Alto night",
+    ],
+    "atividade": ["Tourists Lisbon street", "Walking tour Porto", "Tour group Sintra",
+                  "Alfama Lisbon street", "Tourists Porto Ribeira", "Sightseeing Portugal",
+                  "Guided tour group", "Tourists walking old town"],
+    "miradouro": ["Miradouro Lisboa", "View of Porto from Gaia", "Viewpoint Sintra",
+                  "Coimbra view", "Algarve cliffs viewpoint", "Miradouro Portugal",
+                  "Viewpoint Braga", "View Guimarães", "Évora view",
+                  "Viewpoint over city rooftops", "Panoramic view river valley",
+                  "Scenic overlook coast", "Viewpoint hill town Portugal"],
+    "parque": ["Jardim Lisboa", "Jardim Porto", "Garden Sintra", "Park Coimbra", "Jardim Braga",
+               "Jardim público Portugal", "Garden fountain Portugal",
+               "Public garden flowers", "Park bench trees", "Botanical garden greenhouse",
+               "Garden pond park"],
+    "museu": ["Museu Lisboa interior", "Museum gallery Porto", "Azulejo museum",
+              "Museum Coimbra", "Museu Portugal exhibition", "Museum hall Portugal",
+              "Museum interior gallery", "Art museum visitors", "Exhibition hall museum",
+              "Museum sculptures hall"],
+    "mercado": ["Mercado Portugal fruit", "Fish market Portugal", "Mercado do Bolhão",
+                "Mercado da Ribeira", "Mercado municipal Portugal", "Vegetable market Portugal",
+                "Fruit market stall", "Fish stall market", "Farmers market vegetables",
+                "Market hall interior"],
+    "praia": ["Praia Algarve", "Beach Portugal", "Praia Sintra", "Praia Portugal sand"],
+    "monumento": ["Castelo Portugal", "Monumento Lisboa", "Portuguese palace",
+                  "Old stone bridge", "Medieval town walls", "Historic manor house Portugal",
+                  "Statue monument square"],
+    "igreja": ["Igreja Portugal", "Church Porto azulejos", "Church interior Portugal"],
+}
+TEMAS_EXTRA = {
+    "barco": ["Ria Formosa boat", "Ria de Aveiro boat", "Mondego river boat Coimbra",
+              "Lima river boat", "Ponta da Piedade boat trip"],
+    "caminhada": ["Hiking Sintra", "Rota Vicentina trail", "Old town street Braga",
+                  "Évora street", "Guimarães medieval street", "Hiking trail forest",
+                  "Coastal path Portugal", "Footpath countryside", "Dunes boardwalk"],
+    "bicicleta": ["Cycling Lisbon riverside", "Bicycle Aveiro", "Ecopista Portugal"],
+    "culinaria": ["Cooking class", "Portuguese kitchen cooking", "Cooking workshop",
+                  "Chef cooking kitchen"],
+    "teatro": ["Teatro Portugal interior", "Concert hall Portugal"],
+    "vinho": ["Wine cellar Portugal", "Vineyard Alentejo"],
+    "eletrico": ["Tram Porto", "Tram Sintra"],
+    "caiaque": ["Kayak Portugal", "Kayaking river", "Kayak sea caves", "Canoe river"],
+    "paddle": ["Stand up paddle Portugal", "Paddle boarding sea", "Stand up paddle lagoon"],
+    "surf": ["Surfing Portugal", "Surfer wave", "Surf school beach", "Surfboards beach"],
+    "vela": ["Sailing boat Portugal", "Sailboat sea", "Sailing regatta"],
+    "arte urbana": ["Street art Porto", "Graffiti mural Portugal", "Street art Lisbon"],
+    "azulejos": ["Azulejos Lisboa", "Azulejo facade", "Portuguese tiles"],
+}
+
+
+def _juntar(pesquisas: list[str], ja: list[dict], n: int = 2) -> list[dict]:
+    """Junta até n fotos de cada pesquisa à lista 'ja', sem repetir, alternando as pesquisas
+    (1.ª foto de cada pesquisa, depois a 2.ª de cada…), para fotos seguidas serem diferentes."""
+    por_pesquisa = []
+    for pesquisa in pesquisas:
+        por_pesquisa.append(_candidatas(pesquisa, n))
+        time.sleep(0.5)
+    lista = list(ja)
+    for ronda in range(n):
+        for fotos in por_pesquisa:
+            if ronda < len(fotos) and fotos[ronda]["url"] not in {f["url"] for f in lista}:
+                lista.append(fotos[ronda])
+    return lista
+
+
+def variedade() -> None:
+    """Preenche as listas de fotos por categoria e dos temas comuns em fotos_ilustrativas.json
+    e mostra-as numeradas (para tirar as más com --tirar)."""
+    dados = carregar(FICHEIRO_ILUSTRATIVAS, {"temas": [], "categorias": {}})
+    dados["variedade"] = {}
+    for categoria, pesquisas in VARIEDADE.items():
+        dados["variedade"][categoria] = _juntar(pesquisas, [])
+    for tema in dados["temas"]:
+        if tema["tema"] in TEMAS_EXTRA:
+            tema["fotos"] = _juntar(TEMAS_EXTRA[tema["tema"]], [tema["foto"]] if tema.get("foto") else [])
+    with open(FICHEIRO_ILUSTRATIVAS, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=1)
+    mostrar_variedade()
+
+def mais(n: int, nomes: list[str]) -> None:
+    """Junta MAIS fotos (até n por pesquisa) às listas destas categorias ou temas, sem tirar
+    as que já lá estão. Grava depois de cada lista (se parar a meio, não se perde nada)."""
+    dados = carregar(FICHEIRO_ILUSTRATIVAS, {"temas": [], "categorias": {}})
+    dados.setdefault("variedade", {})
+    for nome in nomes:
+        tema = next((t for t in dados["temas"] if t["tema"] == nome), None)
+        if nome in VARIEDADE:
+            antes = dados["variedade"].get(nome, [])
+            dados["variedade"][nome] = depois = _juntar(VARIEDADE[nome], antes, n)
+        elif tema is not None and nome in TEMAS_EXTRA:
+            antes = tema.get("fotos") or ([tema["foto"]] if tema.get("foto") else [])
+            tema["fotos"] = depois = _juntar(TEMAS_EXTRA[nome], antes, n)
+        else:
+            print(f"Não sei o que procurar para: {nome}")
+            continue
+        with open(FICHEIRO_ILUSTRATIVAS, "w", encoding="utf-8") as f:
+            json.dump(dados, f, ensure_ascii=False, indent=1)
+        print(f"{nome}: {len(antes)} -> {len(depois)} fotos")
+
+
+def _lista(dados: dict, nome: str) -> list[dict] | None:
+    """A lista de fotos de uma categoria ou de um tema (a mesma lista do ficheiro)."""
+    if nome in dados.get("variedade", {}):
+        return dados["variedade"][nome]
+    for tema in dados["temas"]:
+        if tema["tema"] == nome and "fotos" in tema:
+            return tema["fotos"]
+    return None
+
+
+def mostrar_variedade() -> None:
+    dados = carregar(FICHEIRO_ILUSTRATIVAS, {"temas": [], "categorias": {}})
+    nomes = list(dados.get("variedade", {})) + [t["tema"] for t in dados["temas"] if "fotos" in t]
+    for nome in nomes:
+        print(f"\n{nome}:")
+        for i, foto in enumerate(_lista(dados, nome), start=1):
+            print(f"  {i}. {_titulo_da_pagina(foto['pagina'])}")
+
+
+def tirar(nome: str, numeros: list[int]) -> None:
+    """Tira da lista de uma categoria ou tema as fotos com estes números."""
+    dados = carregar(FICHEIRO_ILUSTRATIVAS, {"temas": [], "categorias": {}})
+    lista = _lista(dados, nome)
+    if lista is None:
+        print(f"Não há lista para: {nome}")
+        return
+    ficam = [f for i, f in enumerate(lista, start=1) if i not in numeros]
+    lista[:] = ficam
+    with open(FICHEIRO_ILUSTRATIVAS, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=1)
+    print(f"{nome}: ficaram {len(ficam)} fotos.")
+
 def main() -> None:
     pois = carregar(FICHEIRO_POIS, [])
     fotos = carregar(FICHEIRO_FOTOS, {})
@@ -465,6 +627,17 @@ def main() -> None:
     elif "--usar" in sys.argv:
         i = sys.argv.index("--usar")
         usar(sys.argv[i + 1], int(sys.argv[i + 2]))
+        return
+    elif "--variedade" in sys.argv:
+        variedade()
+        return
+    elif "--mais" in sys.argv:
+        i = sys.argv.index("--mais")
+        mais(int(sys.argv[i + 1]), sys.argv[i + 2:])
+        return
+    elif "--tirar" in sys.argv:
+        i = sys.argv.index("--tirar")
+        tirar(sys.argv[i + 1], [int(n) for n in sys.argv[i + 2:]])
         return  
     else:
         print("Indica --rever ou --lugares-sem-foto (ver o topo do ficheiro).")
