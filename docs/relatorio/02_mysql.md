@@ -8,7 +8,7 @@
 
 **Como está organizada.** Cinco tabelas (`utilizador`, `destino`, `categoria`, `poi`, `favorito`). Diagrama ER em `docs/parte1/mysql_er.md` e esquema executável em `sql/schema.sql`.
 
-![Diagrama ER do MySQL](img/mysql_er_img.svg)
+![Diagrama ER do MySQL](img/mysql_er.png)
 
 **Relações.**
 - Um destino tem muitos POIs e uma categoria classifica muitos POIs (1:N).

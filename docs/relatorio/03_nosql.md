@@ -15,9 +15,8 @@ Os favoritos e os dados estruturados dos POIs ficam no MySQL. Ratings, comentár
 - `reviews`: rating, texto completo e respostas embutidas.
 - `pois`: localização GeoJSON, resumo dos ratings e subset das cinco reviews mais recentes.
 
-<!-- TODO: exportar o diagrama de docs/parte1/nosql_cm.md (secção 2.1, com as quatro collections)
-     no https://mermaid.live para img/nosql_cm_img.svg e descomentar a linha seguinte. -->
-<!-- ![Diagrama de collections do MongoDB](img/nosql_cm_img.svg) -->
+
+![Diagrama de collections do MongoDB](img/nosql_cm.png)
 
 **Estrutura de `user_profiles`:**
 

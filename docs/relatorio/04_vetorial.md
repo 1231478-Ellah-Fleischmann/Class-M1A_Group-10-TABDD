@@ -17,6 +17,7 @@
 - Recomendação personalizada: positivos = favoritos e ratings ≥ 4; negativos = ratings ≤ 2; exclui POIs já vistos. Utilizador novo (cold start): pesquisa semântica com as categorias preferidas guardadas no MongoDB.
 - Manutenção: `upsert` do ponto quando um POI muda e `delete` quando é apagado.
 
+![Estrutura de um ponto da coleção pois](img/qdrant_ponto.png)
 ### Decisões de modelação e justificação
 
 | Decisão | Justificação |
@@ -116,6 +117,3 @@ client.delete("pois", points_selector=[poi_id])
   O modelo capta o tema geral da frase, mas não negações nem pormenores, o que justifica a pesquisa híbrida.
 - **Fonte dos dados indexados:** a indexação lê `data/pois.json`, o mesmo ficheiro que carrega o MySQL, e não o próprio MySQL. Numa versão em produção, a indexação leria do MySQL, que é a fonte de verdade.
 - O desempenho e os índices estão analisados no capítulo de índices (cenário Qdrant).
-
-
-## Queries principais

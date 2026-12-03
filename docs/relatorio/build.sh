@@ -9,5 +9,6 @@ pandoc metadata.yaml \
   04_vetorial.md 05_integracao.md 06_indices.md 07_conclusao.md 08_uso_ia.md \
   --toc --toc-depth=2 --number-sections \
   --resource-path=. \
+  --reference-doc=reference.docx \
   -o _build/relatorio.docx
 echo "Gerado: docs/relatorio/_build/relatorio.docx"
