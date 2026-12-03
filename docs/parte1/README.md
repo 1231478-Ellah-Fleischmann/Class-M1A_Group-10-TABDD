@@ -175,7 +175,7 @@ A separação por responsabilidades facilita a manutenção e a evolução do mo
 
 | Decisão | Justificação |
 |---|---|
-| Qdrant como base vetorial | Base dedicada a vetores, com filtros por payload durante a pesquisa, API de recomendação com exemplos positivos e negativos e cliente Python. Corre em Docker. |
+| Qdrant como base vetorial | Base dedicada a vetores, com filtros por payload durante a pesquisa, API de recomendação com exemplos positivos e negativos e cliente Python. Corre em Docker, num servidor virtual da cloud do DEI partilhado pelo grupo. |
 | Modelo `intfloat/multilingual-e5-small` (384 dimensões) | Os dados e as pesquisas estão em português e inglês. É pequeno e corre em CPU. Numa experiência com 80 POIs e 50 pesquisas acertou no 1.º resultado em 37/50 e ficou no top 5 em 46/50. |
 | Prefixos `query:` e `passage:` | O E5 foi treinado com estes prefixos; sem eles a qualidade desce. |
 | Texto enriquecido (nome, categoria, cidade, descrição) | Pesquisas como "museu no Porto" passam a encontrar POIs pela categoria e pela cidade, e não só pela descrição. |
@@ -202,7 +202,7 @@ Não há transações entre o Qdrant e o MySQL: a aplicação faz o `upsert` ou 
 
 #### Manutenção
 
-O servidor corre em Docker (`qdrant/qdrant:v1.20.0`, com volume para os dados). A indexação é um script que se pode repetir (`--recriar`). Mudar de modelo obriga a reindexar todos os POIs, porque muda o espaço vetorial e pode mudar a dimensão.
+O servidor corre em Docker (qdrant/qdrant:v1.20.0, com volume para os dados e reinício automático) num servidor virtual do DEI. A indexação é um script que se pode repetir (`--recriar`). Mudar de modelo obriga a reindexar todos os POIs, porque muda o espaço vetorial e pode mudar a dimensão.
 
 ## 4. Arquitetura da aplicação
 

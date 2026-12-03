@@ -6,7 +6,7 @@ from sentence_transformers import SentenceTransformer
 
 load_dotenv()
 
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "paraphrase-multilingual-MiniLM-L12-v2")
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "intfloat/multilingual-e5-small")
 
 # Prefixos exigidos por alguns modelos: (prefixo das pesquisas, prefixo dos documentos).
 # Modelos que não estão aqui não usam prefixos.
