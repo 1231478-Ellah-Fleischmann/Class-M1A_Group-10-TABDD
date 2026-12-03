@@ -24,7 +24,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Museu_Carro_Electrico.JPG/960px-Museu_Carro_Electrico.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Joseolgon",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_Carro_Electrico.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_Carro_Electrico.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Historic_DC_switchboard_at_Museu_do_Carro_El%C3%A9trico%2C_Porto.jpg/960px-Historic_DC_switchboard_at_Museu_do_Carro_El%C3%A9trico%2C_Porto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -98,12 +99,6 @@
   }
  ],
  "7": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Bom_Jesus_de_Matosinhos_%2814626252200%29.jpg/960px-Bom_Jesus_de_Matosinhos_%2814626252200%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "José Moutinho from Leça da Palmeira, Portugal",
-   "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Bom_Jesus_de_Matosinhos_(14626252200).jpg"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Praia_de_Matosinhos_vista_do_Porto_Cruise_Terminal.jpg/960px-Praia_de_Matosinhos_vista_do_Porto_Cruise_Terminal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "EduardoGui",
@@ -274,7 +269,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Museu_da_Marioneta.jpg/960px-Museu_da_Marioneta.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Hipersyl",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_da_Marioneta.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_da_Marioneta.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Museu_da_Marioneta.jpg/960px-Museu_da_Marioneta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -323,12 +319,6 @@
  ],
  "14": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Bel%C3%A9m_%28Lisboa%29_localiza%C3%A7%C3%A3o.svg/960px-Bel%C3%A9m_%28Lisboa%29_localiza%C3%A7%C3%A3o.svg.png?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "Gazilion",
-   "licenca": "CC0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Bel%C3%A9m_(Lisboa)_localiza%C3%A7%C3%A3o.svg"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Torre_Bel%C3%A9m_April_2009-4a.jpg/960px-Torre_Bel%C3%A9m_April_2009-4a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Alvesgaspar",
    "licenca": "CC BY-SA 3.0",
@@ -372,7 +362,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Exterior_of_Igreja_de_S%C3%A3o_Roque_%28Lisbon%29_63.jpg/960px-Exterior_of_Igreja_de_S%C3%A3o_Roque_%28Lisbon%29_63.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Igreja_de_S%C3%A3o_Roque_(Lisbon)_63.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Igreja_de_S%C3%A3o_Roque_(Lisbon)_63.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/St_Roque_July_2014-2b.jpg/960px-St_Roque_July_2014-2b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -483,7 +474,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Casa_e_Museu_dos_Biscainhos_%287%29.jpg/960px-Casa_e_Museu_dos_Biscainhos_%287%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Sara silva",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Casa_e_Museu_dos_Biscainhos_(7).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Casa_e_Museu_dos_Biscainhos_(7).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Museu_dos_Biscainhos_2025_08.jpg/960px-Museu_dos_Biscainhos_2025_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -509,7 +501,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Museu_D._Diogo_de_Sousa_in_2016_%282%29.JPG/960px-Museu_D._Diogo_de_Sousa_in_2016_%282%29.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Joseolgon",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_D._Diogo_de_Sousa_in_2016_(2).JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_D._Diogo_de_Sousa_in_2016_(2).JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Museu_de_arqueologia_D_Diogo_de_Sousa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -555,7 +548,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Stairs_in_Bom_Jesus_from_miradouro_03.jpg/960px-Stairs_in_Bom_Jesus_from_miradouro_03.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Stairs_in_Bom_Jesus_from_miradouro_03.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Stairs_in_Bom_Jesus_from_miradouro_03.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Santu%C3%A1rio_do_Bom_Jesus_do_Monte_-9.jpg/960px-Santu%C3%A1rio_do_Bom_Jesus_do_Monte_-9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -581,7 +575,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Parque_da_Ponte_-_Lago.JPG/960px-Parque_da_Ponte_-_Lago.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Joseolgon",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Parque_da_Ponte_-_Lago.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Parque_da_Ponte_-_Lago.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Parque_da_Ponte-Braga_01.JPG/960px-Parque_da_Ponte-Braga_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -860,7 +855,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Museum_Alberto_Sampaio.jpg/960px-Museum_Alberto_Sampaio.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Feliciano Guimarães",
    "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Museum_Alberto_Sampaio.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museum_Alberto_Sampaio.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Museu_de_Alberto_Sampaio_in_Guimaraes.jpg/960px-Museu_de_Alberto_Sampaio_in_Guimaraes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -886,7 +882,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Pa%C3%A7o_dos_Duques_1.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "Este ficheiro foi inicialmente carregado por Rei-artur em Wikipédia em português",
    "licenca": "Attribution",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Pa%C3%A7o_dos_Duques_1.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pa%C3%A7o_dos_Duques_1.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Guimaraes_Portugal_Pa%C3%A7o-dos-Duques-de-Bragan%C3%A7a-02.jpg/960px-Guimaraes_Portugal_Pa%C3%A7o-dos-Duques-de-Bragan%C3%A7a-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -999,7 +996,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Museu_do_Ar_%284418625222%29.jpg/960px-Museu_do_Ar_%284418625222%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Ricardo Reis from Lisboa, Portugal",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_do_Ar_(4418625222).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_do_Ar_(4418625222).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Instala%C3%A7%C3%B5es_do_Museu_do_Ar%2C_em_Sintra.jpg/960px-Instala%C3%A7%C3%B5es_do_Museu_do_Ar%2C_em_Sintra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1025,7 +1023,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Exterior_of_the_Quinta_da_Regaleira_20.jpg/960px-Exterior_of_the_Quinta_da_Regaleira_20.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Quinta_da_Regaleira_20.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_the_Quinta_da_Regaleira_20.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Quinta_da_Regaleira%2C_Sintra%2C_Portugal%2C_2019-05-25%2C_DD_69.jpg/960px-Quinta_da_Regaleira%2C_Sintra%2C_Portugal%2C_2019-05-25%2C_DD_69.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1051,7 +1050,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Praia_da_Adraga_%2832248850734%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "chiron3636",
    "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_da_Adraga_(32248850734).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_da_Adraga_(32248850734).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Praia_da_adraga_portugal.jpg/960px-Praia_da_adraga_portugal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1108,7 +1108,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Templo_Romano_de_%C3%89vora_from_the_northwest_80.jpg/960px-Templo_Romano_de_%C3%89vora_from_the_northwest_80.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Templo_Romano_de_%C3%89vora_from_the_northwest_80.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Templo_Romano_de_%C3%89vora_from_the_northwest_80.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Templo_de_Diana_%28%C3%89vora%29_.jpg/960px-Templo_de_Diana_%28%C3%89vora%29_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1154,7 +1155,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Capela_dos_Ossos_50.jpg/960px-Capela_dos_Ossos_50.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Capela_dos_Ossos_50.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Capela_dos_Ossos_50.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Capela_dos_Ossos_2024-12-22.jpg/960px-Capela_dos_Ossos_2024-12-22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1289,7 +1291,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Carmo_Church%2C_Faro_Portugal.jpg/960px-Carmo_Church%2C_Faro_Portugal.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kjell Vikanes",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Carmo_Church,_Faro_Portugal.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Carmo_Church,_Faro_Portugal.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Faro_Igreja_do_Carmo.jpg/960px-Faro_Igreja_do_Carmo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1395,7 +1398,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Ponta_da_Piedade_%2849174016398%29.jpg/960px-Ponta_da_Piedade_%2849174016398%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Otávio Nogueira from Fortaleza, BR",
    "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ponta_da_Piedade_(49174016398).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ponta_da_Piedade_(49174016398).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Ponta_da_Piedade_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -1603,7 +1607,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Museu_do_Brinquedo.jpg/960px-Museu_do_Brinquedo.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Certo Xornal",
    "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_do_Brinquedo.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_do_Brinquedo.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Museu_do_Brinquedo%2C_Sintra_05.JPG/960px-Museu_do_Brinquedo%2C_Sintra_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -1744,14 +1749,7 @@
    "tipo": "zona"
   }
  ],
- "80": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/pt/e/e7/Universidade_%C3%89vora_Emblema_e_Selo.png?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "autor": "Universidade de Évora",
-   "licenca": "Conteúdo restrito",
-   "pagina": "https://pt.wikipedia.org/wiki/Ficheiro:Universidade_%C3%89vora_Emblema_e_Selo.png"
-  }
- ],
+ "80": [],
  "81": [
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Farol_de_Aveiro_4.jpg/960px-Farol_de_Aveiro_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2001,7 +1999,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Jardim_do_Rossio_-_panoramio.jpg/960px-Jardim_do_Rossio_-_panoramio.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Mister No",
    "licenca": "CC BY 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Jardim_do_Rossio_-_panoramio.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jardim_do_Rossio_-_panoramio.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Jardim_do_Rossio_%2814008191864%29.jpg/960px-Jardim_do_Rossio_%2814008191864%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2053,7 +2052,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Ria_de_Aveiro_-_S%C3%A3o_Jacinto_-_Portugal_%2825111689598%29.jpg/960px-Ria_de_Aveiro_-_S%C3%A3o_Jacinto_-_Portugal_%2825111689598%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Vitor Oliveira from Torres Vedras, PORTUGAL",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ria_de_Aveiro_-_S%C3%A3o_Jacinto_-_Portugal_(25111689598).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ria_de_Aveiro_-_S%C3%A3o_Jacinto_-_Portugal_(25111689598).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Dunas_de_S%C3%A3o_Jacinto%2C_Nature_Reserve_%288089851445%29.jpg/960px-Dunas_de_S%C3%A3o_Jacinto%2C_Nature_Reserve_%288089851445%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2195,7 +2195,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Interior_confeitaria_peixinho.jpg/960px-Interior_confeitaria_peixinho.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Luísa Paulos",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Interior_confeitaria_peixinho.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Interior_confeitaria_peixinho.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Confeitaria_Peixinho_-_Ovos_Moles.jpg/960px-Confeitaria_Peixinho_-_Ovos_Moles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2474,7 +2475,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Ria_de_Aveiro_-_S%C3%A3o_Jacinto_-_Portugal_%2825111689598%29.jpg/960px-Ria_de_Aveiro_-_S%C3%A3o_Jacinto_-_Portugal_%2825111689598%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Vitor Oliveira from Torres Vedras, PORTUGAL",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ria_de_Aveiro_-_S%C3%A3o_Jacinto_-_Portugal_(25111689598).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ria_de_Aveiro_-_S%C3%A3o_Jacinto_-_Portugal_(25111689598).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Praia_de_S%C3%A3o_Jacinto.jpg/960px-Praia_de_S%C3%A3o_Jacinto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2501,7 +2503,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Exterior_of_Bas%C3%ADlica_Nossa_Senhora_do_Sameiro_76.jpg/960px-Exterior_of_Bas%C3%ADlica_Nossa_Senhora_do_Sameiro_76.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Bas%C3%ADlica_Nossa_Senhora_do_Sameiro_76.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Bas%C3%ADlica_Nossa_Senhora_do_Sameiro_76.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Santu%C3%A1rio_de_Nossa_Senhora_do_Sameiro_em_Braga%2C_Portugal.jpg/960px-Santu%C3%A1rio_de_Nossa_Senhora_do_Sameiro_em_Braga%2C_Portugal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2527,7 +2530,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Arco_da_porta_nova_Braga.jpg/960px-Arco_da_porta_nova_Braga.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Autor desconhecido",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Arco_da_porta_nova_Braga.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Arco_da_porta_nova_Braga.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Arco_da_Porta_Nova%2C_Braga%2C_Portugal_03.jpg/960px-Arco_da_Porta_Nova%2C_Braga%2C_Portugal_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2553,7 +2557,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Fonte_do_%C3%8Ddolo_Braga.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "Autor desconhecido",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Fonte_do_%C3%8Ddolo_Braga.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Fonte_do_%C3%8Ddolo_Braga.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Fonte_do_%C3%8Ddolo_Braga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -2605,7 +2610,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Exterior_of_Theatro_Circo_25.jpg/960px-Exterior_of_Theatro_Circo_25.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Theatro_Circo_25.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Theatro_Circo_25.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Theatro_Circo_2025_11.jpg/960px-Theatro_Circo_2025_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2631,7 +2637,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Museu_da_imagem_Braga.jpg/960px-Museu_da_imagem_Braga.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "O autor não foi fornecido de forma legível por computadores. Presume-se que seja",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_da_imagem_Braga.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_da_imagem_Braga.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/S%C3%A9_de_Braga_from_Museu_da_Imagem.jpg/960px-S%C3%A9_de_Braga_from_Museu_da_Imagem.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2657,7 +2664,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/800px-Museu_Pio_XII.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "Autor desconhecido",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:800px-Museu_Pio_XII.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:800px-Museu_Pio_XII.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/800px-Museu_Pio_XII.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -2729,7 +2737,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Igreja_de_Santa_Cruz_em_Braga.jpg/960px-Igreja_de_Santa_Cruz_em_Braga.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Autor desconhecido",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_de_Santa_Cruz_em_Braga.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_de_Santa_Cruz_em_Braga.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Igreja_de_Santa_Cruz_em_Braga.jpg/960px-Igreja_de_Santa_Cruz_em_Braga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2755,7 +2764,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Exterior_of_Church_of_S%C3%A3o_Paulo_%28Braga%29_11.jpg/960px-Exterior_of_Church_of_S%C3%A3o_Paulo_%28Braga%29_11.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Church_of_S%C3%A3o_Paulo_(Braga)_11.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Church_of_S%C3%A3o_Paulo_(Braga)_11.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Interior_da_Igreja_de_S%C3%A3o_Paulo_%288%29.jpg/960px-Interior_da_Igreja_de_S%C3%A3o_Paulo_%288%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2801,7 +2811,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Igreja_S._Joao_Souto_Coimbras.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "Jose Goncalves",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_S._Joao_Souto_Coimbras.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_S._Joao_Souto_Coimbras.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Interior_of_Igreja_de_S%C3%A3o_Jo%C3%A3o_do_Souto_01.jpg/960px-Interior_of_Igreja_de_S%C3%A3o_Jo%C3%A3o_do_Souto_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2827,7 +2838,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Jardim_de_Santa_B%C3%A1rbara_15.jpg/960px-Jardim_de_Santa_B%C3%A1rbara_15.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Jardim_de_Santa_B%C3%A1rbara_15.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jardim_de_Santa_B%C3%A1rbara_15.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Jardim_de_Santa_B%C3%A1rbara_Braga.jpg/960px-Jardim_de_Santa_B%C3%A1rbara_Braga.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2868,7 +2880,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Summit_cross_in_Monte_Picoto.jpg/960px-Summit_cross_in_Monte_Picoto.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Joseolgon",
    "licenca": "CC0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Summit_cross_in_Monte_Picoto.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Summit_cross_in_Monte_Picoto.jpg",
+   "tipo": "wikipedia"
   }
  ],
  "136": [],
@@ -2968,7 +2981,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Cafe_Vianna.JPG/960px-Cafe_Vianna.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Joseolgon",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Cafe_Vianna.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cafe_Vianna.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Prego_no_prato_at_Cafe_Vianna_Braga_%285711629526%29.jpg/960px-Prego_no_prato_at_Cafe_Vianna_Braga_%285711629526%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3370,7 +3384,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Exterior_of_Mosteiro_de_Santa_Cruz_23.jpg/960px-Exterior_of_Mosteiro_de_Santa_Cruz_23.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Mosteiro_de_Santa_Cruz_23.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Mosteiro_de_Santa_Cruz_23.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Coimbra_Igreja_de_Santa_Cruz_BW_2018-10-06_14-18-04_stitch.jpg/960px-Coimbra_Igreja_de_Santa_Cruz_BW_2018-10-06_14-18-04_stitch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3396,7 +3411,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Sta_clara_nova_1.JPG/960px-Sta_clara_nova_1.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Carlos Luis M C da Cruz",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Sta_clara_nova_1.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sta_clara_nova_1.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Mosteiro_de_Santa_Clara-a-Nova_ou_Mosteiro_de_Santa_Isabel_e_t%C3%BAmulo_da_Rainha_Santa_Isabel%2C_claustro_e_coros_-_entrada.jpg/960px-Mosteiro_de_Santa_Clara-a-Nova_ou_Mosteiro_de_Santa_Isabel_e_t%C3%BAmulo_da_Rainha_Santa_Isabel%2C_claustro_e_coros_-_entrada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3422,7 +3438,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Quinta_das_L%C3%A1grimas.jpg/960px-Quinta_das_L%C3%A1grimas.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Joananv22",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Quinta_das_L%C3%A1grimas.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Quinta_das_L%C3%A1grimas.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Chapel_-_Quinta_das_L%C3%A1grimas_-_Coimbra%2C_Portugal_-_DSC09533.jpg/960px-Chapel_-_Quinta_das_L%C3%A1grimas_-_Coimbra%2C_Portugal_-_DSC09533.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3468,7 +3485,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Parque_do_Mondego_-_Coimbra.jpg/960px-Parque_do_Mondego_-_Coimbra.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Vitor Oliveira from Torres Vedras, PORTUGAL",
    "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Parque_do_Mondego_-_Coimbra.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Parque_do_Mondego_-_Coimbra.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Parque_Verde_do_Mondego_-_Coimbra_-_Portugal_%286824636906%29.jpg/960px-Parque_Verde_do_Mondego_-_Coimbra_-_Portugal_%286824636906%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3546,7 +3564,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Penedo_da_Saudade2.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "C goulao em Wikipédia em português",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Penedo_da_Saudade2.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Penedo_da_Saudade2.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Student_in_Penedo_da_Saudade%2C_Coimbra_%2853180427658%29.png/960px-Student_in_Penedo_da_Saudade%2C_Coimbra_%2853180427658%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3755,7 +3774,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Retrato_do_Professor_Bissaya_Barreto_-_Jos%C3%A9_Malhoa_%28Casa-Museu_Bissaya_Barreto%29.png/960px-Retrato_do_Professor_Bissaya_Barreto_-_Jos%C3%A9_Malhoa_%28Casa-Museu_Bissaya_Barreto%29.png?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "José Malhoa",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Retrato_do_Professor_Bissaya_Barreto_-_Jos%C3%A9_Malhoa_(Casa-Museu_Bissaya_Barreto).png"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Retrato_do_Professor_Bissaya_Barreto_-_Jos%C3%A9_Malhoa_(Casa-Museu_Bissaya_Barreto).png",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Entrada_Principal_da_Casa_Museu_Bissaya-Barreto.jpg/960px-Entrada_Principal_da_Casa_Museu_Bissaya-Barreto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -3893,7 +3913,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Caf%C3%A9_A_Brasileira_%28Coimbra%29.jpg/960px-Caf%C3%A9_A_Brasileira_%28Coimbra%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Gerd Fahrenhorst",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_A_Brasileira_(Coimbra).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_A_Brasileira_(Coimbra).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/A_Brasileira%2C_Coimbra_%281%29.jpg/960px-A_Brasileira%2C_Coimbra_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -4242,32 +4263,7 @@
    "tipo": "zona"
   }
  ],
- "201": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Gil_Vicente_%281882%29_-_Ant%C3%B3nio_Nunes_Junior_%28Pa%C3%A7os_do_Concelho_de_Lisboa%29.png?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "autor": "António Nunes Júnior",
-   "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Gil_Vicente_(1882)_-_Ant%C3%B3nio_Nunes_Junior_(Pa%C3%A7os_do_Concelho_de_Lisboa).png"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Durutti_Column_Gil_Vicente%2C_Coimbra%2C_Portugal_1995.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "autor": "The original uploader was Rps at  Wikipedia.",
-   "licenca": "CC BY 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Durutti_Column_Gil_Vicente,_Coimbra,_Portugal_1995.jpg"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Conjunto_dos_edif%C3%ADcios_da_Associa%C3%A7%C3%A3o_Acad%C3%A9mica_de_Coimbra%2C_Teatro_Acad%C3%A9mico_de_Gil_Vicente_e_Cantinas_-_Foto_01.jpg/960px-Conjunto_dos_edif%C3%ADcios_da_Associa%C3%A7%C3%A3o_Acad%C3%A9mica_de_Coimbra%2C_Teatro_Acad%C3%A9mico_de_Gil_Vicente_e_Cantinas_-_Foto_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "Threeohsix",
-   "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Conjunto_dos_edif%C3%ADcios_da_Associa%C3%A7%C3%A3o_Acad%C3%A9mica_de_Coimbra,_Teatro_Acad%C3%A9mico_de_Gil_Vicente_e_Cantinas_-_Foto_01.jpg"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Conjunto_dos_edif%C3%ADcios_da_Associa%C3%A7%C3%A3o_Acad%C3%A9mica_de_Coimbra%2C_Teatro_Acad%C3%A9mico_de_Gil_Vicente_e_Cantinas_-_Foto_07.jpg/960px-Conjunto_dos_edif%C3%ADcios_da_Associa%C3%A7%C3%A3o_Acad%C3%A9mica_de_Coimbra%2C_Teatro_Acad%C3%A9mico_de_Gil_Vicente_e_Cantinas_-_Foto_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "Threeohsix",
-   "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Conjunto_dos_edif%C3%ADcios_da_Associa%C3%A7%C3%A3o_Acad%C3%A9mica_de_Coimbra,_Teatro_Acad%C3%A9mico_de_Gil_Vicente_e_Cantinas_-_Foto_07.jpg"
-  }
- ],
+ "201": [],
  "202": [
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/St_Michael_altarpiece_from_Mosteiro_de_Santa_Clara.png/960px-St_Michael_altarpiece_from_Mosteiro_de_Santa_Clara.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -4304,7 +4300,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Praia_Fluvial_Palheiros_Zorro.JPG/960px-Praia_Fluvial_Palheiros_Zorro.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "C goulao em Wikipédia em português",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_Fluvial_Palheiros_Zorro.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_Fluvial_Palheiros_Zorro.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Praia_Fluvial_de_Palheiros_e_Zorro_-_Portugal_%2851384018143%29.jpg/960px-Praia_Fluvial_de_Palheiros_e_Zorro_-_Portugal_%2851384018143%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -4356,7 +4353,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Antigo_claustro_da_Manga_do_Mosteiro_de_Santa_Cruz_05_-_Vista_Superior.jpg/960px-Antigo_claustro_da_Manga_do_Mosteiro_de_Santa_Cruz_05_-_Vista_Superior.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Threeohsix",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Antigo_claustro_da_Manga_do_Mosteiro_de_Santa_Cruz_05_-_Vista_Superior.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Antigo_claustro_da_Manga_do_Mosteiro_de_Santa_Cruz_05_-_Vista_Superior.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Jard%C3%ADn_de_Manga%2C_Co%C3%ADmbra%2C_Portugal%2C_2012-05-10%2C_DD_01.JPG/960px-Jard%C3%ADn_de_Manga%2C_Co%C3%ADmbra%2C_Portugal%2C_2012-05-10%2C_DD_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -4484,7 +4482,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Facade_of_Igreja_de_S%C3%A3o_Francisco_%28%C3%89vora%29_34.jpg/960px-Facade_of_Igreja_de_S%C3%A3o_Francisco_%28%C3%89vora%29_34.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Facade_of_Igreja_de_S%C3%A3o_Francisco_(%C3%89vora)_34.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Facade_of_Igreja_de_S%C3%A3o_Francisco_(%C3%89vora)_34.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Evora_-_Igreja_de_S%C3%A3o_Francisco_-_Monastery_-_1.jpg/960px-Evora_-_Igreja_de_S%C3%A3o_Francisco_-_Monastery_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -4524,7 +4523,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Cromeleque_dos_Almendres1340.JPG/960px-Cromeleque_dos_Almendres1340.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Autor desconhecido",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Cromeleque_dos_Almendres1340.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Cromeleque_dos_Almendres1340.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Cromeleque_dos_Almendres_-_Southeast_-_1.jpg/960px-Cromeleque_dos_Almendres_-_Southeast_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -4550,7 +4550,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Anta_grande_do_Zambujeiro.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "Nemracc",
    "licenca": "CC BY 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Anta_grande_do_Zambujeiro.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Anta_grande_do_Zambujeiro.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Anta_Grande_do_Zambujeiro_-_2.jpg/960px-Anta_Grande_do_Zambujeiro_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -4602,7 +4603,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Igreja_de_Santo_Ant%C3%A3o_%28%C3%89vora%29_71.jpg/960px-Igreja_de_Santo_Ant%C3%A3o_%28%C3%89vora%29_71.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_de_Santo_Ant%C3%A3o_(%C3%89vora)_71.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_de_Santo_Ant%C3%A3o_(%C3%89vora)_71.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Igreja_de_Santo_Ant%C3%A3o_%28%C3%89vora%29_%281%29.jpg/960px-Igreja_de_Santo_Ant%C3%A3o_%28%C3%89vora%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -4674,7 +4676,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Vista_geral_da_Igreja_de_S%C3%A3o_Tiago.jpg/960px-Vista_geral_da_Igreja_de_S%C3%A3o_Tiago.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Senhormario",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Vista_geral_da_Igreja_de_S%C3%A3o_Tiago.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Vista_geral_da_Igreja_de_S%C3%A3o_Tiago.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Vista_geral_da_Igreja_de_S%C3%A3o_Tiago.jpg/960px-Vista_geral_da_Igreja_de_S%C3%A3o_Tiago.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5112,20 +5115,7 @@
    "tipo": "zona"
   }
  ],
- "241": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Caf%C3%A9_Martinho_da_Arcada_-_2014_%283%29.JPG/960px-Caf%C3%A9_Martinho_da_Arcada_-_2014_%283%29.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "Benoît Prieur",
-   "licenca": "CC0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Martinho_da_Arcada_-_2014_(3).JPG"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Caf%C3%A9_Arcada%2C_%C3%89vora.jpg/960px-Caf%C3%A9_Arcada%2C_%C3%89vora.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "Ivo Emanuel Gonçalves",
-   "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Arcada,_%C3%89vora.jpg"
-  }
- ],
+ "241": [],
  "242": [
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Janelas_manuelinas_na_Rua_Miguel_Bombarda%2C_%C3%89vora.JPG/960px-Janelas_manuelinas_na_Rua_Miguel_Bombarda%2C_%C3%89vora.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5464,7 +5454,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Palacio_de_Estoi%2C_Faro_-_Algarve_-_1._30.11.2018.jpg/960px-Palacio_de_Estoi%2C_Faro_-_Algarve_-_1._30.11.2018.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Bextrel",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Palacio_de_Estoi,_Faro_-_Algarve_-_1._30.11.2018.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Palacio_de_Estoi,_Faro_-_Algarve_-_1._30.11.2018.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Palacio_de_Estoi%2C_Faro_-_Algarve_-_1._30.11.2018.jpg/960px-Palacio_de_Estoi%2C_Faro_-_Algarve_-_1._30.11.2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5490,7 +5481,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ruinas_Romanas_de_Milreu_2017_-_Templo.jpg/960px-Ruinas_Romanas_de_Milreu_2017_-_Templo.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Bextrel",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ruinas_Romanas_de_Milreu_2017_-_Templo.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ruinas_Romanas_de_Milreu_2017_-_Templo.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Ru%C3%ADnas_romanas_de_Milreu_-_Estoi_%28Faro%29.jpg/960px-Ru%C3%ADnas_romanas_de_Milreu_-_Estoi_%28Faro%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -5812,7 +5804,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Igreja_de_S%C3%A3o_Pedro_-_Faro_-_Portugal_%286291437138%29.jpg/960px-Igreja_de_S%C3%A3o_Pedro_-_Faro_-_Portugal_%286291437138%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Vitor Oliveira from Torres Vedras, PORTUGAL",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Pedro_-_Faro_-_Portugal_(6291437138).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_de_S%C3%A3o_Pedro_-_Faro_-_Portugal_(6291437138).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Igreja_de_S%C3%A3o_Pedro_-_Faro_-_Portugal_%286291437138%29.jpg/960px-Igreja_de_S%C3%A3o_Pedro_-_Faro_-_Portugal_%286291437138%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -6578,7 +6571,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Guimar%C3%A3es_-_Igreja_de_Nossa_Sra._da_Oliveira_ou_Igreja_da_Colegiada_de_Guimar%C3%A3es.jpg/960px-Guimar%C3%A3es_-_Igreja_de_Nossa_Sra._da_Oliveira_ou_Igreja_da_Colegiada_de_Guimar%C3%A3es.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "António Amen",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Guimar%C3%A3es_-_Igreja_de_Nossa_Sra._da_Oliveira_ou_Igreja_da_Colegiada_de_Guimar%C3%A3es.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Guimar%C3%A3es_-_Igreja_de_Nossa_Sra._da_Oliveira_ou_Igreja_da_Colegiada_de_Guimar%C3%A3es.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Interior_of_Igreja_de_Nossa_Senhora_da_Oliveira_05.jpg/960px-Interior_of_Igreja_de_Nossa_Senhora_da_Oliveira_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -6779,7 +6773,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Aerial_photograph_of_Cit%C3%A2nia_de_Briteiros_%289%29.jpg/960px-Aerial_photograph_of_Cit%C3%A2nia_de_Briteiros_%289%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Joseolgon",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Cit%C3%A2nia_de_Briteiros_(9).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Aerial_photograph_of_Cit%C3%A2nia_de_Briteiros_(9).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Guimar%C3%A3es_-_Cit%C3%A2nia_de_Briteiros_-2_%2848510984426%29.jpg/960px-Guimar%C3%A3es_-_Cit%C3%A2nia_de_Briteiros_-2_%2848510984426%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -6850,7 +6845,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Caminho_pedonal_na_Penha%2C_Guimar%C3%A3es_01.jpg/960px-Caminho_pedonal_na_Penha%2C_Guimar%C3%A3es_01.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Manuel_Rocha",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Caminho_pedonal_na_Penha,_Guimar%C3%A3es_01.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Caminho_pedonal_na_Penha,_Guimar%C3%A3es_01.jpg",
+   "tipo": "wikipedia"
   }
  ],
  "323": [],
@@ -7382,7 +7378,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/C%C3%B3pia_de_Centro_Cultural_Vila_Flor_085.jpg/960px-C%C3%B3pia_de_Centro_Cultural_Vila_Flor_085.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "User:Spicka",
    "licenca": "CC BY-SA 2.5",
-   "pagina": "https://commons.wikimedia.org/wiki/File:C%C3%B3pia_de_Centro_Cultural_Vila_Flor_085.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:C%C3%B3pia_de_Centro_Cultural_Vila_Flor_085.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Centro_Cultural_Vila_Flor_03.jpg/960px-Centro_Cultural_Vila_Flor_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -7429,7 +7426,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Guimar%C3%A3es_-_Padr%C3%A3o_Comemorativo_da_Batalha_do_Salado_%281%29.jpg/960px-Guimar%C3%A3es_-_Padr%C3%A3o_Comemorativo_da_Batalha_do_Salado_%281%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "António Amen",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Guimar%C3%A3es_-_Padr%C3%A3o_Comemorativo_da_Batalha_do_Salado_(1).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Guimar%C3%A3es_-_Padr%C3%A3o_Comemorativo_da_Batalha_do_Salado_(1).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Padrao_do_Salado_in_Guimaraes_%283%29.jpg/960px-Padrao_do_Salado_in_Guimaraes_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -7632,7 +7630,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Dona_Ana_beach%2C_Lagos%2C_Portugal.jpg/960px-Dona_Ana_beach%2C_Lagos%2C_Portugal.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "João Paulo F. Barreiros",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Dona_Ana_beach,_Lagos,_Portugal.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Dona_Ana_beach,_Lagos,_Portugal.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Praia_de_Dona_Ana_-_Portugal_%289068382051%29.jpg/960px-Praia_de_Dona_Ana_-_Portugal_%289068382051%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -7852,7 +7851,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Praia_da_Luz_%285044049632%29.jpg/960px-Praia_da_Luz_%285044049632%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "jarp32 from Sevilla, España",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_da_Luz_(5044049632).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_da_Luz_(5044049632).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Praia_da_Luz_Portugal_February_2015_12.jpg/960px-Praia_da_Luz_Portugal_February_2015_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -7918,7 +7918,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Igreja_de_San_Sebastiao_Lagos_Portugal.jpg/960px-Igreja_de_San_Sebastiao_Lagos_Portugal.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Gomera-b",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_de_San_Sebastiao_Lagos_Portugal.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Igreja_de_San_Sebastiao_Lagos_Portugal.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bell_tower_of_Igreja_de_S%C3%A3o_Sebasti%C3%A3o_in_Lagos_-_Portugal_-_2015-08-06.jpg/960px-Bell_tower_of_Igreja_de_S%C3%A3o_Sebasti%C3%A3o_in_Lagos_-_Portugal_-_2015-08-06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -7945,7 +7946,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Mercado_de_Escravos_%28retouched%29.jpg/960px-Mercado_de_Escravos_%28retouched%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Lacobrigo\ndefault MagentaGreen",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Mercado_de_Escravos_(retouched).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mercado_de_Escravos_(retouched).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Arcaded_facade_of_Mercado_de_Escravos_-_Lagos_-_2015-08-10.jpg/960px-Arcaded_facade_of_Mercado_de_Escravos_-_Lagos_-_2015-08-10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8027,7 +8029,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Farol_Ponta_da_Piedade_02.jpg/960px-Farol_Ponta_da_Piedade_02.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Tony Bowden",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Farol_Ponta_da_Piedade_02.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Farol_Ponta_da_Piedade_02.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Farol_Ponta_da_Piedade_02.jpg/960px-Farol_Ponta_da_Piedade_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8103,7 +8106,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Ponta_da_Piedade_%2849174016398%29.jpg/960px-Ponta_da_Piedade_%2849174016398%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Otávio Nogueira from Fortaleza, BR",
    "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Ponta_da_Piedade_(49174016398).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Ponta_da_Piedade_(49174016398).jpg",
+   "tipo": "wikipedia"
   }
  ],
  "377": [
@@ -8141,7 +8145,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Praia_de_Porto_de_M%C3%B3s_-_Portugal_%289510919599%29.jpg/960px-Praia_de_Porto_de_M%C3%B3s_-_Portugal_%289510919599%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Vitor Oliveira from Torres Vedras, PORTUGAL",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_de_Porto_de_M%C3%B3s_-_Portugal_(9510919599).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_de_Porto_de_M%C3%B3s_-_Portugal_(9510919599).jpg",
+   "tipo": "wikipedia"
   }
  ],
  "379": [],
@@ -8176,7 +8181,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Mercado_do_Levante_em_Lagos_-_18.03.2023.jpg/960px-Mercado_do_Levante_em_Lagos_-_18.03.2023.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Ajpvalente",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Mercado_do_Levante_em_Lagos_-_18.03.2023.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mercado_do_Levante_em_Lagos_-_18.03.2023.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Mercado_do_Levante_em_Lagos_-_18.03.2023.jpg/960px-Mercado_do_Levante_em_Lagos_-_18.03.2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8236,7 +8242,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Mata_Nacional_de_Barao_de_Sao_Joao_-_Algarve%2C_Portugal_-_26.01.2024.jpg/960px-Mata_Nacional_de_Barao_de_Sao_Joao_-_Algarve%2C_Portugal_-_26.01.2024.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Bextrel",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Mata_Nacional_de_Barao_de_Sao_Joao_-_Algarve,_Portugal_-_26.01.2024.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mata_Nacional_de_Barao_de_Sao_Joao_-_Algarve,_Portugal_-_26.01.2024.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Mata_Nacional_de_Barao_de_Sao_Joao_-_Algarve%2C_Portugal_-_26.01.2024.jpg/960px-Mata_Nacional_de_Barao_de_Sao_Joao_-_Algarve%2C_Portugal_-_26.01.2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8301,14 +8308,7 @@
  "394": [],
  "395": [],
  "396": [],
- "397": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg/960px-Madison_Square_Garden_%28MSG%29_-_Full_%2848124330357%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "Ajay Suresh from New York, NY, USA",
-   "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Madison_Square_Garden_(MSG)_-_Full_(48124330357).jpg"
-  }
- ],
+ "397": [],
  "398": [
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Bon_Vivant%2C_Lagos_%2852212983912%29.jpg/960px-Bon_Vivant%2C_Lagos_%2852212983912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8376,7 +8376,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Castelo_Sao_Jorge_Lisboa_1.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "Autor desconhecido",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Castelo_Sao_Jorge_Lisboa_1.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Castelo_Sao_Jorge_Lisboa_1.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Lisbon_Castelo_de_S%C3%A3o_Jorge_BW_2018-10-03_11-13-09.jpg/960px-Lisbon_Castelo_de_S%C3%A3o_Jorge_BW_2018-10-03_11-13-09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8442,7 +8443,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Exterior_of_Museu_de_Arte%2C_Arquitetura_e_Tecnologia_67.jpg/960px-Exterior_of_Museu_de_Arte%2C_Arquitetura_e_Tecnologia_67.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Museu_de_Arte,_Arquitetura_e_Tecnologia_67.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Museu_de_Arte,_Arquitetura_e_Tecnologia_67.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/MAAT_%28Museu_de_Arte%2C_Arquitetura_e_Tecnologia%29_-_Lisboa_-_Portugal_%2840317277691%29.jpg/960px-MAAT_%28Museu_de_Arte%2C_Arquitetura_e_Tecnologia%29_-_Lisboa_-_Portugal_%2840317277691%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8464,12 +8466,6 @@
   }
  ],
  "412": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/FCG_Calouste_Gulbenkian_Logo.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "autor": "Fundação Calouste Gulbenkian",
-   "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:FCG_Calouste_Gulbenkian_Logo.jpg"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Regata_sul_Canal_Grande_%28c.1777%29_-_Francesco_Guardi_-_Calouste_Gulbenkian_Museum%2C_Lisbona_Inv._391.jpg/960px-Regata_sul_Canal_Grande_%28c.1777%29_-_Francesco_Guardi_-_Calouste_Gulbenkian_Museum%2C_Lisbona_Inv._391.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Didier Descouens",
@@ -8511,6 +8507,13 @@
  ],
  "414": [
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Exterior_of_Museu_do_Oriente_99.jpg/960px-Exterior_of_Museu_do_Oriente_99.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Kent Wang",
+   "licenca": "CC BY 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Museu_do_Oriente_99.jpg",
+   "tipo": "wikipedia"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Museu_do_Oriente.jpg/960px-Museu_do_Oriente.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Joaomartinho63",
    "licenca": "CC BY-SA 3.0",
@@ -8540,7 +8543,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Main_facade_of_Bas%C3%ADlica_da_Estrela_57.jpg/960px-Main_facade_of_Bas%C3%ADlica_da_Estrela_57.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Main_facade_of_Bas%C3%ADlica_da_Estrela_57.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Main_facade_of_Bas%C3%ADlica_da_Estrela_57.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Estrela_April_2014-10a.jpg/960px-Estrela_April_2014-10a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8566,7 +8570,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Facade_of_Igreja_de_S%C3%A3o_Domingos%2C_Lisbon_81.jpg/960px-Facade_of_Igreja_de_S%C3%A3o_Domingos%2C_Lisbon_81.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Facade_of_Igreja_de_S%C3%A3o_Domingos,_Lisbon_81.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Facade_of_Igreja_de_S%C3%A3o_Domingos,_Lisbon_81.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Iglesia_de_Sao_Domingos%2C_Lisboa%2C_Portugal%2C_2012-05-12%2C_DD_01.JPG/960px-Iglesia_de_Sao_Domingos%2C_Lisboa%2C_Portugal%2C_2012-05-12%2C_DD_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8758,7 +8763,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Mercado_da_Ribeira%2C_Time_Out_Market%2C_Lisbon_-_49677105008.jpg/960px-Mercado_da_Ribeira%2C_Time_Out_Market%2C_Lisbon_-_49677105008.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Sonse",
    "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Mercado_da_Ribeira,_Time_Out_Market,_Lisbon_-_49677105008.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Mercado_da_Ribeira,_Time_Out_Market,_Lisbon_-_49677105008.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Mercado_da_Ribeira%2C_Time_Out_Market%2C_Lisbon.jpg/960px-Mercado_da_Ribeira%2C_Time_Out_Market%2C_Lisbon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8804,7 +8810,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Feira_da_ladra.jpg/960px-Feira_da_ladra.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Carlos Luis M C da Cruz",
    "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Feira_da_ladra.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Feira_da_ladra.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Feira_da_Ladra%2C_Lisboa%2C_Jul_2024.jpg/960px-Feira_da_Ladra%2C_Lisboa%2C_Jul_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8824,7 +8831,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/A_BRASILEIRA_DO_CHIADO.jpg/960px-A_BRASILEIRA_DO_CHIADO.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "VDT2021",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:A_BRASILEIRA_DO_CHIADO.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:A_BRASILEIRA_DO_CHIADO.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/A_BRASILEIRA_DO_CHIADO.jpg/960px-A_BRASILEIRA_DO_CHIADO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8850,7 +8858,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Caf%C3%A9_Nicola.jpg/960px-Caf%C3%A9_Nicola.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Boca Dorada",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Nicola.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Nicola.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Caf%C3%A9_Nicola.jpg/960px-Caf%C3%A9_Nicola.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -8900,32 +8909,7 @@
  ],
  "433": [],
  "434": [],
- "435": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Guido_Belcanto_2006_stageview.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "autor": "Steven Fruitsmaak",
-   "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Guido_Belcanto_2006_stageview.jpg"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Jugendchor_Belcanto_Braunschweig_Landesmusikakademie_2015.JPG/960px-Jugendchor_Belcanto_Braunschweig_Landesmusikakademie_2015.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "Duerer38",
-   "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Jugendchor_Belcanto_Braunschweig_Landesmusikakademie_2015.JPG"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Guido_Belcanto_in_Tongeren%2C_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "autor": "Stephanie Verbeken",
-   "licenca": "CC BY-SA 2.5",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Guido_Belcanto_in_Tongeren,_2007.jpg"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Jugendchor_Belcanto_EUROTREFF_2013.JPG/960px-Jugendchor_Belcanto_EUROTREFF_2013.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "Duerer38",
-   "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Jugendchor_Belcanto_EUROTREFF_2013.JPG"
-  }
- ],
+ "435": [],
  "436": [],
  "437": [],
  "438": [
@@ -8994,7 +8978,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Livraria_Lello%2C_Porto.jpg/960px-Livraria_Lello%2C_Porto.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Bene Riobó",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Livraria_Lello,_Porto.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Livraria_Lello,_Porto.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Exterior_view_of_Livraria_Lello_02.jpg/960px-Exterior_view_of_Livraria_Lello_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9020,7 +9005,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vitoria-Igreja_e_Torre_dos_Cl%C3%A9rigos_%281%29_%28cropped%29.jpg/960px-Vitoria-Igreja_e_Torre_dos_Cl%C3%A9rigos_%281%29_%28cropped%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "António Amen",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Vitoria-Igreja_e_Torre_dos_Cl%C3%A9rigos_(1)_(cropped).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Vitoria-Igreja_e_Torre_dos_Cl%C3%A9rigos_(1)_(cropped).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Western_view_from_Torre_dos_Cl%C3%A9rigos_in_Porto%2C_20250605_1725_9969.jpg/960px-Western_view_from_Torre_dos_Cl%C3%A9rigos_in_Porto%2C_20250605_1725_9969.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9046,7 +9032,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG/960px-Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Diego Delso",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Puente_Don_Luis_I,_Oporto,_Portugal,_2012-05-09,_DD_13.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Puente_Don_Luis_I,_Oporto,_Portugal,_2012-05-09,_DD_13.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG/960px-Puente_Don_Luis_I%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_13.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9069,6 +9056,13 @@
  ],
  "451": [
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/General_views_of_Casa_da_M%C3%BAsica_66.jpg/960px-General_views_of_Casa_da_M%C3%BAsica_66.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Kent Wang",
+   "licenca": "CC BY 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:General_views_of_Casa_da_M%C3%BAsica_66.jpg",
+   "tipo": "wikipedia"
+  },
+  {
    "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Porto_-_metro_station_%28Casa_da_M%C3%BAsica%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "JaimeMSilva",
    "licenca": "CC BY-SA 4.0",
@@ -9088,6 +9082,13 @@
   }
  ],
  "452": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Exterior_of_S%C3%A3o_Bento_train_station_01.jpg/960px-Exterior_of_S%C3%A3o_Bento_train_station_01.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "autor": "Kent Wang",
+   "licenca": "CC BY 4.0",
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_S%C3%A3o_Bento_train_station_01.jpg",
+   "tipo": "wikipedia"
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Porto_-_S%C3%A3o_Bento.JPG/960px-Esta%C3%A7%C3%A3o_Ferrovi%C3%A1ria_de_Porto_-_S%C3%A3o_Bento.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "HombreDHojalata",
@@ -9138,7 +9139,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/World_of_Discoveries_%281%29.JPG/960px-World_of_Discoveries_%281%29.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Joseolgon",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:World_of_Discoveries_(1).JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:World_of_Discoveries_(1).JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/World_of_Discoveries_%281%29.JPG/960px-World_of_Discoveries_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9164,7 +9166,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Museu_Rom%C3%A2ntico_da_Quinta_da_Macieirinha.jpg/960px-Museu_Rom%C3%A2ntico_da_Quinta_da_Macieirinha.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Torradaemeiadeleite",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_Rom%C3%A2ntico_da_Quinta_da_Macieirinha.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_Rom%C3%A2ntico_da_Quinta_da_Macieirinha.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Museu_Rom%C3%A2ntico_da_Quinta_da_Macieirinha.jpg/960px-Museu_Rom%C3%A2ntico_da_Quinta_da_Macieirinha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9230,7 +9233,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/West_fa%C3%A7ade_of_Igreja_de_S%C3%A3o_Francisco_%28Porto%29_11.jpg/960px-West_fa%C3%A7ade_of_Igreja_de_S%C3%A3o_Francisco_%28Porto%29_11.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:West_fa%C3%A7ade_of_Igreja_de_S%C3%A3o_Francisco_(Porto)_11.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:West_fa%C3%A7ade_of_Igreja_de_S%C3%A3o_Francisco_(Porto)_11.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/South_fa%C3%A7ade_of_Igreja_de_S%C3%A3o_Francisco_%28Porto%29.jpg/960px-South_fa%C3%A7ade_of_Igreja_de_S%C3%A3o_Francisco_%28Porto%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9282,7 +9286,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Main_facade_of_the_Igreja_de_Santo_Ildefonso_47.jpg/960px-Main_facade_of_the_Igreja_de_Santo_Ildefonso_47.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Main_facade_of_the_Igreja_de_Santo_Ildefonso_47.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Main_facade_of_the_Igreja_de_Santo_Ildefonso_47.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Iglesia_de_San_Ildefonso%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_01.JPG/960px-Iglesia_de_San_Ildefonso%2C_Oporto%2C_Portugal%2C_2012-05-09%2C_DD_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9308,7 +9313,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Exterior_of_Igreja_da_Trindade_%28Porto%29_66.jpg/960px-Exterior_of_Igreja_da_Trindade_%28Porto%29_66.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Kent Wang",
    "licenca": "CC BY 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Igreja_da_Trindade_(Porto)_66.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Exterior_of_Igreja_da_Trindade_(Porto)_66.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Igreja_da_Trindade_in_Porto_%281%29.jpg/960px-Igreja_da_Trindade_in_Porto_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9406,7 +9412,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Jardim_de_S%C3%A3o_L%C3%A1zaro-lago.jpg/960px-Jardim_de_S%C3%A3o_L%C3%A1zaro-lago.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "JotaCartas",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Jardim_de_S%C3%A3o_L%C3%A1zaro-lago.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Jardim_de_S%C3%A3o_L%C3%A1zaro-lago.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Jardim_de_S%C3%A3o_L%C3%A1zaro-lago.jpg/960px-Jardim_de_S%C3%A3o_L%C3%A1zaro-lago.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9504,12 +9511,6 @@
  ],
  "472": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Praia_da_Luz.jpg/960px-Praia_da_Luz.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "Lacobrigo",
-   "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_da_Luz.jpg"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Praia_da_Luz_-_panoramio.jpg/960px-Praia_da_Luz_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Mister No",
    "licenca": "CC BY 3.0",
@@ -9559,7 +9560,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Massarelos-Mercado_Bom_Sucesso.jpg/960px-Massarelos-Mercado_Bom_Sucesso.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "António Amen",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Massarelos-Mercado_Bom_Sucesso.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Massarelos-Mercado_Bom_Sucesso.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Mercado_do_Bom_Sucesso_3004.jpg/960px-Mercado_do_Bom_Sucesso_3004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9580,21 +9582,15 @@
    "pagina": "https://commons.wikimedia.org/wiki/File:Mercado_do_Bom_Sucesso_3007.jpg"
   }
  ],
- "475": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Bandeira_de_Santa_Catarina.svg/960px-Bandeira_de_Santa_Catarina.svg.png?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "autor": "OAlexander (talk) (colours from  Manual de Identidade Visual do Governo do Estad",
-   "licenca": "Public domain",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Bandeira_de_Santa_Catarina.svg"
-  }
- ],
+ "475": [],
  "476": [],
  "477": [
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Majestic_Cafe_in_Porto_%2854046874508%29.jpg/960px-Majestic_Cafe_in_Porto_%2854046874508%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Frank Kovalchek from USA",
    "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Majestic_Cafe_in_Porto_(54046874508).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Majestic_Cafe_in_Porto_(54046874508).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Cafe_Majestic_in_Porto_%283%29.jpg/960px-Cafe_Majestic_in_Porto_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9697,7 +9693,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg/960px-Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Singa Hitam",
    "licenca": "CC BY 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Sintra_-_Palacio_da_Pena_(20332995770).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Sintra_-_Palacio_da_Pena_(20332995770).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Sintra_Portugal_Pal%C3%A1cio_da_Pena-01.jpg/960px-Sintra_Portugal_Pal%C3%A1cio_da_Pena-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9723,7 +9720,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Castelo_dos_Mouros._Sintra%2C_Portugal.jpg/960px-Castelo_dos_Mouros._Sintra%2C_Portugal.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Ввласенко",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Castelo_dos_Mouros._Sintra,_Portugal.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Castelo_dos_Mouros._Sintra,_Portugal.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Castelo_dos_Mouros%2C_Sintra%2C_Portugal%2C_2019-05-25%2C_DD_112-121_PAN.jpg/960px-Castelo_dos_Mouros%2C_Sintra%2C_Portugal%2C_2019-05-25%2C_DD_112-121_PAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9749,7 +9747,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Pal%C3%A1cio_Monserrate_%281%29.jpg/960px-Pal%C3%A1cio_Monserrate_%281%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Jorge Lobo",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Monserrate_(1).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Monserrate_(1).jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Pal%C3%A1cio_de_Monserrate_DSC08898_%2836986223231%29.jpg/960px-Pal%C3%A1cio_de_Monserrate_DSC08898_%2836986223231%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9775,7 +9774,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Capuchos_3.jpg/960px-Capuchos_3.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Mangelbenito",
    "licenca": "CC BY-SA 3.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Capuchos_3.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Capuchos_3.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Convento_dos_capuchos_%28Sintra%29_-_Claustro.jpg/960px-Convento_dos_capuchos_%28Sintra%29_-_Claustro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9899,7 +9899,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Museu_Anjos_Teixeira%2C_Sintra%2C_Munic%C3%ADpio_de_Sintra_02.jpg/960px-Museu_Anjos_Teixeira%2C_Sintra%2C_Munic%C3%ADpio_de_Sintra_02.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "GualdimG",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_Anjos_Teixeira,_Sintra,_Munic%C3%ADpio_de_Sintra_02.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Museu_Anjos_Teixeira,_Sintra,_Munic%C3%ADpio_de_Sintra_02.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Museu_Anjos_Teixeira_-_Sintra_-_Portugal_%2853118426327%29.jpg/960px-Museu_Anjos_Teixeira_-_Sintra_-_Portugal_%2853118426327%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9973,7 +9974,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Praia_grande.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "Adrião",
    "licenca": "CC BY-SA 2.5",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_grande.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_grande.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Praia_Grande_do_Rod%C3%ADzio_02.jpg/960px-Praia_Grande_do_Rod%C3%ADzio_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -9999,7 +10001,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Praia_das_Ma%C3%A7%C3%A3s%2C_panorama._06-18.jpg/960px-Praia_das_Ma%C3%A7%C3%A3s%2C_panorama._06-18.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Rúdisicyon",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_das_Ma%C3%A7%C3%A3s,_panorama._06-18.jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_das_Ma%C3%A7%C3%A3s,_panorama._06-18.jpg",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Praia_das_Ma%C3%A7%C3%A3s_Prehistoric_Monument.jpg/960px-Praia_das_Ma%C3%A7%C3%A3s_Prehistoric_Monument.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -10025,7 +10028,8 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Praia_da_Ursa%2C_Sintra.JPG?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "autor": "Hipersyl",
    "licenca": "CC BY-SA 4.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_da_Ursa,_Sintra.JPG"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Praia_da_Ursa,_Sintra.JPG",
+   "tipo": "wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Praia_da_Ursa_-_Parque_Natural_Sintra-Cascais.jpg/960px-Praia_da_Ursa_-_Parque_Natural_Sintra-Cascais.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -10657,7 +10661,8 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Darque_-_Portugal_%287310204658%29.jpg/960px-Darque_-_Portugal_%287310204658%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "autor": "Vitor Oliveira from Torres Vedras, PORTUGAL",
    "licenca": "CC BY-SA 2.0",
-   "pagina": "https://commons.wikimedia.org/wiki/File:Darque_-_Portugal_(7310204658).jpg"
+   "pagina": "https://commons.wikimedia.org/wiki/File:Darque_-_Portugal_(7310204658).jpg",
+   "tipo": "wikipedia"
   }
  ],
  "575": [

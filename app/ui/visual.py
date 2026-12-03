@@ -340,10 +340,14 @@ def destaque_poi(poi: dict) -> str:
     else:
         fundo = (f"background:linear-gradient(135deg,{cor_css(poi['categoria'])},"
                  f"{cor_css(poi['categoria'], .55)})")
+    media = ""
+    if poi.get("media") is not None:   # média das avaliações (Imperdíveis vindos do MongoDB)
+        media = (f' · <i class="fa-solid fa-star" style="color:#F5B301"></i> '
+                 f'{poi["media"]:.1f}'.replace(".", ","))
     return (f'<div class="destaque" style="{fundo}"><div class="destaque-texto">'
             f'<div class="destaque-nome">{escape(poi["nome"])}</div>'
             f'<div class="destaque-meta">{escape(poi["categoria"].capitalize())} · '
-            f'{escape(poi["cidade"])}</div></div></div>')
+            f'{escape(poi["cidade"])}{media}</div></div></div>')
 
 
 def texto_poi(poi: dict, info: str, extra: str = "") -> str:
@@ -421,7 +425,11 @@ def outras_fotos_poi(poi: dict) -> None:
     """Página do POI: créditos da foto da capa e as outras fotos do sítio."""
     fotos = fotos_do_sitio(poi)
     if not fotos:
-        st.caption("Ainda não temos fotografias deste local.")
+        foto = foto_principal(poi)    # foto ilustrativa (tema ou categoria)
+        if foto:
+            st.caption("Imagem ilustrativa (não é do próprio local) · " + credito(foto))
+        else:
+            st.caption("Ainda não temos fotografias deste local.")
         return
     st.caption(credito(fotos[0]))      # créditos da foto que está na capa
     if len(fotos) > 1:

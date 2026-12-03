@@ -27,6 +27,7 @@ from app.services.reviews_service import (  # noqa: E402
     avaliacoes_do_utilizador,
     guardar_interesses,
     guardar_review,
+    melhores_avaliados,
     preferencia_interesses,
     resumo_avaliacoes_poi,
     review_do_utilizador,
@@ -78,7 +79,9 @@ PAGINA_PERFIL = ":material/person: Perfil"
 
 # Página Explorar: POI cuja foto aparece na capa e POIs da secção "Imperdíveis"
 POI_CAPA = 14                    # Torre de Belém
-DESTAQUES = [449, 497, 24, 39]   # Torre dos Clérigos, Pena, Bom Jesus, Castelo de Guimarães
+DESTAQUES = [449, 497, 24, 39]   # só usados se o MongoDB não estiver disponível
+NUM_IMPERDIVEIS = 4              # Imperdíveis: os locais com melhor média
+MIN_AVALIACOES = 20              # média só conta a partir de 20 avaliações
 
 # Página de um local: raio da secção "Perto daqui" (consulta geográfica no MongoDB)
 RAIO_PERTO_M = 2000
@@ -127,6 +130,32 @@ def nome_utilizador(user_id: int) -> str:
     mysql_repo = get_mysql()
     u = mysql_repo.obter_utilizador(user_id) if mysql_repo else None
     return u["nome"] if u else f"Utilizador {user_id}"
+
+@st.cache_data(ttl=600, show_spinner=False)
+def imperdiveis() -> list[dict]:
+    """Imperdíveis: os locais com melhor média de avaliações (MongoDB), variando a cidade
+    e a categoria (no máximo um de cada).
+    A média vem do resumo guardado em cada POI (rating_summary), sem percorrer as reviews.
+    Sem MongoDB, usa a lista fixa DESTAQUES. (Guardado 10 minutos.)"""
+    melhores, disponivel = melhores_avaliados(min_avaliacoes=MIN_AVALIACOES, limite=60)
+    mysql_repo = get_mysql()
+    if disponivel and melhores and mysql_repo:
+        media = {m["poi_id"]: m["rating_summary"]["average"] for m in melhores}
+        detalhes = {p["id"]: p for p in mysql_repo.obter_pois_por_ids(list(media))}
+        escolhidos, cidades, categorias = [], set(), set()
+        for m in melhores:                      # já vêm da melhor para a pior média
+            p = detalhes.get(m["poi_id"])
+            if p and p["destino"] not in cidades and p["categoria"] not in categorias:
+                cidades.add(p["destino"])
+                categorias.add(p["categoria"])
+                escolhidos.append({**p, "cidade": p["destino"], "origem": "mysql",
+                                   "media": media[p["id"]]})
+            if len(escolhidos) == NUM_IMPERDIVEIS:
+                break
+        if escolhidos:
+            return escolhidos
+    return [p for p in (obter_poi(i) for i in DESTAQUES) if p]
+
 
 
 @st.cache_data(ttl=600, show_spinner=False)
@@ -372,15 +401,13 @@ def pagina_pesquisa() -> None:
                 html(mosaico_categoria(c))
                 st.button(c, key=f"cat-{i}", on_click=escolher_categoria, args=(c,))
 
-    titulo_seccao("Imperdíveis", "Alguns dos locais mais conhecidos")
-    colunas = st.columns(len(DESTAQUES))
-    for coluna, poi_id in zip(colunas, DESTAQUES):
-        p = poi_fixo(poi_id)
-        if not p:
-            continue
-        with coluna, st.container(key=f"clicavel-dest-{poi_id}"):
+    titulo_seccao("Imperdíveis", "Os locais mais bem avaliados pelos visitantes")
+    destaques = imperdiveis()
+    colunas = st.columns(NUM_IMPERDIVEIS)
+    for coluna, p in zip(colunas, destaques):
+        with coluna, st.container(key=f"clicavel-dest-{p['id']}"):
             html(destaque_poi(p))
-            st.button("Abrir", key=f"dest-{poi_id}", on_click=abrir_poi, args=(poi_id,))
+            st.button("Abrir", key=f"dest-{p['id']}", on_click=abrir_poi, args=(p["id"],))
 
 
 def na_cidade(cidade: str) -> str:
