@@ -11,10 +11,10 @@ Plataforma de turismo em Python que integra três paradigmas de persistência: r
 |---|---|---|
 | Relacional | MySQL (servidor do DEI) | Decidido |
 | NoSQL | MongoDB (Atlas) | Decidido |
-| Vetorial | Qdrant (Docker) | Decidido |
+| Vetorial | Qdrant (Docker, servidor do DEI) | Decidido |
 | Embeddings | `intfloat/multilingual-e5-small` (384 dimensões) | Decidido |
 | Aplicação | Python | Decidido |
-| Frontend | A definir (prova de conceito) | Por decidir |
+| Frontend | Streamlit (mapas com folium e pydeck) | Decidido |
 
 ## Membros
 
@@ -41,6 +41,8 @@ sql/                Esquema MySQL (schema.sql)
 benchmarks/         Experiências e cenários de análise de índices (resultados em benchmarks/resultados/)
 docs/parte1/        Parte I: modelos de dados, arquitetura e justificações
 docs/relatorio/     Relatório final (um ficheiro .md por secção, gerado em Word)
+scripts/            Verificações (ligação ao MongoDB)
+tests/              Testes de integração
 ```
 
 ## Documentação: os três README
@@ -57,11 +59,11 @@ docs/relatorio/     Relatório final (um ficheiro .md por secção, gerado em Wo
 
 1. Copiar `.env.example` para `.env` e preencher as credenciais (o `.env` nunca vai para o repositório). As passwords do MySQL e do MongoDB Atlas pedem-se ao grupo.
 2. Instalar dependências: `pip install -r requirements.txt`
-3. Arrancar o Qdrant (Docker). Da primeira vez:
+3. Qdrant: o grupo usa um servidor no DEI. No `.env`: `VECTOR_HOST=vs-gate.dei.isep.ipp.pt`, `VECTOR_PORT=10466`, `VECTOR_HTTPS=true` e `VECTOR_API_KEY` (pede-se à Inês). Alternativa local:
    ```
    docker run -d --name qdrant -p 6333:6333 -v qdrant_storage:/qdrant/storage qdrant/qdrant:v1.20.0
    ```
-   Das vezes seguintes basta `docker start qdrant`.
+   com `VECTOR_HOST=localhost`, `VECTOR_PORT=6333` e `VECTOR_HTTPS=false`. Das vezes seguintes basta `docker start qdrant`.
 4. Criar o esquema MySQL (uma vez): o servidor MySQL do DEI tem de estar ligado (`RUNNING`, com acesso externo). Correr `sql/schema.sql` na base `smart_tourism` com o utilizador `tourism_app` (por exemplo, no DBeaver: abrir o ficheiro e executar com Alt+X).
 5. Carregar os dados no MySQL (apaga e recarrega a base: 585 POIs, 2000 utilizadores e ~30 000 favoritos sintéticos):
    ```
@@ -77,7 +79,7 @@ docs/relatorio/     Relatório final (um ficheiro .md por secção, gerado em Wo
    python -m data.generate_mongo_data --sync-pois
    ```
    `--reset` apaga e recria as collections; usa-o apenas numa base de desenvolvimento/testes. `--database <nome>` seleciona uma base diferente.
-7. Indexar os POIs no Qdrant: `python -m app.services.poi_indexing --recriar --maior`
+7. Indexar os 585 POIs no Qdrant (só é preciso numa base vazia ou depois de mudar o modelo, porque `--recriar` apaga a coleção partilhada): `python -m app.services.poi_indexing --recriar`
 8. Arrancar a aplicação: `streamlit run app/ui/inicio.py`
 
 **Análise de índices (MySQL):**
@@ -94,6 +96,12 @@ Testes e benchmarks do MongoDB:
   `python -m unittest tests.test_mongodb_repository -v`
 - Análise de índices: `python -m benchmarks.mongodb_indices --database smart_tourism_bench`
 - Explicação detalhada das alterações e do fluxo NoSQL: [guia de implementação](docs/parte1/guia_implementacao_nosql.md).
+
+**Análise de índices (Qdrant)** (cria duas coleções de 50 000 pontos; de preferência num Qdrant local):
+```
+python -m benchmarks.qdrant_indices_preparar
+python -m benchmarks.qdrant_indices_medir
+```
 
 ## Fluxo de trabalho
 

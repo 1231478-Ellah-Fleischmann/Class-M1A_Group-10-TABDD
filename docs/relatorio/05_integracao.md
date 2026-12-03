@@ -5,6 +5,7 @@
 ## Arquitetura da aplicação
 
 O frontend Streamlit chama serviços Python; estes coordenam as consultas e escritas, sem ligação direta entre as bases.
+![Arquitetura da aplicação](img/arquitetura.png)
 
 | Sistema | Fonte de verdade / papel |
 |---|---|
@@ -17,8 +18,11 @@ O identificador `poi.id` (MySQL) é reutilizado como `poi_id` no MongoDB e como 
 ## Funcionalidades que integram várias bases
 
 1. **Pesquisa semântica:** o texto é convertido num embedding; Qdrant devolve ids de POIs, MySQL devolve os detalhes estruturados e MongoDB regista a pesquisa do utilizador. O resumo das avaliações é consultado na página de detalhe.
+![Fluxo da pesquisa semântica](img/fluxo_pesquisa.png)
 2. **Página de POI:** MySQL fornece nome, destino, categoria e descrição; MongoDB fornece localização, média/contagem de ratings e as reviews recentes. A collection `reviews` mantém cada rating e o comentário completo. Qdrant fornece locais semanticamente semelhantes.
+![Fluxo da página do POI](img/fluxo_poi.png)
 3. **Recomendações:** favoritos vêm do MySQL; interesses, avaliações e visitas anteriores vêm do MongoDB; Qdrant recomenda POIs com base em exemplos positivos/negativos e exclui locais já vistos. Se não houver favoritos ou ratings, os interesses servem para o cold start.
+![Fluxo das recomendações](img/fluxo_recomendacoes.png)
 4. **Mapa e proximidade:** o mapa obtém coordenadas GeoJSON de MongoDB e detalhes de apresentação do MySQL; o repositório também disponibiliza pesquisa por proximidade com o índice `2dsphere`. O dataset local só é usado como fallback quando MongoDB não está disponível.
 5. **Perfil:** MySQL fornece a conta/favoritos; MongoDB fornece interesses editáveis, histórico e avaliações escritas pelo utilizador.
 
