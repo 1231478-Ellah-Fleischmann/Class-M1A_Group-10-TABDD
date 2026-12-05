@@ -18,7 +18,12 @@ git diff parte1-feedback..main -- docs/parte1
 - Quando entra um comentário novo, ele deve ser acrescentado ao documento do POI; se o limite (5) já tiver sido atingido, sai o mais antigo e entra o novo.
 - Justificar o modelo com os padrões de desenho: cardinalidade das relações, Subset, Computed e Polymorphic (um POI pode ter avaliações e comentários dos turistas).
 
-<!-- MySQL e Qdrant: acrescentar aqui o feedback recebido para cada base. -->
+**Qdrant.**
+
+- A professora concordou com a abordagem da parte vetorial (modelo de embeddings, coleção `pois` com payload para filtros e o Qdrant como cópia derivada dos POIs) e deixou ao grupo a decisão sobre as questões em aberto da secção 5.
+- Por isso mantivemos as opções propostas: payload com os nomes da cidade e da categoria, para filtrar sem converter nomes em ids; sincronização feita pelos serviços (`upsert`/`delete`), com reindexação completa em caso de divergência; avaliação da pesquisa com os 50 casos de teste; e, na análise de índices, a comparação com e sem índice de payload e entre HNSW e pesquisa exata.
+
+<!-- MySQL: acrescentar aqui o feedback recebido. -->
 
 ## Alterações realizadas
 
