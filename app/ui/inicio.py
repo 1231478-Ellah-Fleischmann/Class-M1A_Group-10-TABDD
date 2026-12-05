@@ -440,14 +440,15 @@ def formulario_avaliacao(poi_id: int, utilizador: dict | None) -> None:
             nota = st.feedback("stars", key=f"estrelas-{poi_id}",
                                default=minha["rating"] - 1 if minha and minha.get("rating")
                                else None)
-            texto = st.text_area("Comentário", value=minha.get("text", "") if minha else "",
+            texto = st.text_area("Comentário (opcional)",
+                                 value=minha.get("text", "") if minha else "",
                                  max_chars=5000, placeholder="Conta como foi a tua visita...")
             if st.form_submit_button("Guardar avaliação", type="primary", icon=":material/send:"):
                 if nota is None:
                     st.error("Escolhe de 1 a 5 estrelas.")
-                elif not texto.strip():
-                    st.error("Escreve um comentário antes de guardar.")
                 else:
+                    # Sem comentário fica só a avaliação (estrelas): conta para a média,
+                    # mas não aparece na lista de comentários (Polymorphic, ver nosql_cm.md)
                     erro = guardar_review(utilizador["id"], poi_id, nota + 1, texto.strip())
                     if erro:
                         st.error(erro)
@@ -482,7 +483,7 @@ def seccao_avaliacoes(poi_id: int, utilizador: dict | None) -> None:
         if total > len(recentes):
             with st.expander(f"Ver todos os comentários ({total})", icon=":material/forum:"):
                 # Os mais antigos só existem na coleção reviews
-                todos, _ = reviews_do_poi(poi_id, limit=50)
+                todos, _ = reviews_do_poi(poi_id, limit=50)   # só as que têm comentário
                 for r in todos[len(recentes):]:
                     html(comentario(r, nome_utilizador(r["user_id"])))
 
@@ -801,7 +802,8 @@ def pagina_perfil(utilizador: dict | None) -> None:
                         st.markdown(f"**{nome}**")
                         html(estrelas(avaliacao.get("rating")))
                         st.caption(f"Avaliado a {avaliacao['created_at']:%d/%m/%Y}")
-                        st.write(avaliacao["text"])
+                        if avaliacao.get("text"):   # avaliações só com estrelas não têm texto
+                            st.write(avaliacao["text"])
                     with col_botao:
                         st.button("Abrir", key=f"aval-{i}-{avaliacao['poi_id']}",
                                   on_click=abrir_poi, args=(avaliacao["poi_id"],),

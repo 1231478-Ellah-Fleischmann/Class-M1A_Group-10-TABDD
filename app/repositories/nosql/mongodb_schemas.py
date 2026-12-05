@@ -63,7 +63,8 @@ USER_INTERACTIONS_SCHEMA = {
 REVIEWS_SCHEMA = {
     "bsonType": "object",
     "required": [
-        "user_id", "poi_id", "rating", "text", "created_at", "updated_at",
+        # "text" não é obrigatório: Polymorphic (só estrelas, ou estrelas e comentário)
+        "user_id", "poi_id", "rating", "created_at", "updated_at",
         "replies", "reply_count",
     ],
     "properties": {

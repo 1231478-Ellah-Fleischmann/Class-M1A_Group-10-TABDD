@@ -178,7 +178,7 @@ Esta collection guarda o texto das reviews que os utilizadores escrevem sobre os
 | `poi_id` | Inteiro de 64 bits | POI avaliado (referência lógica a `poi.id`) |
 | `rating` | Inteiro entre 1 e 5 | Classificação numérica do autor |
 | `title` | String / null | Título opcional |
-| `text` | String | Texto da review (1 a 5000 caracteres) |
+| `text` | String (opcional) | Comentário (1 a 5000 caracteres). Não existe nas avaliações só com estrelas |
 | `tags` | Array de Strings | Etiquetas livres (`vista`, `família`, ...) |
 | `language` | String | Idioma do texto |
 | `replies` | Array de documentos | Respostas embutidas: `{user_id, text, created_at}` (máximo 50) |
@@ -226,7 +226,10 @@ Cada utilizador escreve no máximo uma review por POI (índice único `(user_id,
 
 **Referencing e GeoJSON.** `user_id` e `poi_id` mantêm referências lógicas aos ids canónicos do MySQL. Os dados estruturados do POI continuam no MySQL, mas as coordenadas são guardadas na collection `pois` como GeoJSON, conforme a decisão após o feedback.
 
-**Polymorphic pattern.** Todos os eventos partilham os mesmos campos de topo (`user_id`, `event_type`, `timestamp`), que são os indexados, e diferem apenas no `context`. Uma só collection guarda tipos de evento diferentes sem precisar de uma tabela por tipo.
+**Polymorphic pattern.** É usado em duas collections:
+
+- `reviews`: um turista pode dar só estrelas ou dar estrelas e escrever um comentário. As duas formas ficam na mesma collection: todas têm `user_id`, `poi_id`, `rating` e datas, e só as que têm comentário têm o campo `text`. As avaliações só com estrelas contam para a média do POI (`rating_summary`), mas não entram nos comentários (`recent_reviews`, `review_count`, "Ver todos"), que filtram por `{text: {$type: "string"}}`. Assim não é preciso uma collection para ratings e outra para comentários, e a regra "uma avaliação por utilizador e POI" é garantida por um só índice único.
+- `user_interactions`: todos os eventos partilham os campos de topo (`user_id`, `event_type`, `timestamp`), que são os indexados, e diferem apenas no `context`. Uma só collection guarda tipos de evento diferentes sem precisar de uma tabela por tipo.
 
 **Bounded array (limite ao embedding).** As respostas a uma review são embutidas, mas limitadas a 50 (`reply_count` no filtro do `update` e `maxItems` no validador). Sem limite, um documento muito popular poderia crescer até aos 16 MB do BSON.
 
@@ -423,4 +426,4 @@ A escolha do MongoDB foi motivada pela adequação do modelo documental aos dado
 
 ## 8. Conclusão
 
-O MongoDB guarda perfis, histórico, ratings e reviews semiestruturadas, bem como localizações GeoJSON e resumos de POIs. Os padrões Embedding, Referencing, Polymorphic e Subset, com limites ao crescimento dos documentos e validação de esquema, equilibram flexibilidade e eficiência. Através do backend Python, estes dados alimentam a pesquisa, a página do POI, a pesquisa geoespacial e as recomendações, em conjunto com o MySQL e o Qdrant.
+O MongoDB guarda perfis, histórico, ratings e reviews semiestruturadas, bem como localizações GeoJSON e resumos de POIs. Os padrões Embedding, Referencing, Polymorphic, Subset e Computed, escolhidos a partir da cardinalidade de cada relação, com limites ao crescimento dos documentos e validação de esquema, equilibram flexibilidade e eficiência. Através do backend Python, estes dados alimentam a pesquisa, a página do POI, a pesquisa geoespacial e as recomendações, em conjunto com o MySQL e o Qdrant.

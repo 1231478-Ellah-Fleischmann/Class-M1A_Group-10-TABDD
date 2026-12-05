@@ -45,7 +45,7 @@ Os favoritos e os dados estruturados dos POIs ficam no MySQL. Ratings, comentár
 |---|---|---|
 | `user_id`, `poi_id` | Long | Autor e POI (par único) |
 | `rating` | Inteiro 1–5 | Classificação dada pelo autor |
-| `title`, `text` | String | Título opcional e texto (1 a 5000 caracteres) |
+| `title`, `text` | String | Título e comentário, ambos opcionais (1 a 5000 caracteres); sem `text` é uma avaliação só com estrelas |
 | `tags` | Array de Strings | Etiquetas livres |
 | `language` | String | Idioma |
 | `replies` | Array de `{user_id, text, created_at}` | Respostas embutidas, no máximo 50 |
@@ -71,7 +71,7 @@ Os favoritos e os dados estruturados dos POIs ficam no MySQL. Ratings, comentár
 | `context` com conteúdo variável | Polymorphic pattern: campos comuns e indexados no topo, campos específicos do tipo em `context` |
 | Respostas embutidas na review, com limite de 50 | São sempre lidas com a review; o limite evita documentos a crescer sem controlo |
 | `interests` com os nomes das categorias do MySQL | O mesmo vocabulário do payload do Qdrant, para o cold start das recomendações funcionar sem tradução |
-| Ratings e texto juntos em `reviews` | São lidos e escritos juntos; o índice único garante uma avaliação por utilizador/POI e o resumo é pré-calculado em `pois` |
+| Ratings e texto juntos em `reviews`, com texto opcional | Polymorphic: só estrelas ou estrelas e comentário na mesma collection; o índice único garante uma avaliação por utilizador/POI e o resumo é pré-calculado em `pois` |
 | Subset de cinco reviews em `pois` | A página do POI mostra os 5 comentários mais recentes com uma só leitura; o texto completo de todas as reviews fica em `reviews` |
 | Média e contagens pré-calculadas em `pois` | São lidas em cada página e na lista "Imperdíveis"; atualizá-las com `$inc` em cada review é mais barato do que agregar as reviews em cada leitura |
 | Coordenadas GeoJSON em `pois` | Ativa consultas geoespaciais com `2dsphere`; longitude vem antes da latitude |
@@ -82,7 +82,7 @@ Os favoritos e os dados estruturados dos POIs ficam no MySQL. Ratings, comentár
 
 - **Embedding:** arrays de interesses e de atividades, documento `context`, respostas das reviews.
 - **Referencing:** `user_id` e `poi_id` usam os ids canónicos do MySQL.
-- **Polymorphic:** vários tipos de evento na mesma collection.
+- **Polymorphic:** em `reviews`, avaliações só com estrelas e avaliações com comentário na mesma collection (as primeiras contam para a média, mas não aparecem como comentários); em `user_interactions`, vários tipos de evento com `context` diferente.
 - **Bounded array:** limite de 50 respostas por review.
 - **Subset:** as cinco reviews mais recentes ficam copiadas no documento do POI. Uma review nova entra com `$push` + `$position: 0` + `$slice: 5`: se já houver cinco, a mais antiga sai. As restantes ficam só em `reviews`.
 - **Computed:** `rating_summary` (média, soma, contagem) e `review_count` atualizados com `$inc` a cada review nova; a média é recalculada no servidor a partir da soma e da contagem.
@@ -117,7 +117,7 @@ Os índices compostos seguem a regra ESR (Equality, Sort, Range), para que a ord
 - `app/services/localizacao_service.py`: leitura de coordenadas MongoDB (com fallback local para o dataset).
 - `data/generate_mongo_data.py`: gerador de dados sintéticos (2 000 perfis, 320 000 eventos e 20 000 reviews por omissão); também carrega localizações GeoJSON.
 - `benchmarks/mongodb_indices.py`: cenário de análise de índices.
-- `tests/test_mongodb_repository.py`: 20 testes de integração, numa base de dados de teste própria (incluem o corte do subset a 5 reviews e a atualização incremental da média).
+- `tests/test_mongodb_repository.py`: 21 testes de integração, numa base de dados de teste própria (incluem o corte do subset a 5 reviews e a atualização incremental da média).
 
 A ligação usa as variáveis `MONGODB_URI` e `MONGODB_DATABASE` (ver `.env.example`).
 

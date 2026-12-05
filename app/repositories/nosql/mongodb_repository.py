@@ -41,6 +41,10 @@ POIS = "pois"
 IX_INTERACTIONS_USER_TS = "user_id_1_timestamp_-1"
 IX_INTERACTIONS_TYPE_TS = "event_type_1_timestamp_-1"
 
+# Padrão Polymorphic em reviews: uma avaliação pode ter só estrelas (sem "text")
+# ou estrelas e comentário. Só as que têm comentário contam como comentários do POI.
+WITH_TEXT = {"text": {"$type": "string"}}
+
 
 def _utcnow() -> datetime:
     return datetime.now(timezone.utc)
@@ -430,7 +434,7 @@ class MongoDBRepository:
         )
         recent = list(
             self._reviews.find(
-                {"poi_id": poi_id},
+                {"poi_id": poi_id, **WITH_TEXT},
                 {"_id": 1, "user_id": 1, "rating": 1, "text": 1, "created_at": 1},
             )
             .sort("created_at", DESCENDING)
@@ -442,7 +446,7 @@ class MongoDBRepository:
             {
                 "$set": {
                     "rating_summary": summary,
-                    "review_count": self._reviews.count_documents({"poi_id": poi_id}),
+                    "review_count": self._reviews.count_documents({"poi_id": poi_id, **WITH_TEXT}),
                     "recent_reviews": recent_reviews,
                     "updated_at": _utcnow(),
                 },
@@ -464,7 +468,10 @@ class MongoDBRepository:
                     {
                         "$group": {
                             "_id": "$poi_id",
-                            "review_count": {"$sum": 1},
+                            # review_count = número de comentários (reviews com texto)
+                            "review_count": {
+                                "$sum": {"$cond": [{"$eq": [{"$type": "$text"}, "string"]}, 1, 0]}
+                            },
                             "average": {"$avg": "$rating"},
                             "rating_sum": {"$sum": "$rating"},
                             "rating_count": {
@@ -479,7 +486,7 @@ class MongoDBRepository:
             doc["_id"]: doc["recent_reviews"]
             for doc in self._reviews.aggregate(
                 [
-                    {"$match": match},
+                    {"$match": {**match, **WITH_TEXT}},
                     {"$sort": {"created_at": DESCENDING}},
                     {
                         "$group": {
@@ -536,25 +543,27 @@ class MongoDBRepository:
         self,
         user_id: int,
         poi_id: int,
-        text: str,
+        text: str | None,
         rating: int,
         title: str | None = None,
         tags: list[str] | None = None,
         language: str = "pt",
     ) -> str:
         """
-        Cria a review de um utilizador para um POI e devolve o seu id.
-        Lança pymongo.errors.DuplicateKeyError se o utilizador já tiver review desse POI.
+        Cria a avaliação de um utilizador para um POI e devolve o seu id.
+        Polymorphic: com `text` vazio ou None fica só a avaliação (estrelas), sem o campo text.
+        Lança pymongo.errors.DuplicateKeyError se o utilizador já tiver avaliado esse POI.
         """
         if type(rating) is not int or not 1 <= rating <= 5:
             raise ValueError("rating tem de ser um número inteiro entre 1 e 5.")
+        text = (text or "").strip() or None
         now = _utcnow()
         doc = {
             "user_id": user_id,
             "poi_id": poi_id,
             "rating": rating,
             "title": title,
-            "text": text,
+            **({"text": text} if text else {}),
             "tags": tags or [],
             "language": language,
             "replies": [],
@@ -581,23 +590,21 @@ class MongoDBRepository:
         Documentos antigos sem rating_summary.sum (ou POIs sem documento) são reconstruídos
         a partir da collection reviews, que é a fonte de verdade.
         """
+        update: dict[str, Any] = {
+            "$inc": {"rating_summary.count": 1, "rating_summary.sum": review["rating"]},
+            "$set": {"updated_at": _utcnow()},
+        }
+        if review.get("text"):   # só as avaliações com comentário entram no subset
+            update["$push"] = {
+                "recent_reviews": {
+                    "$each": [self._recent_review_summary(review)],
+                    "$position": 0,
+                    "$slice": MAX_RECENT_REVIEWS,
+                }
+            }
+            update["$inc"]["review_count"] = 1
         result = self._pois.update_one(
-            {"poi_id": poi_id, "rating_summary.sum": {"$exists": True}},
-            {
-                "$push": {
-                    "recent_reviews": {
-                        "$each": [self._recent_review_summary(review)],
-                        "$position": 0,
-                        "$slice": MAX_RECENT_REVIEWS,
-                    }
-                },
-                "$inc": {
-                    "review_count": 1,
-                    "rating_summary.count": 1,
-                    "rating_summary.sum": review["rating"],
-                },
-                "$set": {"updated_at": _utcnow()},
-            },
+            {"poi_id": poi_id, "rating_summary.sum": {"$exists": True}}, update
         )
         if result.matched_count == 0:
             self._refresh_poi_review_summary(poi_id)
@@ -642,9 +649,11 @@ class MongoDBRepository:
         poi_id: int,
         limit: int = 10,
         before: datetime | None = None,
+        with_text: bool = False,
     ) -> list[dict[str, Any]]:
-        """Reviews de um POI, mais recentes primeiro (paginação por cursor em created_at)."""
-        query: dict[str, Any] = {"poi_id": poi_id}
+        """Reviews de um POI, mais recentes primeiro (paginação por cursor em created_at).
+        with_text=True devolve só as que têm comentário (as só com estrelas ficam de fora)."""
+        query: dict[str, Any] = {"poi_id": poi_id, **(WITH_TEXT if with_text else {})}
         if before is not None:
             query["created_at"] = {"$lt": before}
         cursor = self._reviews.find(query).sort("created_at", DESCENDING).limit(limit)
@@ -666,10 +675,15 @@ class MongoDBRepository:
         tags: list[str] | None = None,
         rating: int | None = None,
     ) -> bool:
-        """Só o autor pode editar (o filtro inclui user_id). Devolve False se não encontrou."""
+        """Só o autor pode editar (o filtro inclui user_id). Devolve False se não encontrou.
+        text=None mantém o comentário; text="" remove-o (fica só a avaliação com estrelas)."""
         changes: dict[str, Any] = {"updated_at": _utcnow()}
+        unset: dict[str, str] = {}
         if text is not None:
-            changes["text"] = text
+            if text.strip():
+                changes["text"] = text.strip()
+            else:
+                unset["text"] = ""
         if title is not None:
             changes["title"] = title
         if tags is not None:
@@ -679,7 +693,8 @@ class MongoDBRepository:
                 raise ValueError("rating tem de ser um número inteiro entre 1 e 5.")
             changes["rating"] = rating
         result = self._reviews.update_one(
-            {"_id": _to_object_id(review_id), "user_id": user_id}, {"$set": changes}
+            {"_id": _to_object_id(review_id), "user_id": user_id},
+            {"$set": changes, **({"$unset": unset} if unset else {})},
         )
         if result.matched_count == 1:
             review = self._reviews.find_one({"_id": _to_object_id(review_id)}, {"poi_id": 1})

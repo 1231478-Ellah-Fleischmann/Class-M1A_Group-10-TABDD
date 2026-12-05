@@ -30,10 +30,14 @@ class MongoDBRepositoryTest(unittest.TestCase):
         cls.repo = MongoDBRepository(database_name=TEST_DB, create_indexes=False)
         try:
             cls.repo.ensure_schema_validation()
-        except OperationFailure as erro:
-            # Sem o papel dbAdmin nesta base, o collMod é recusado; ficam os validadores
-            # que já lá estavam (os testes de validação falham se não houver nenhum).
-            print(f"\nAviso: validadores não atualizados em {TEST_DB}: {erro.details.get('errmsg')}")
+        except OperationFailure:
+            # Sem o papel dbAdmin nesta base, o collMod (alterar o validador de uma collection
+            # existente) é recusado. Como é a base de teste, recriam-se as collections:
+            # criar uma collection com validador só precisa de permissões de escrita.
+            for coll in (cls.repo._profiles, cls.repo._interactions,
+                         cls.repo._reviews, cls.repo._pois):
+                coll.drop()
+            cls.repo.ensure_schema_validation()
         cls.repo.ensure_indexes()
 
     @classmethod
@@ -248,6 +252,32 @@ class MongoDBRepositoryTest(unittest.TestCase):
         self.repo.create_review(322, 401, "outra", rating=5)   # agora já pelo caminho $inc
         self.assertEqual(self.repo.get_poi_review_summary(401)["rating_summary"],
                          {"average": 4.0, "count": 3, "sum": 12})
+
+    def test_rating_only_review_is_polymorphic(self):
+        """Polymorphic: avaliação só com estrelas (sem text) conta na média, não nos comentários."""
+        self.repo.create_review(330, 410, "Muito bonito", rating=5)
+        rid = self.repo.create_review(331, 410, None, rating=3)          # só estrelas
+        self.repo.create_review(332, 410, "   ", rating=4)               # texto vazio = só estrelas
+
+        doc = self.repo._reviews.find_one({"user_id": 331})
+        self.assertNotIn("text", doc)
+        poi = self.repo.get_poi_review_summary(410)
+        self.assertEqual(poi["rating_summary"], {"average": 4.0, "count": 3, "sum": 12})
+        self.assertEqual(poi["review_count"], 1)                            # 1 comentário
+        self.assertEqual([r["text"] for r in poi["recent_reviews"]], ["Muito bonito"])
+        self.assertEqual(len(self.repo.get_reviews_for_poi(410, with_text=True)), 1)
+        self.assertEqual(len(self.repo.get_reviews_for_poi(410)), 3)
+
+        # acrescentar um comentário a uma avaliação só com estrelas
+        self.assertTrue(self.repo.update_review(rid, 331, text="Afinal gostei"))
+        poi = self.repo.get_poi_review_summary(410)
+        self.assertEqual(poi["review_count"], 2)
+        self.assertIn("Afinal gostei", [r["text"] for r in poi["recent_reviews"]])
+
+        # apagar o comentário (text="") volta a deixar só as estrelas
+        self.assertTrue(self.repo.update_review(rid, 331, text=""))
+        self.assertNotIn("text", self.repo._reviews.find_one({"user_id": 331}))
+        self.assertEqual(self.repo.get_poi_review_summary(410)["review_count"], 1)
 
     def test_invalid_review_rating(self):
         with self.assertRaises(ValueError):
