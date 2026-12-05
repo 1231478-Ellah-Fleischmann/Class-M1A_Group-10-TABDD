@@ -13,7 +13,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 
 from dotenv import load_dotenv
-from pymongo.errors import DuplicateKeyError, WriteError
+from pymongo.errors import DuplicateKeyError, OperationFailure, WriteError
 
 from app.repositories.nosql.mongodb_repository import MAX_REPLIES, MongoDBRepository
 
@@ -28,7 +28,16 @@ class MongoDBRepositoryTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.repo = MongoDBRepository(database_name=TEST_DB, create_indexes=False)
-        cls.repo.ensure_schema_validation()
+        try:
+            cls.repo.ensure_schema_validation()
+        except OperationFailure:
+            # Sem o papel dbAdmin nesta base, o collMod (alterar o validador de uma collection
+            # existente) é recusado. Como é a base de teste, recriam-se as collections:
+            # criar uma collection com validador só precisa de permissões de escrita.
+            for coll in (cls.repo._profiles, cls.repo._interactions,
+                         cls.repo._reviews, cls.repo._pois):
+                coll.drop()
+            cls.repo.ensure_schema_validation()
         cls.repo.ensure_indexes()
 
     @classmethod
@@ -189,23 +198,86 @@ class MongoDBRepositoryTest(unittest.TestCase):
             )
 
         summary = self.repo.get_poi_review_summary(200)
-        self.assertEqual(summary["rating_summary"], {"average": 3.33, "count": 6})
+        self.assertEqual(summary["rating_summary"], {"average": 3.33, "count": 6, "sum": 20})
         self.assertEqual(summary["review_count"], 6)
         self.assertEqual(len(summary["recent_reviews"]), 5)
 
         self.assertTrue(self.repo.update_review(review_ids[0], 100, rating=5))
         summary = self.repo.get_poi_review_summary(200)
-        self.assertEqual(summary["rating_summary"], {"average": 4.0, "count": 6})
+        self.assertEqual(summary["rating_summary"], {"average": 4.0, "count": 6, "sum": 24})
 
         self.assertTrue(self.repo.delete_review(review_ids[0], 100))
         summary = self.repo.get_poi_review_summary(200)
-        self.assertEqual(summary["rating_summary"], {"average": 3.8, "count": 5})
+        self.assertEqual(summary["rating_summary"], {"average": 3.8, "count": 5, "sum": 19})
         self.assertEqual(summary["review_count"], 5)
 
         self.repo.upsert_poi_location(200, -8.61, 41.15)
         self.assertEqual(self.repo.get_poi_coordinates([200]), {200: (41.15, -8.61)})
         self.assertEqual(self.repo.find_pois_nearby(-8.61, 41.15)[0]["poi_id"], 200)
         self.assertEqual(self.repo.get_poi_review_summary(200)["rating_summary"], summary["rating_summary"])
+
+    def test_subset_keeps_only_five_newest_reviews(self):
+        """Padrão Subset: ao entrar a 6.ª review, a mais antiga sai de recent_reviews ($slice)."""
+        base = datetime.now(timezone.utc)
+        ids = [self.repo.create_review(300 + i, 400, f"review {i}", rating=(i % 5) + 1)
+               for i in range(7)]
+        poi = self.repo._pois.find_one({"poi_id": 400})
+        recent_ids = [r["review_id"] for r in poi["recent_reviews"]]
+        self.assertEqual(recent_ids, list(reversed(ids))[:5])   # 5 mais recentes, por ordem
+        self.assertNotIn(ids[0], recent_ids)                      # as 2 mais antigas saíram
+        self.assertNotIn(ids[1], recent_ids)
+        # Padrão Computed: contagens e média mantidas com $inc, sem reler reviews
+        self.assertEqual(poi["review_count"], 7)
+        # notas 1, 2, 3, 4, 5, 1, 2 -> soma 18, média 18 / 7 = 2.57
+        self.assertEqual(poi["rating_summary"], {"average": 2.57, "count": 7, "sum": 18})
+        self.assertLessEqual(poi["recent_reviews"][0]["created_at"] - base, timedelta(minutes=5))
+        # o histórico completo continua na collection reviews
+        self.assertEqual(self.repo.count_reviews_for_poi(400), 7)
+
+    def test_legacy_poi_without_sum_is_rebuilt_on_new_review(self):
+        """Documentos antigos sem rating_summary.sum são reconstruídos a partir de reviews."""
+        self.repo._pois.insert_one({"poi_id": 401, "rating_summary": {"average": None, "count": 0},
+                                    "review_count": 0, "recent_reviews": []})
+        self.repo._reviews.insert_one({
+            "user_id": 320, "poi_id": 401, "rating": 2, "title": None, "text": "antiga",
+            "tags": [], "language": "pt", "replies": [], "reply_count": 0,
+            "created_at": datetime.now(timezone.utc) - timedelta(days=1),
+            "updated_at": datetime.now(timezone.utc) - timedelta(days=1),
+        })
+        self.repo.create_review(321, 401, "nova", rating=5)
+        poi = self.repo.get_poi_review_summary(401)
+        self.assertEqual(poi["rating_summary"], {"average": 3.5, "count": 2, "sum": 7})
+        self.assertEqual([r["text"] for r in poi["recent_reviews"]], ["nova", "antiga"])
+
+        self.repo.create_review(322, 401, "outra", rating=5)   # agora já pelo caminho $inc
+        self.assertEqual(self.repo.get_poi_review_summary(401)["rating_summary"],
+                         {"average": 4.0, "count": 3, "sum": 12})
+
+    def test_rating_only_review_is_polymorphic(self):
+        """Polymorphic: avaliação só com estrelas (sem text) conta na média, não nos comentários."""
+        self.repo.create_review(330, 410, "Muito bonito", rating=5)
+        rid = self.repo.create_review(331, 410, None, rating=3)          # só estrelas
+        self.repo.create_review(332, 410, "   ", rating=4)               # texto vazio = só estrelas
+
+        doc = self.repo._reviews.find_one({"user_id": 331})
+        self.assertNotIn("text", doc)
+        poi = self.repo.get_poi_review_summary(410)
+        self.assertEqual(poi["rating_summary"], {"average": 4.0, "count": 3, "sum": 12})
+        self.assertEqual(poi["review_count"], 1)                            # 1 comentário
+        self.assertEqual([r["text"] for r in poi["recent_reviews"]], ["Muito bonito"])
+        self.assertEqual(len(self.repo.get_reviews_for_poi(410, with_text=True)), 1)
+        self.assertEqual(len(self.repo.get_reviews_for_poi(410)), 3)
+
+        # acrescentar um comentário a uma avaliação só com estrelas
+        self.assertTrue(self.repo.update_review(rid, 331, text="Afinal gostei"))
+        poi = self.repo.get_poi_review_summary(410)
+        self.assertEqual(poi["review_count"], 2)
+        self.assertIn("Afinal gostei", [r["text"] for r in poi["recent_reviews"]])
+
+        # apagar o comentário (text="") volta a deixar só as estrelas
+        self.assertTrue(self.repo.update_review(rid, 331, text=""))
+        self.assertNotIn("text", self.repo._reviews.find_one({"user_id": 331}))
+        self.assertEqual(self.repo.get_poi_review_summary(410)["review_count"], 1)
 
     def test_invalid_review_rating(self):
         with self.assertRaises(ValueError):
@@ -222,11 +294,11 @@ class MongoDBRepositoryTest(unittest.TestCase):
         self.assertEqual(self.repo.refresh_poi_review_summaries([211, 212]), 2)
         self.assertEqual(
             self.repo.get_poi_review_summary(211)["rating_summary"],
-            {"average": 4.0, "count": 2},
+            {"average": 4.0, "count": 2, "sum": 8},
         )
         self.assertEqual(
             self.repo.get_poi_review_summary(212)["rating_summary"],
-            {"average": None, "count": 0},
+            {"average": None, "count": 0, "sum": 0},
         )
 
     def test_replies_are_capped(self):

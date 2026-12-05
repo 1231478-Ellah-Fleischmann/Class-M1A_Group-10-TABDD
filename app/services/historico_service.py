@@ -55,6 +55,21 @@ def registar_visita(user_id: int, poi_id: int) -> None:
     except PyMongoError as erro:
         print("Aviso: não foi possível registar a visita:", erro)
 
+
+def registar_pesquisa(user_id: int, texto: str, poi_ids: list[int],
+                      cidade: str | None = None, categoria: str | None = None) -> None:
+    """Guarda no MongoDB a pesquisa em linguagem natural (evento "search"), com o texto,
+    os primeiros resultados e os filtros usados (se houver MongoDB)."""
+    mongo = get_mongo()
+    if not mongo:
+        return
+    filtros = {k: v for k, v in (("cidade", cidade), ("categoria", categoria)) if v}
+    try:
+        mongo.record_search(user_id, texto, result_poi_ids=poi_ids, filters=filtros or None)
+    except PyMongoError as erro:
+        print("Aviso: não foi possível registar a pesquisa:", erro)
+
+
 def _sem_fuso(data: datetime) -> datetime:
     """O MongoDB devolve datas com fuso (UTC) e o MySQL sem fuso.
     Passa tudo a 'sem fuso' (em UTC) para se poderem ordenar juntas."""
@@ -63,8 +78,8 @@ def _sem_fuso(data: datetime) -> datetime:
     return data
 
 def historico(user_id: int, limit: int = 30) -> tuple[list[dict], bool]:
-    """Atividade mais recente primeiro: [{"tipo", "quando", "poi"}].
-    Devolve também se o MongoDB foi usado."""
+    """Atividade mais recente primeiro: [{"tipo", "quando", "poi"}], ou, nas pesquisas,
+    [{"tipo": "search", "quando", "query"}]. Devolve também se o MongoDB foi usado."""
     eventos = []
 
     mysql_repo = get_mysql()
@@ -77,8 +92,12 @@ def historico(user_id: int, limit: int = 30) -> tuple[list[dict], bool]:
     if mongo:
         try:
             for e in mongo.get_recent_interactions(user_id, limit=limit):
-                poi_id = (e.get("context") or {}).get("poi_id")
-                if poi_id is not None:
+                contexto = e.get("context") or {}
+                poi_id = contexto.get("poi_id")
+                if e["event_type"] == "search" and contexto.get("query"):
+                    eventos.append({"tipo": "search", "quando": _sem_fuso(e["timestamp"]),
+                                    "query": contexto["query"], "poi_id": None})
+                elif poi_id is not None:
                     eventos.append({"tipo": e["event_type"], "quando": _sem_fuso(e["timestamp"]),
                                     "poi_id": int(poi_id)})
         except PyMongoError as erro:
@@ -89,9 +108,14 @@ def historico(user_id: int, limit: int = 30) -> tuple[list[dict], bool]:
     eventos = eventos[:limit]
 
     # Dados dos POIs (MySQL), uma só consulta para todos
-    ids = list({e["poi_id"] for e in eventos})
+    ids = list({e["poi_id"] for e in eventos if e["poi_id"] is not None})
     detalhes = ({p["id"]: {**p, "cidade": p["destino"], "origem": "mysql"}
-                 for p in mysql_repo.obter_pois_por_ids(ids)} if mysql_repo else {})
-    resultado = [{"tipo": e["tipo"], "quando": e["quando"], "poi": detalhes[e["poi_id"]]}
-                 for e in eventos if e["poi_id"] in detalhes]
+                 for p in mysql_repo.obter_pois_por_ids(ids)} if mysql_repo and ids else {})
+    resultado = []
+    for e in eventos:
+        if e["tipo"] == "search":
+            resultado.append({"tipo": "search", "quando": e["quando"], "query": e["query"]})
+        elif e["poi_id"] in detalhes:   # POIs apagados do MySQL são ignorados
+            resultado.append({"tipo": e["tipo"], "quando": e["quando"],
+                              "poi": detalhes[e["poi_id"]]})
     return resultado, mongo is not None

@@ -20,6 +20,9 @@ EVENT_TYPES = (
 # Limite de respostas embutidas numa review (evita documentos a crescer sem limite)
 MAX_REPLIES = 50
 
+# Padrão Subset: número de reviews recentes copiadas para o documento do POI
+MAX_RECENT_REVIEWS = 5
+
 _INT = {"bsonType": ["int", "long"]}
 _INT_POSITIVE = {"bsonType": ["int", "long"], "minimum": 1}
 _STRING_OR_NULL = {"bsonType": ["string", "null"]}
@@ -60,7 +63,8 @@ USER_INTERACTIONS_SCHEMA = {
 REVIEWS_SCHEMA = {
     "bsonType": "object",
     "required": [
-        "user_id", "poi_id", "rating", "text", "created_at", "updated_at",
+        # "text" não é obrigatório: Polymorphic (só estrelas, ou estrelas e comentário)
+        "user_id", "poi_id", "rating", "created_at", "updated_at",
         "replies", "reply_count",
     ],
     "properties": {
@@ -108,18 +112,22 @@ POIS_SCHEMA = {
                 },
             },
         },
+        # Padrão Computed: valores pré-calculados, atualizados a cada review
+        # (sum e count permitem atualizar a média com $inc, sem reler as reviews)
         "rating_summary": {
             "bsonType": "object",
             "required": ["average", "count"],
             "properties": {
                 "average": {"bsonType": ["double", "int", "long", "null"]},
                 "count": {**_INT, "minimum": 0},
+                "sum": {**_INT, "minimum": 0},
             },
         },
         "review_count": {**_INT, "minimum": 0},
+        # Padrão Subset: só as MAX_RECENT_REVIEWS mais recentes (o resto fica em reviews)
         "recent_reviews": {
             "bsonType": "array",
-            "maxItems": 5,
+            "maxItems": MAX_RECENT_REVIEWS,
             "items": {
                 "bsonType": "object",
                 "required": ["review_id", "user_id", "text", "created_at"],

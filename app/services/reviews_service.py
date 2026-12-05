@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from pymongo.errors import DuplicateKeyError, PyMongoError
+from pymongo.errors import DuplicateKeyError, PyMongoError, WriteError
 
 from app.services.historico_service import get_mongo
 
@@ -12,7 +12,7 @@ def reviews_do_poi(poi_id: int, limit: int = 5) -> tuple[list[dict[str, Any]], b
     if not mongo:
         return [], False
     try:
-        return mongo.get_reviews_for_poi(poi_id, limit=limit), True
+        return mongo.get_reviews_for_poi(poi_id, limit=limit, with_text=True), True
     except PyMongoError as erro:
         print("Aviso: não foi possível ler as reviews do MongoDB:", erro)
         return [], False
@@ -53,6 +53,13 @@ def guardar_review(
         return None
     except DuplicateKeyError:
         return "Já existe uma avaliação tua para este local. Atualiza a avaliação existente."
+    except WriteError as erro:
+        if erro.code == 121 and not text.strip():   # 121 = DocumentValidationFailure
+            print("Aviso: o validador de 'reviews' ainda exige texto; correr "
+                  "scripts/atualizar_validadores_mongodb.py")
+            return "Escreve também um comentário para guardar a avaliação."
+        print("Aviso: não foi possível guardar a avaliação no MongoDB:", erro)
+        return "Não foi possível guardar a avaliação. Tenta novamente mais tarde."
     except PyMongoError as erro:
         print("Aviso: não foi possível guardar a avaliação no MongoDB:", erro)
         return "Não foi possível guardar a avaliação. Tenta novamente mais tarde."

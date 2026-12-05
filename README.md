@@ -92,6 +92,7 @@ Os resultados ficam em `benchmarks/resultados/indices_mysql.csv` e o gráfico em
 Testes e benchmarks do MongoDB:
 
 - Ligação: `python scripts/check_mongodb_connection.py`
+- Atualizar os validadores $jsonSchema depois de mudar os esquemas (precisa de dbAdmin): `python scripts/atualizar_validadores_mongodb.py`
 - Testes de integração (removem os documentos da base no fim, sem apagar a base; define `MONGODB_TEST_DATABASE` para uma base temporária com permissões de escrita):
   `python -m unittest tests.test_mongodb_repository -v`
 - Análise de índices: `python -m benchmarks.mongodb_indices --database smart_tourism_bench`
