@@ -117,7 +117,7 @@ def sync_poi_locations(repo: MongoDBRepository, pois: list[dict]) -> int:
                 },
                 "$setOnInsert": {
                     "poi_id": poi["id"],
-                    "rating_summary": {"average": None, "count": 0},
+                    "rating_summary": {"average": None, "count": 0, "sum": 0},
                     "review_count": 0,
                     "recent_reviews": [],
                 },

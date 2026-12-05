@@ -24,6 +24,7 @@ from pymongo.errors import CollectionInvalid
 
 from app.repositories.nosql.mongodb_schemas import (
     EVENT_TYPES,
+    MAX_RECENT_REVIEWS,
     MAX_REPLIES,
     POIS_SCHEMA,
     REVIEWS_SCHEMA,
@@ -320,7 +321,7 @@ class MongoDBRepository:
                 },
                 "$setOnInsert": {
                     "poi_id": poi_id,
-                    "rating_summary": {"average": None, "count": 0},
+                    "rating_summary": {"average": None, "count": 0, "sum": 0},
                     "review_count": 0,
                     "recent_reviews": [],
                 },
@@ -399,6 +400,11 @@ class MongoDBRepository:
         return list(cursor)
 
     def _refresh_poi_review_summary(self, poi_id: int) -> None:
+        """
+        Reconstrói o resumo e o subset do POI a partir da collection reviews (fonte de verdade).
+        Usado quando uma review é editada ou apagada: se a apagada estava entre as 5 recentes,
+        é preciso ir buscar a 6.ª à collection reviews, o que o $slice não consegue fazer.
+        """
         ratings = list(
             self._reviews.aggregate(
                 [
@@ -406,7 +412,7 @@ class MongoDBRepository:
                     {
                         "$group": {
                             "_id": None,
-                            "average": {"$avg": "$rating"},
+                            "sum": {"$sum": "$rating"},
                             "count": {"$sum": 1},
                         }
                     },
@@ -414,9 +420,13 @@ class MongoDBRepository:
             )
         )
         summary = (
-            {"average": round(float(ratings[0]["average"]), 2), "count": ratings[0]["count"]}
+            {
+                "average": round(ratings[0]["sum"] / ratings[0]["count"], 2),
+                "count": ratings[0]["count"],
+                "sum": ratings[0]["sum"],
+            }
             if ratings
-            else {"average": None, "count": 0}
+            else {"average": None, "count": 0, "sum": 0}
         )
         recent = list(
             self._reviews.find(
@@ -424,18 +434,9 @@ class MongoDBRepository:
                 {"_id": 1, "user_id": 1, "rating": 1, "text": 1, "created_at": 1},
             )
             .sort("created_at", DESCENDING)
-            .limit(5)
+            .limit(MAX_RECENT_REVIEWS)
         )
-        recent_reviews = [
-            {
-                "review_id": str(doc["_id"]),
-                "user_id": doc["user_id"],
-                **({"rating": doc["rating"]} if "rating" in doc else {}),
-                "text": doc["text"][:280],
-                "created_at": doc["created_at"],
-            }
-            for doc in recent
-        ]
+        recent_reviews = [self._recent_review_summary(doc) for doc in recent]
         self._pois.update_one(
             {"poi_id": poi_id},
             {
@@ -465,6 +466,7 @@ class MongoDBRepository:
                             "_id": "$poi_id",
                             "review_count": {"$sum": 1},
                             "average": {"$avg": "$rating"},
+                            "rating_sum": {"$sum": "$rating"},
                             "rating_count": {
                                 "$sum": {"$cond": [{"$isNumber": "$rating"}, 1, 0]}
                             },
@@ -495,7 +497,7 @@ class MongoDBRepository:
                     },
                     {
                         "$project": {
-                            "recent_reviews": {"$slice": ["$recent_reviews", 5]}
+                            "recent_reviews": {"$slice": ["$recent_reviews", MAX_RECENT_REVIEWS]}
                         }
                     },
                 ]
@@ -514,6 +516,7 @@ class MongoDBRepository:
                             "rating_summary": {
                                 "average": round(float(average), 2) if average is not None else None,
                                 "count": summary.get("rating_count", 0),
+                                "sum": summary.get("rating_sum", 0),
                             },
                             "review_count": summary.get("review_count", 0),
                             "recent_reviews": recent_by_poi.get(poi_id, []),
@@ -560,9 +563,71 @@ class MongoDBRepository:
             "updated_at": now,
         }
         review_id = self._reviews.insert_one(doc).inserted_id
-        self._refresh_poi_review_summary(poi_id)
+        self._add_review_to_poi(poi_id, {"_id": review_id, **doc})
         self.record_interaction(user_id, "review", {"poi_id": poi_id, "review_id": str(review_id)})
         return str(review_id)
+
+    def _add_review_to_poi(self, poi_id: int, review: dict[str, Any]) -> None:
+        """
+        Atualiza o documento do POI quando entra uma review nova (padrões Subset e Computed).
+
+        1. $push com $position 0 + $slice: a review nova entra no início de recent_reviews e,
+           se já houver MAX_RECENT_REVIEWS, a mais antiga sai. O array nunca passa do limite.
+        2. $inc: soma, contagem de ratings e número de reviews pré-calculados (Computed),
+           sem reler a collection reviews.
+        3. A média é recalculada a partir de sum/count do próprio documento (update com pipeline),
+           por isso fica certa mesmo com duas reviews a entrar ao mesmo tempo.
+
+        Documentos antigos sem rating_summary.sum (ou POIs sem documento) são reconstruídos
+        a partir da collection reviews, que é a fonte de verdade.
+        """
+        result = self._pois.update_one(
+            {"poi_id": poi_id, "rating_summary.sum": {"$exists": True}},
+            {
+                "$push": {
+                    "recent_reviews": {
+                        "$each": [self._recent_review_summary(review)],
+                        "$position": 0,
+                        "$slice": MAX_RECENT_REVIEWS,
+                    }
+                },
+                "$inc": {
+                    "review_count": 1,
+                    "rating_summary.count": 1,
+                    "rating_summary.sum": review["rating"],
+                },
+                "$set": {"updated_at": _utcnow()},
+            },
+        )
+        if result.matched_count == 0:
+            self._refresh_poi_review_summary(poi_id)
+            return
+        self._pois.update_one(
+            {"poi_id": poi_id},
+            [
+                {
+                    "$set": {
+                        "rating_summary.average": {
+                            "$round": [
+                                {"$divide": ["$rating_summary.sum", "$rating_summary.count"]},
+                                2,
+                            ]
+                        }
+                    }
+                }
+            ],
+        )
+
+    @staticmethod
+    def _recent_review_summary(review: dict[str, Any]) -> dict[str, Any]:
+        """Cópia resumida de uma review para o array recent_reviews do POI."""
+        return {
+            "review_id": str(review["_id"]),
+            "user_id": review["user_id"],
+            **({"rating": review["rating"]} if isinstance(review.get("rating"), int) else {}),
+            "text": review["text"][:280],
+            "created_at": review["created_at"],
+        }
 
     def get_review(self, review_id: str | ObjectId) -> dict[str, Any] | None:
         doc = self._reviews.find_one({"_id": _to_object_id(review_id)})

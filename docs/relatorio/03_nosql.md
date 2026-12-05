@@ -52,7 +52,7 @@ Os favoritos e os dados estruturados dos POIs ficam no MySQL. Ratings, comentár
 | `reply_count` | Int | Número de respostas (impõe o limite) |
 | `created_at` / `updated_at` | Date | Criação e última edição |
 
-**Estrutura de `pois`:** `poi_id` único; `location` como GeoJSON `Point` (`[longitude, latitude]`); `rating_summary` com média e número de ratings; `review_count`; `recent_reviews`, no máximo cinco resumos com autor, rating, texto truncado e data.
+**Estrutura de `pois`:** `poi_id` único; `location` como GeoJSON `Point` (`[longitude, latitude]`); `rating_summary` com média, soma e número de ratings (pré-calculados); `review_count`; `recent_reviews`, no máximo cinco resumos com autor, rating, texto truncado e data.
 
 **Relações.** `user_id` e `poi_id` são referências lógicas aos ids canónicos do MySQL, não chaves estrangeiras. Um utilizador tem no máximo um perfil e uma review por POI. A collection `reviews` guarda o histórico completo; `pois` mantém o subset recente e a localização.
 
@@ -72,7 +72,8 @@ Os favoritos e os dados estruturados dos POIs ficam no MySQL. Ratings, comentár
 | Respostas embutidas na review, com limite de 50 | São sempre lidas com a review; o limite evita documentos a crescer sem controlo |
 | `interests` com os nomes das categorias do MySQL | O mesmo vocabulário do payload do Qdrant, para o cold start das recomendações funcionar sem tradução |
 | Ratings e texto juntos em `reviews` | São lidos e escritos juntos; o índice único garante uma avaliação por utilizador/POI e o resumo é pré-calculado em `pois` |
-| Subset de cinco reviews em `pois` | Evita consultar todo o histórico para apresentar a página do POI, mantendo o texto completo em `reviews` |
+| Subset de cinco reviews em `pois` | A página do POI mostra os 5 comentários mais recentes com uma só leitura; o texto completo de todas as reviews fica em `reviews` |
+| Média e contagens pré-calculadas em `pois` | São lidas em cada página e na lista "Imperdíveis"; atualizá-las com `$inc` em cada review é mais barato do que agregar as reviews em cada leitura |
 | Coordenadas GeoJSON em `pois` | Ativa consultas geoespaciais com `2dsphere`; longitude vem antes da latitude |
 | `event_id` UUID gerado pela aplicação | Permite reenviar um evento sem o duplicar (índice único) |
 | Validação `$jsonSchema` | Garante os campos de que a aplicação depende, sem perder a flexibilidade em `context` |
@@ -83,7 +84,9 @@ Os favoritos e os dados estruturados dos POIs ficam no MySQL. Ratings, comentár
 - **Referencing:** `user_id` e `poi_id` usam os ids canónicos do MySQL.
 - **Polymorphic:** vários tipos de evento na mesma collection.
 - **Bounded array:** limite de 50 respostas por review.
-- **Subset:** cinco reviews recentes e resumo de ratings no documento do POI.
+- **Subset:** as cinco reviews mais recentes ficam copiadas no documento do POI. Uma review nova entra com `$push` + `$position: 0` + `$slice: 5`: se já houver cinco, a mais antiga sai. As restantes ficam só em `reviews`.
+- **Computed:** `rating_summary` (média, soma, contagem) e `review_count` atualizados com `$inc` a cada review nova; a média é recalculada no servidor a partir da soma e da contagem.
+- **Cardinalidade:** embute-se quando o lado "muitos" tem limite (interesses, até 50 respostas, 5 reviews recentes) e referencia-se quando não tem (todas as reviews de um POI, eventos de um utilizador). Tabela completa em `docs/parte1/nosql_cm.md`, secção 3.1.
 - **Considerados e não adotados:** histórico embutido no perfil, Bucket pattern, time series collection, índice TTL e Extended reference. A justificação está em `docs/parte1/nosql_cm.md`, secção 3.2.
 
 **Desempenho — índices**
@@ -103,7 +106,7 @@ Os índices compostos seguem a regra ESR (Equality, Sort, Range), para que a ord
 
 **Escalabilidade.** `user_interactions` é a collection que mais cresce. Em caso de sharding, `user_id` seria a chave natural, porque o histórico de um utilizador ficaria num só shard. A separação das collections permite tratar cada uma de forma diferente.
 
-**Consistência.** Não há transações distribuídas entre MySQL, MongoDB e Qdrant. Favoritos e dados estruturados são fonte de verdade no MySQL; ratings, reviews e coordenadas são fonte de verdade no MongoDB. Ao apagar utilizadores/POIs, os serviços limpam as referências Mongo correspondentes; eventos antigos de POIs apagados ficam como registo histórico. Alterações a reviews recalculam o resumo e o subset recente em `pois`.
+**Consistência.** Não há transações distribuídas entre MySQL, MongoDB e Qdrant. Favoritos e dados estruturados são fonte de verdade no MySQL; ratings, reviews e coordenadas são fonte de verdade no MongoDB. Ao apagar utilizadores/POIs, os serviços limpam as referências Mongo correspondentes; eventos antigos de POIs apagados ficam como registo histórico. Uma review nova atualiza o POI de forma incremental (`$push`/`$slice` e `$inc`); editar ou apagar uma review reconstrói o resumo e o subset a partir de `reviews`, que é a fonte de verdade.
 
 **Manutenção.** Novos tipos de evento ou novas preferências não exigem migrações. Os validadores impedem a entrada de dados inválidos.
 
@@ -114,7 +117,7 @@ Os índices compostos seguem a regra ESR (Equality, Sort, Range), para que a ord
 - `app/services/localizacao_service.py`: leitura de coordenadas MongoDB (com fallback local para o dataset).
 - `data/generate_mongo_data.py`: gerador de dados sintéticos (2 000 perfis, 320 000 eventos e 20 000 reviews por omissão); também carrega localizações GeoJSON.
 - `benchmarks/mongodb_indices.py`: cenário de análise de índices.
-- `tests/test_mongodb_repository.py`: 18 testes de integração, numa base de dados de teste própria.
+- `tests/test_mongodb_repository.py`: 20 testes de integração, numa base de dados de teste própria (incluem o corte do subset a 5 reviews e a atualização incremental da média).
 
 A ligação usa as variáveis `MONGODB_URI` e `MONGODB_DATABASE` (ver `.env.example`).
 

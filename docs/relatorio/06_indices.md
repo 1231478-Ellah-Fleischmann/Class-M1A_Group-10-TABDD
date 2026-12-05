@@ -35,6 +35,7 @@ Os tempos variam entre execuções, porque o servidor do DEI é partilhado; os p
 
 - Collection `user_interactions` com **320 000 eventos** de 5 000 utilizadores, gerados por `data/generate_mongo_data.py` (base separada `smart_tourism_bench` no MongoDB Atlas, versão 8.0). A atividade segue uma distribuição de cauda longa: o utilizador mais ativo tem 47 767 eventos e o utilizador mediano tem 14. Os tipos de evento são 55% `view`, 35% `search` e 10% outros, distribuídos pelos últimos 365 dias.
 - Script: `benchmarks/mongodb_indices.py`; resultados completos em `benchmarks/resultados/mongodb_2026-11-17.md`.
+- Reprodução: os dados foram gerados com `python -m data.generate_mongo_data --database smart_tourism_bench --users 5000 --interactions 300000 --reviews 20000` (seed 42; os 20 000 eventos `review` somam-se às 300 000 interações, daí os 320 000) e o benchmark corrido com `python -m benchmarks.mongodb_indices --database smart_tourism_bench`. A base de benchmark é separada da base da aplicação (`smart_tourism`, com 2 000 utilizadores, iguais aos do MySQL), para as medições não interferirem com os dados usados na demonstração.
 - Para cada consulta foi usado `explain("executionStats")`, forçando o plano com `hint()`: `[("$natural", 1)]` obriga a um COLLSCAN (equivalente a não ter índice) e o nome do índice obriga a usá-lo. Assim, a mesma consulta é comparada sem apagar e recriar índices.
 - Métricas: `executionTimeMillis` (mediana de 5 execuções, porque o Atlas partilhado tem ruído), `totalKeysExamined`, `totalDocsExamined`, `nReturned` e a forma do plano.
 

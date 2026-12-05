@@ -11,7 +11,14 @@ git diff parte1-feedback..main -- docs/parte1
 
 ## Feedback recebido
 
-(resumir o feedback da professora)
+**MongoDB.**
+
+- Os POIs devem ter um documento no MongoDB que permita mostrar logo os 5 comentários mais recentes, sem consultar todos.
+- Todos os comentários de um POI devem estar no MongoDB, onde a leitura é mais simples e rápida.
+- Quando entra um comentário novo, ele deve ser acrescentado ao documento do POI; se o limite (5) já tiver sido atingido, sai o mais antigo e entra o novo.
+- Justificar o modelo com os padrões de desenho: cardinalidade das relações, Subset, Computed e Polymorphic (um POI pode ter avaliações e comentários dos turistas).
+
+<!-- MySQL e Qdrant: acrescentar aqui o feedback recebido para cada base. -->
 
 ## Alterações realizadas
 
@@ -19,5 +26,7 @@ git diff parte1-feedback..main -- docs/parte1
 |---|---|---|
 | Ratings passaram do MySQL para o MongoDB, junto dos comentários (padrão Subset) | Sugestão da professora: são lidos sempre com o POI e crescem sem limite | `sql/schema.sql` (tabela `rating` removida), secções 1, 2, 3.1, 4.2 e 4.3 |
 | Localização (coordenadas) passou do MySQL para o MongoDB | Sugestão da professora: o MongoDB tem índices geoespaciais (2dsphere) e a localização fica junto dos ratings e comentários, no documento do POI; o MySQL fica só com dados estruturados e relações | `sql/schema.sql` (colunas `localizacao` e índices espaciais removidos), secções 1.1, 2, 3.1 e 4.3 |
+| Nova collection `pois` no MongoDB com as 5 reviews mais recentes (Subset) e média/contagens pré-calculadas (Computed); todas as reviews na collection `reviews` | Pedido da professora: a página do POI mostra os 5 comentários com uma só leitura. Uma review nova entra com `$push` + `$slice: 5` (sai a mais antiga) e `$inc` nas contagens | `app/repositories/nosql/mongodb_repository.py` (`_add_review_to_poi`), `docs/parte1/nosql_cm.md` secção 3.1 |
+| Justificação explícita da cardinalidade (embutir vs. referenciar) | Pedido da professora | `docs/parte1/nosql_cm.md` secção 3.1 (tabela de cardinalidade) |
 | Descrição textual do POI ficou no MySQL (`poi.descricao`) | Fonte do texto que gera os embeddings, junto dos restantes dados do POI | `sql/schema.sql`, secções 2 e 3.1 |
 | Qdrant passou de Docker local para um servidor do DEI | Um único servidor partilhado pelo grupo, acessível por HTTPS com chave de API | Secção 3.3 e `app/repositories/vector/qdrant_repository.py` (`VECTOR_HTTPS`) |

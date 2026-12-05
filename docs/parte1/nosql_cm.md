@@ -230,7 +230,40 @@ Cada utilizador escreve no máximo uma review por POI (índice único `(user_id,
 
 **Bounded array (limite ao embedding).** As respostas a uma review são embutidas, mas limitadas a 50 (`reply_count` no filtro do `update` e `maxItems` no validador). Sem limite, um documento muito popular poderia crescer até aos 16 MB do BSON.
 
-**Subset pattern.** A collection `reviews` guarda o histórico completo; o documento correspondente em `pois` mantém a média, a contagem e até cinco reviews recentes com texto resumido. A página do POI lê o resumo sem ter de percorrer o histórico inteiro.
+**Subset pattern.** A página de um POI mostra os 5 comentários mais recentes, e só quem carrega em "Ver todos" precisa dos restantes. Por isso o histórico completo fica na collection `reviews` e o documento do POI em `pois` guarda uma cópia resumida das 5 reviews mais recentes (`recent_reviews`). A página do POI faz uma só leitura, por `poi_id`, sem consultar `reviews`.
+
+Quando entra uma review nova, o array é atualizado com um único `update`:
+
+```python
+pois.update_one({"poi_id": 42}, {
+    "$push": {"recent_reviews": {"$each": [nova], "$position": 0, "$slice": 5}},
+    "$inc":  {"review_count": 1, "rating_summary.count": 1, "rating_summary.sum": nota},
+})
+```
+
+O `$position: 0` põe a review nova no início e o `$slice: 5` corta o array: se já houver 5, a mais antiga sai. O array nunca passa do limite, que também é imposto pelo validador (`maxItems: 5`). Quando uma review é editada ou apagada, o resumo é reconstruído a partir de `reviews` (se a apagada estava entre as 5, é preciso ir buscar a 6.ª, o que o `$slice` não faz). São operações raras face à criação.
+
+**Computed pattern.** A média e o número de avaliações de cada POI são lidos muitas vezes (página do POI, "Imperdíveis") e mudam pouco. Em vez de os calcular com `$avg` sobre `reviews` a cada leitura, ficam pré-calculados no documento do POI (`rating_summary.average`, `count`, `sum` e `review_count`). A soma e a contagem são atualizadas com `$inc` (atómico, sem reler nada) e a média é recalculada a partir delas no próprio servidor:
+
+```python
+pois.update_one({"poi_id": 42}, [{"$set": {"rating_summary.average":
+    {"$round": [{"$divide": ["$rating_summary.sum", "$rating_summary.count"]}, 2]}}}])
+```
+
+Guardar a soma, e não só a média, é o que permite atualizar a média sem perder precisão. A consulta "Imperdíveis" (`get_top_rated_pois`) ordena os 585 POIs por `rating_summary.average`, sem agregar as 20 000 reviews.
+
+**Cardinalidade (embutir ou referenciar).** A escolha entre embutir e referenciar seguiu o número de elementos de cada relação:
+
+| Relação | Cardinalidade | Decisão |
+|---|---|---|
+| Utilizador → interesses / atividades | um-para-poucos (até ~10) | embutidos em `user_profiles` |
+| Review → respostas | um-para-poucos, limitado a 50 | embutidas na review |
+| POI → reviews recentes | um-para-poucos, fixo em 5 | embutidas em `pois` (Subset) |
+| POI → todas as reviews | um-para-muitos, sem limite | collection `reviews`, referência `poi_id` |
+| Utilizador → eventos | um-para-muitíssimos (milhares) | collection `user_interactions`, um documento por evento |
+| Utilizador / POI → dados no MySQL | entre bases | referência lógica `user_id` / `poi_id` |
+
+Embutir só quando o lado "muitos" tem um limite conhecido evita documentos a crescer até aos 16 MB do BSON. Quando não há limite, o lado "muitos" fica numa collection própria com índice no campo de referência.
 
 **Separação de collections por ciclo de vida.** Os perfis são poucos e atualizados; o histórico é muito grande e só recebe inserções; as reviews são consultadas por POI/utilizador; a collection `pois` serve a localização e a apresentação rápida do resumo. Cada collection tem os índices adequados ao seu padrão de acesso.
 
@@ -243,7 +276,8 @@ Cada utilizador escreve no máximo uma review por POI (índice único `(user_id,
 | Time series collection | Collection otimizada para séries temporais | Não suporta índices únicos (`event_id`) e as atualizações/remoções são limitadas; o volume do projeto não o exige |
 | Índice TTL em `timestamp` | Apagar automaticamente eventos com mais de N meses | O histórico completo é usado nas recomendações; fica como opção se o volume crescer |
 | Extended reference (copiar nome do POI para o evento/review) | Evitar ir ao MySQL para mostrar o nome | Duplicação que fica desatualizada se o nome mudar; a aplicação já vai ao MySQL buscar os dados do POI |
-| Subset limitado a cinco reviews recentes | Evita carregar a collection inteira na página do POI | O texto completo permanece em `reviews`; `pois` é atualizado após cada criação, edição ou remoção |
+| Todas as reviews embutidas no POI | Uma só leitura para a página inteira | Um-para-muitos sem limite: um POI popular ultrapassaria os 16 MB e cada review nova reescreveria um documento cada vez maior. Por isso só as 5 recentes ficam embutidas (Subset) |
+| Média calculada na leitura (`$avg` sobre `reviews`) | Nenhuma duplicação | A média é lida em cada página e na lista "Imperdíveis"; agregar milhares de reviews a cada leitura custa mais do que manter o valor pré-calculado (Computed) |
 
 ### 3.3. Validação de esquema
 

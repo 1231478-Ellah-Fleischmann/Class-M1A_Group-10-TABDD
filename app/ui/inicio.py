@@ -21,7 +21,11 @@ from app.services.perfil_service import (  # noqa: E402
     recomendacoes_para,
     resumo_favoritos,
 )
-from app.services.historico_service import historico, registar_visita  # noqa: E402
+from app.services.historico_service import (  # noqa: E402
+    historico,
+    registar_pesquisa,
+    registar_visita,
+)
 from app.services.proximidade_service import pois_perto  # noqa: E402
 from app.services.reviews_service import (  # noqa: E402
     avaliacoes_do_utilizador,
@@ -368,6 +372,12 @@ def pagina_pesquisa() -> None:
             )
         st.session_state.tempo_pesquisa = (time.perf_counter() - inicio) * 1000
 
+        # Histórico (MongoDB): evento "search" com o texto, os resultados e os filtros
+        if st.session_state.utilizador:
+            registar_pesquisa(st.session_state.utilizador["id"], texto.strip(),
+                              [p["id"] for p in st.session_state.resultados],
+                              cidade=cidade_final, categoria=categoria_final)
+
         if not st.session_state.resultados:
             st.info("Nenhum POI encontrado com estes filtros.")
 
@@ -651,6 +661,7 @@ TIPOS_EVENTO = {
     "view": ":material/visibility: Visitaste",
     "review": ":material/star: Avaliaste",
     "rating": ":material/star: Avaliaste",
+    "search": ":material/search: Pesquisaste",
 }
 
 
@@ -745,6 +756,11 @@ def pagina_perfil(utilizador: dict | None) -> None:
         if not eventos:
             st.write("Ainda não há atividade.")
         for i, e in enumerate(eventos):
+            if e["tipo"] == "search":   # pesquisa: não tem POI associado
+                with st.container(border=True, key=f"cartao-historico-{i}"):
+                    st.markdown(f"{TIPOS_EVENTO['search']} · «{e['query']}»")
+                    st.caption(f"{e['quando']:%d/%m/%Y %H:%M}")
+                continue
             p = e["poi"]
             with st.container(border=True, key=f"cartao-historico-{i}"):
                 col_foto, col_texto, col_botao = st.columns([1, 5, 2],
