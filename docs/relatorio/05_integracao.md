@@ -33,7 +33,7 @@ O padrão Subset guarda a média/contagem e no máximo cinco reviews recentes no
 Não existem transações distribuídas entre MySQL, MongoDB e Qdrant. Cada conjunto de dados tem uma fonte de verdade, e os serviços coordenam atualizações:
 
 - Favoritos e dados estruturados são mantidos no MySQL; ratings, texto das reviews e coordenadas são mantidos no MongoDB.
-- Criar/editar/apagar uma review atualiza `reviews` e recalcula `rating_summary`, `review_count` e `recent_reviews` em `pois`. Como são documentos MongoDB distintos, uma falha entre as escritas pode deixar o resumo temporariamente desatualizado; o histórico completo em `reviews` é a fonte de verdade.
+- Criar uma review insere-a em `reviews` e atualiza o documento do POI de forma incremental (`$push` com `$slice: 5` em `recent_reviews` e `$inc` em `rating_summary` e `review_count`); editar ou apagar reconstrói esses campos a partir de `reviews`. Como são documentos MongoDB distintos, uma falha entre as escritas pode deixar o resumo temporariamente desatualizado; o histórico completo em `reviews` é a fonte de verdade.
 - Apagar um utilizador remove perfil, interações e reviews MongoDB; os resumos dos POIs afetados são recalculados.
 - Apagar um POI remove o documento MongoDB e as reviews associadas e também o vetor Qdrant. Os eventos históricos permanecem para auditoria, mas os POIs removidos deixam de aparecer na aplicação.
 - Se Qdrant perder/ficar com dados antigos, os vetores são derivados e podem ser reconstruídos a partir dos POIs do MySQL.
