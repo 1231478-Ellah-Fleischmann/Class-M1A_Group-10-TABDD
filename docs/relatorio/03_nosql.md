@@ -204,7 +204,7 @@ pois.update_one({"poi_id": 42}, [{"$set": {"rating_summary.average":
 
 # 3. "Ver todos os comentários": só as avaliações com texto (Polymorphic), paginadas
 reviews.find({"poi_id": 42, "text": {"$type": "string"}, "created_at": {"$lt": antes}}) \
-       .sort("created_at", -1).limit(10)
+       .sort("created_at", -1).limit(50)
 
 # 4. "Imperdíveis": melhor média, lida dos valores pré-calculados
 pois.find({"rating_summary.count": {"$gte": 20}}, {"_id": 0, "poi_id": 1, "rating_summary": 1}) \

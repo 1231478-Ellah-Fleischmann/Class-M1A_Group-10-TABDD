@@ -104,7 +104,7 @@ O esquema está versionado em `sql/schema.sql`, as regras de integridade estão 
 
 - `user_profiles`: guarda as preferências de cada utilizador, incluindo interesses, estilo de viagem, orçamento e atividades preferidas.
 - `user_interactions`: guarda o histórico de atividade, como pesquisas e visualizações de POIs, incluindo o tipo de evento, a data e um objeto `context` com informação adicional que depende da interação.
-- `reviews`: guarda rating (1–5), texto completo, respostas e datas; um utilizador pode avaliar cada POI uma vez.
+- `reviews`: guarda rating (1–5), texto completo (opcional), respostas e datas; um utilizador pode avaliar cada POI uma vez.
 - `pois`: guarda localização GeoJSON, resumo dos ratings e subset das cinco reviews mais recentes.
 
 **Relações.**

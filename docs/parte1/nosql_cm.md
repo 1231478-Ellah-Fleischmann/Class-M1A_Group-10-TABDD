@@ -12,7 +12,7 @@ Assim, o MongoDB será utilizado para armazenar:
 
 - os perfis de preferências dos utilizadores;
 - o histórico de interações (pesquisas, visualizações, ...);
-- ratings e o texto completo das reviews dos POIs, com as respetivas respostas;
+- ratings e o texto completo das reviews dos POIs (o comentário é opcional), com as respetivas respostas;
 - localização GeoJSON dos POIs, com índice geoespacial;
 - um resumo dos ratings e as cinco reviews mais recentes no documento do POI (padrão Subset).
 
@@ -24,7 +24,7 @@ Para organizar a informação, são utilizadas quatro collections:
 
 - `user_profiles`: perfis e preferências dos utilizadores (um documento por utilizador).
 - `user_interactions`: histórico de atividade (um documento por evento, só acrescenta).
-- `reviews`: ratings e texto completo das reviews, com as respostas embutidas.
+- `reviews`: ratings e texto completo (opcional) das reviews, com as respostas embutidas.
 - `pois`: localização GeoJSON, resumo dos ratings e subconjunto das reviews recentes.
 
 ### 2.1. Diagrama de collections
@@ -88,8 +88,9 @@ classDiagram
     pois "1" <-- "*" reviews : poi_id lógico
 
     note for user_interactions "context varia com event_type:\nsearch → query, result_poi_ids\nview → poi_id, source"
-    note for reviews "UNIQUE (user_id, poi_id)\nrating 1–5 e texto completo"
-    note for pois "location: GeoJSON Point\nrating_summary + 5 reviews recentes"
+    note for reviews "UNIQUE (user_id, poi_id)\nrating 1–5; text opcional (só estrelas)"
+    note for pois "location: GeoJSON Point\nrating_summary {average, count, sum} (Computed)
+5 reviews recentes com texto (Subset)"
 ```
 
 `user_id` e `poi_id` são referências lógicas aos identificadores `BIGINT` de `utilizador.id` e `poi.id` no MySQL. A collection `pois` mantém no MongoDB a localização e os dados derivados de ratings/reviews; os restantes dados estruturados do POI continuam no MySQL. O MongoDB não impõe chaves estrangeiras nem integridade referencial entre collections ou entre bases de dados; essa responsabilidade é da aplicação (secção 6.4).
