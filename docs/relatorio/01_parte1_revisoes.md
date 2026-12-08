@@ -23,7 +23,11 @@ git diff parte1-feedback..main -- docs/parte1
 - A professora concordou com a abordagem da parte vetorial (modelo de embeddings, coleção `pois` com payload para filtros e o Qdrant como cópia derivada dos POIs) e deixou ao grupo a decisão sobre as questões em aberto da secção 5.
 - Por isso mantivemos as opções propostas: payload com os nomes da cidade e da categoria, para filtrar sem converter nomes em ids; sincronização feita pelos serviços (`upsert`/`delete`), com reindexação completa em caso de divergência; avaliação da pesquisa com os 50 casos de teste; e, na análise de índices, a comparação com e sem índice de payload e entre HNSW e pesquisa exata.
 
-<!-- MySQL: acrescentar aqui o feedback recebido. -->
+**MySQL.**
+
+- A professora distinguiu a avaliação de um utilizador (o rating que ele dá a um POI) dos comentários sobre o POI: quem abre um POI quer ver os comentários de todos os utilizadores de uma só vez. Por isso, os ratings e os comentários passaram para o MongoDB, junto do documento do POI.
+- Sobre a localização, a professora aceitou as duas opções (MySQL ou MongoDB, que também tem índices geoespaciais), desde que justificada pelos requisitos. Como a página do POI e o mapa leem a localização junto dos ratings e comentários, passámos as coordenadas para o MongoDB; o MySQL ficou só com os dados estruturados e as relações (utilizadores, destinos, categorias, POIs e favoritos).
+- Confirmou que os dados podem ser gerados, desde que o relatório o declare: os utilizadores e os favoritos do MySQL são sintéticos.
 
 ## Alterações realizadas
 
